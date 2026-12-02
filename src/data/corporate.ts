@@ -1,6 +1,5 @@
 export interface NavDropdownItem {
   label: string;
-  description: string;
   href: string;
 }
 
@@ -65,82 +64,29 @@ export const NAV_ITEMS: NavItem[] = [
     label: "About Us",
     href: "/about",
     dropdown: [
-      {
-        label: "Who We Are",
-        description: "Our corporate heritage, governance, and conglomerate ethos.",
-        href: "/about#who-we-are",
-      },
-      {
-        label: "Vision, Mission & Values",
-        description: "Guiding principles shaping long-term enterprise value.",
-        href: "/about#vision-mission",
-      },
-      {
-        label: "Our Core Focus",
-        description: "Operational excellence, digital scale, and heritage stewardship.",
-        href: "/about#core-focus",
-      },
-      {
-        label: "Leadership & Management",
-        description: "Executive stewardship across our diversified concerns.",
-        href: "/about#leadership",
-      },
-      {
-        label: "Corporate Milestones",
-        description: "Key inflection points in Elitebanga Group's growth journey.",
-        href: "/about#milestones",
-      },
+      { label: "Who We Are", href: "/about#who-we-are" },
+      { label: "Vision, Mission & Values", href: "/about#vision-mission" },
+      { label: "Our Core Focus", href: "/about#core-focus" },
+      { label: "Leadership & Management", href: "/about#leadership" },
+      { label: "Corporate Milestones", href: "/about#milestones" },
     ],
   },
   {
     label: "Our Businesses",
     href: "/businesses",
-    dropdown: [
-      {
-        label: "Elitebanga Food & Beverage — Jomidar",
-        description: "Traditional culinary heritage engineered for national scale.",
-        href: "/businesses#jomidar",
-      },
-      {
-        label: "Elitebanga Fashions — Shilpalay",
-        description: "Handcrafted traditional Panjabi and elevated menswear.",
-        href: "/businesses#shilpalay",
-      },
-      {
-        label: "Elitebanga Toiletries Ltd.",
-        description: "Modern consumer hygiene and personal care essentials.",
-        href: "/businesses#toiletries",
-      },
-      {
-        label: "Elitebanga Global Trade — Looklify",
-        description: "Cross-border e-commerce and international sourcing gateway.",
-        href: "/businesses#looklify",
-      },
-      {
-        label: "Tech Ecosystem — KoriKhata",
-        description: "Proprietary multi-tenant financial ledger & ERP backbone.",
-        href: "/businesses#korikhata",
-      },
-    ],
   },
   {
     label: "What We Contribute",
     href: "/contribute",
     dropdown: [
-      {
-        label: "One World Hands (Community)",
-        description: "Bilingual community development and social welfare initiative.",
-        href: "/contribute#one-world-hands",
-      },
+      { label: "Community", href: "/contribute#community" },
       {
         label: "Sustainability & Environment",
-        description: "Responsible sourcing, waste reduction, and greener supply chains.",
         href: "/contribute#sustainability",
       },
       {
         label: "Workplace Safety & Wellbeing",
-        description: "Dignified workspaces, artisan welfare, and employee health.",
-        href: "/contribute#wellbeing",
+        href: "/contribute#safety",
       },
     ],
   },

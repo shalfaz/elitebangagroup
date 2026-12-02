@@ -1,34 +1,29 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --color-obsidian: #0B1120;
-  --color-obsidian-deep: #090D16;
+  --color-navy: #0B2240;
+  --color-navy-deep: #102A43;
+  --color-cool-gray: #F4F7FA;
   --color-gold: #C59B27;
-  --color-gold-dark: #B45309;
-  --color-gold-bright: #D4AF37;
+  --color-gold-hover: #A67F1E;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    color-scheme: light;
   }
 
   body {
     background-color: #ffffff;
-    color: #0b1120;
+    color: #334155;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  .dark body {
-    background-color: #090d16;
-    color: #f8fafc;
+    overflow-x: hidden;
   }
 
   h1,
@@ -38,29 +33,23 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    color: #0b2240;
   }
 }
 
-/* Uniform corporate pill badges — Monochrome & Royal Gold */
+/* Uniform corporate pill badges — Clean Slate & Royal Metallic Gold */
 .corporate-badge {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/90 px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-700 uppercase dark:border-amber-500/20 dark:bg-slate-800/80 dark:text-slate-200;
+  @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F4F7FA] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#0B2240] uppercase;
 }
 
 .corporate-badge-gold {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/35 bg-[#C59B27]/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#926F12] uppercase dark:border-[#D4AF37]/35 dark:bg-[#D4AF37]/12 dark:text-[#D4AF37];
+  @apply inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/40 bg-[#C59B27]/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#9A7611] uppercase;
 }
 
-/* Subtle architectural grid background */
+/* Subtle corporate architectural grid background */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 17, 32, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 17, 32, 0.04) 1px, transparent 1px);
-  background-size: 52px 52px;
-}
-
-.dark .bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 34, 64, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 34, 64, 0.04) 1px, transparent 1px);
   background-size: 52px 52px;
 }

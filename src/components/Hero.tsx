@@ -1,319 +1,221 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, ChevronRight, ShieldCheck } from "lucide-react";
-import { CORPORATE_STATS } from "@/data/corporate";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+
+interface HeroSlide {
+  id: string;
+  badge: string;
+  headline: string;
+  subtitle: string;
+  imageSrc: string;
+  imageAlt: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "heritage",
+    badge: "Group Heritage & Scale",
+    headline: "Building Tomorrow's Enterprises, Rooted in Bangladeshi Heritage",
+    subtitle:
+      "A diversified Bangladeshi conglomerate uniting five high-trust business verticals—spanning Food & Beverage, Fashions, Toiletries, Global Trade, and Proprietary ERP Technology.",
+    imageSrc: "/images/hero-heritage.jpg",
+    imageAlt: "Modern corporate skyline representing Elitebanga Group",
+    primaryCta: { label: "Explore Our Businesses", href: "/businesses" },
+    secondaryCta: { label: "About Elitebanga Group", href: "/about" },
+  },
+  {
+    id: "fmcg",
+    badge: "Food, Beverage & Consumer Care",
+    headline: "Pure Quality for Every Household",
+    subtitle:
+      "Delivering authentic Bangladeshi culinary staples through Jomidar and trusted personal & household care through Elitebanga Toiletries Ltd.—engineered for nationwide distribution.",
+    imageSrc: "/images/hero-fmcg.jpg",
+    imageAlt: "Quality-assured food and consumer care manufacturing",
+    primaryCta: { label: "Explore FMCG Divisions", href: "/businesses#jomidar" },
+    secondaryCta: { label: "Distribution Inquiries", href: "/contact" },
+  },
+  {
+    id: "fashion-trade",
+    badge: "Artisanal Fashion & Global Trade",
+    headline: "Taking Local Craftsmanship to Global Markets",
+    subtitle:
+      "Celebrating timeless Bangladeshi handloom artistry with Shilpalay while connecting modern cross-border commerce and international sourcing through Looklify.",
+    imageSrc: "/images/hero-fashion-trade.jpg",
+    imageAlt: "Bangladeshi artisanal textiles and global trade",
+    primaryCta: { label: "Discover Shilpalay & Looklify", href: "/businesses#shilpalay" },
+    secondaryCta: { label: "Partner With Us", href: "/contact" },
+  },
+  {
+    id: "community",
+    badge: "Social Impact & Sustainability",
+    headline: "Empowering Communities Across Bangladesh",
+    subtitle:
+      "Advancing bilingual community education, humanitarian relief, environmental stewardship, and dignified workplaces through One World Hands and group-wide ESG standards.",
+    imageSrc: "/images/hero-community.jpg",
+    imageAlt: "Sustainable community development in Bangladesh",
+    primaryCta: { label: "Explore Our Impact", href: "/contribute" },
+    secondaryCta: { label: "Community Programs", href: "/contribute#community" },
+  },
+];
 
 export function Hero() {
+  const [current, setCurrent] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const nextSlide = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 6000);
+    return () => clearInterval(timer);
+  }, [isPaused, nextSlide]);
+
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] dark:border-amber-500/15 dark:bg-[#090D16]">
-      {/* Subtle architectural grid & royal gold ambient glow */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-architectural-grid opacity-80"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-28 right-0 h-[420px] w-[420px] rounded-full bg-[#C59B27]/10 blur-3xl dark:bg-[#D4AF37]/10"
-        aria-hidden="true"
-      />
+    <section
+      aria-label="Elitebanga Group Highlights"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative h-[540px] w-full overflow-hidden bg-[#0B2240] md:h-[620px]"
+    >
+      {/* Slides */}
+      {HERO_SLIDES.map((slide, index) => {
+        const isActive = index === current;
+        return (
+          <div
+            key={slide.id}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              isActive ? "z-10 opacity-100" : "z-0 opacity-0 pointer-events-none"
+            }`}
+          >
+            {/* Background Photography */}
+            <Image
+              src={slide.imageSrc}
+              alt={slide.imageAlt}
+              fill
+              priority={index === 0}
+              unoptimized
+              className="object-cover object-center"
+            />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8 lg:pb-28 lg:pt-28">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Executive Copy */}
-          <div className="lg:col-span-7">
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="corporate-badge-gold">
-                <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Diversified Bangladeshi Conglomerate
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C59B27] dark:bg-[#D4AF37]" />
-                Dhaka, Bangladesh · Global Commerce
-              </span>
-            </div>
+            {/* Sleek Corporate Royal Navy Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2240]/92 via-[#0B2240]/65 to-[#0B2240]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2240]/60 via-transparent to-transparent" />
 
-            <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[#0B1120] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1] dark:text-white">
-              Building Tomorrow&apos;s Enterprises,{" "}
-              <span className="text-[#C59B27] dark:text-[#D4AF37]">
-                Rooted in Heritage
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300 text-justify">
-              Elitebanga Group is a premier Bangladeshi business conglomerate
-              connecting heritage consumer brands, personal care, artisanal
-              fashion, cross-border commerce, and proprietary enterprise
-              technology—governed with institutional discipline and enduring
-              social responsibility.
-            </p>
-
-            {/* Dual CTAs */}
-            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <Link
-                href="/businesses"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1120] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1E293B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 dark:bg-[#D4AF37] dark:text-[#090D16] dark:hover:bg-[#E5C158]"
-              >
-                <span>Explore Our Businesses</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1120] shadow-xs transition-all hover:border-[#C59B27]/60 hover:bg-slate-50 hover:text-[#926F12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 dark:border-amber-500/25 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-[#D4AF37]/60 dark:hover:text-[#D4AF37]"
-              >
-                <span>Corporate Partnership</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {/* Governance Trust Strip */}
-            <div className="mt-8 flex items-center gap-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <ShieldCheck
-                className="h-4 w-4 shrink-0 text-[#C59B27] dark:text-[#D4AF37]"
-                aria-hidden="true"
-              />
-              <span>
-                Unified multi-tenant ERP &amp; financial governance powered by{" "}
-                <strong className="font-semibold text-[#0B1120] dark:text-slate-200">
-                  KoriKhata (কড়িখাঁটি)
-                </strong>
-              </span>
-            </div>
-          </div>
-
-          {/* Right Architectural Ecosystem Panel */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-amber-500/20 dark:bg-[#111827] dark:shadow-black/40">
-              <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3.5 dark:border-slate-800">
-                <div>
-                  <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                    Conglomerate Architecture
-                  </p>
-                  <p className="mt-0.5 font-heading text-sm font-bold text-[#0B1120] dark:text-white">
-                    Elitebanga Group Ecosystem
-                  </p>
+            {/* Slide Copy Container */}
+            <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+              <div className="max-w-2xl pb-10">
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="h-0.5 w-8 bg-[#C59B27]" />
+                  <span className="text-xs font-bold tracking-[0.2em] text-[#E5C158] uppercase">
+                    {slide.badge}
+                  </span>
                 </div>
-                <span className="corporate-badge-gold">5 Concerns</span>
+
+                <h1 className="font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+                  {slide.headline}
+                </h1>
+
+                <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base md:text-lg">
+                  {slide.subtitle}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href={slide.primaryCta.href}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#C59B27] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#A67F1E]"
+                  >
+                    <span>{slide.primaryCta.label}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={slide.secondaryCta.href}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-[#E5C158] hover:bg-white/20"
+                  >
+                    <span>{slide.secondaryCta.label}</span>
+                  </Link>
+                </div>
               </div>
-
-              {/* Clean Royal Gold & Obsidian Hub SVG */}
-              <svg
-                viewBox="0 0 420 290"
-                className="h-auto w-full"
-                role="img"
-                aria-label="Elitebanga Group ecosystem connecting Jomidar, Shilpalay, Toiletries, Looklify, KoriKhata, and One World Hands"
-              >
-                <g
-                  stroke="currentColor"
-                  className="text-slate-300 dark:text-amber-500/30"
-                  strokeWidth="1.4"
-                  strokeDasharray="4 4"
-                >
-                  <line x1="210" y1="132" x2="95" y2="48" />
-                  <line x1="210" y1="132" x2="325" y2="48" />
-                  <line x1="210" y1="132" x2="78" y2="145" />
-                  <line x1="210" y1="132" x2="342" y2="145" />
-                  <line x1="210" y1="132" x2="210" y2="214" />
-                  <line x1="210" y1="214" x2="210" y2="255" />
-                </g>
-
-                {/* Top Left: Food & Beverage */}
-                <g transform="translate(14, 18)">
-                  <rect
-                    width="158"
-                    height="54"
-                    rx="10"
-                    className="fill-slate-50 stroke-slate-200 dark:fill-[#090D16] dark:stroke-amber-500/25"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="14"
-                    y="24"
-                    className="fill-[#0B1120] dark:fill-white text-[11.5px] font-bold"
-                  >
-                    Jomidar
-                  </text>
-                  <text
-                    x="14"
-                    y="41"
-                    className="fill-slate-500 dark:fill-slate-400 text-[9.5px]"
-                  >
-                    Food &amp; Beverage Ltd.
-                  </text>
-                </g>
-
-                {/* Top Right: Fashions */}
-                <g transform="translate(248, 18)">
-                  <rect
-                    width="158"
-                    height="54"
-                    rx="10"
-                    className="fill-slate-50 stroke-slate-200 dark:fill-[#090D16] dark:stroke-amber-500/25"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="14"
-                    y="24"
-                    className="fill-[#0B1120] dark:fill-white text-[11.5px] font-bold"
-                  >
-                    Shilpalay
-                  </text>
-                  <text
-                    x="14"
-                    y="41"
-                    className="fill-slate-500 dark:fill-slate-400 text-[9.5px]"
-                  >
-                    Fashions Limited
-                  </text>
-                </g>
-
-                {/* Mid Left: Toiletries */}
-                <g transform="translate(14, 118)">
-                  <rect
-                    width="116"
-                    height="54"
-                    rx="10"
-                    className="fill-slate-50 stroke-slate-200 dark:fill-[#090D16] dark:stroke-amber-500/25"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="12"
-                    y="24"
-                    className="fill-[#0B1120] dark:fill-white text-[11px] font-bold"
-                  >
-                    Toiletries
-                  </text>
-                  <text
-                    x="12"
-                    y="41"
-                    className="fill-slate-500 dark:fill-slate-400 text-[9.5px]"
-                  >
-                    Personal Care
-                  </text>
-                </g>
-
-                {/* Mid Right: Looklify */}
-                <g transform="translate(290, 118)">
-                  <rect
-                    width="116"
-                    height="54"
-                    rx="10"
-                    className="fill-slate-50 stroke-slate-200 dark:fill-[#090D16] dark:stroke-amber-500/25"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="12"
-                    y="24"
-                    className="fill-[#0B1120] dark:fill-white text-[11px] font-bold"
-                  >
-                    Looklify
-                  </text>
-                  <text
-                    x="12"
-                    y="41"
-                    className="fill-slate-500 dark:fill-slate-400 text-[9.5px]"
-                  >
-                    Global Trade
-                  </text>
-                </g>
-
-                {/* Lower Center: KoriKhata */}
-                <g transform="translate(115, 194)">
-                  <rect
-                    width="190"
-                    height="42"
-                    rx="9"
-                    className="fill-slate-50 stroke-[#C59B27]/45 dark:fill-[#090D16] dark:stroke-[#D4AF37]/40"
-                    strokeWidth="1.2"
-                  />
-                  <text
-                    x="95"
-                    y="19"
-                    textAnchor="middle"
-                    className="fill-[#0B1120] dark:fill-white text-[11px] font-bold"
-                  >
-                    KoriKhata (কড়িখাঁটি)
-                  </text>
-                  <text
-                    x="95"
-                    y="33"
-                    textAnchor="middle"
-                    className="fill-[#926F12] dark:fill-[#D4AF37] text-[9px] font-semibold"
-                  >
-                    Enterprise ERP &amp; Ledger Backbone
-                  </text>
-                </g>
-
-                {/* Bottom Bar: One World Hands */}
-                <g transform="translate(95, 250)">
-                  <rect
-                    width="230"
-                    height="32"
-                    rx="8"
-                    className="fill-[#C59B27]/12 stroke-[#C59B27]/35 dark:fill-[#D4AF37]/12 dark:stroke-[#D4AF37]/35"
-                    strokeWidth="1.1"
-                  />
-                  <circle cx="18" cy="16" r="3.5" fill="#D4AF37" />
-                  <text
-                    x="30"
-                    y="20"
-                    className="fill-[#926F12] dark:fill-[#D4AF37] text-[10.5px] font-semibold"
-                  >
-                    One World Hands · Social Impact
-                  </text>
-                </g>
-
-                {/* Center Hub: Elitebanga Group */}
-                <g transform="translate(144, 102)">
-                  <rect
-                    width="132"
-                    height="60"
-                    rx="12"
-                    fill="#0B1120"
-                    stroke="#D4AF37"
-                    strokeWidth="1.4"
-                  />
-                  <rect
-                    x="48"
-                    y="0"
-                    width="36"
-                    height="3"
-                    rx="1.5"
-                    fill="#D4AF37"
-                  />
-                  <text
-                    x="66"
-                    y="28"
-                    textAnchor="middle"
-                    className="fill-white text-[11.5px] font-extrabold tracking-wide"
-                  >
-                    ELITEBANGA
-                  </text>
-                  <text
-                    x="66"
-                    y="45"
-                    textAnchor="middle"
-                    className="fill-[#D4AF37] text-[9px] font-semibold tracking-widest uppercase"
-                  >
-                    Group Hub
-                  </text>
-                </g>
-              </svg>
             </div>
           </div>
-        </div>
+        );
+      })}
 
-        {/* Key Corporate Stats Bar */}
-        <div className="mt-16 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-amber-500/20 dark:bg-[#111827]">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:divide-x lg:divide-slate-200 dark:lg:divide-slate-800">
-            {CORPORATE_STATS.map((stat, idx) => (
-              <div key={stat.label} className={idx > 0 ? "lg:pl-7" : ""}>
-                <p className="font-heading text-2xl font-extrabold tracking-tight text-[#0B1120] sm:text-3xl dark:text-[#D4AF37]">
-                  {stat.value}
-                </p>
-                <p className="mt-1.5 text-xs font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+      {/* Left / Right Navigation Arrows */}
+      <button
+        type="button"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+        className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2240]/60 text-white backdrop-blur-xs transition-all hover:border-[#C59B27] hover:bg-[#C59B27] md:inline-flex"
+      >
+        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={nextSlide}
+        aria-label="Next slide"
+        className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#0B2240]/60 text-white backdrop-blur-xs transition-all hover:border-[#C59B27] hover:bg-[#C59B27] md:inline-flex"
+      >
+        <ChevronRight className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      {/* Bottom Controls: Indicator Dots + Slide Counter */}
+      <div className="absolute inset-x-0 bottom-6 z-20">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
+            {HERO_SLIDES.map((slide, index) => {
+              const isActive = index === current;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setCurrent(index)}
+                  aria-label={`Go to slide ${index + 1}: ${slide.badge}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-9 bg-[#C59B27]"
+                      : "w-2.5 bg-white/45 hover:bg-white/75"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="font-heading text-xs font-bold tracking-widest text-white/90">
+              0{current + 1}{" "}
+              <span className="text-white/45">/ 0{HERO_SLIDES.length}</span>
+            </span>
+            <div className="flex items-center gap-1.5 md:hidden">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-[#0B2240]/70 text-white"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-[#0B2240]/70 text-white"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

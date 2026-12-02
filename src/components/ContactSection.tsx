@@ -43,59 +43,59 @@ export function ContactSection() {
   };
 
   return (
-    <section className="border-b border-slate-200/80 bg-white py-20 sm:py-24 dark:border-amber-500/15 dark:bg-[#090D16]">
+    <section className="border-b border-slate-200 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Corporate Headquarters Info */}
           <div className="lg:col-span-5">
             <span className="corporate-badge-gold">Corporate Desk</span>
-            <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B1120] dark:text-white">
+            <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240]">
               Direct B2B &amp; Institutional Channels
             </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-[15px] dark:text-slate-300 text-justify">
+            <p className="mt-4 text-sm leading-7 text-[#334155] sm:text-[15px] text-justify">
               Connect with Elitebanga Group for regional distribution, FMCG
               supply partnerships, cross-border trade inquiries, careers, or
               strategic investment dialogue.
             </p>
 
             <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 dark:border-amber-500/20 dark:bg-[#111827]">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B1120] text-[#D4AF37] dark:bg-[#090D16] dark:border dark:border-[#D4AF37]/30">
+              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F4F7FA] p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-heading text-sm font-bold text-[#0B1120] dark:text-white">
+                  <p className="font-heading text-sm font-bold text-[#0B2240]">
                     Corporate Headquarters
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                     Elitebanga Group Corporate House, Dhaka, Bangladesh
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 dark:border-amber-500/20 dark:bg-[#111827]">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B1120] text-[#D4AF37] dark:bg-[#090D16] dark:border dark:border-[#D4AF37]/30">
+              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F4F7FA] p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-heading text-sm font-bold text-[#0B1120] dark:text-white">
+                  <p className="font-heading text-sm font-bold text-[#0B2240]">
                     Central Partnerships Email
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                     partnerships@elitebangagroup.com
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 dark:border-amber-500/20 dark:bg-[#111827]">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B1120] text-[#D4AF37] dark:bg-[#090D16] dark:border dark:border-[#D4AF37]/30">
+              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-[#F4F7FA] p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
                   <Clock className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-heading text-sm font-bold text-[#0B1120] dark:text-white">
+                  <p className="font-heading text-sm font-bold text-[#0B2240]">
                     Business Hours &amp; Response SLA
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
                     Sunday – Thursday, 9:00 AM – 6:00 PM BST. Dedicated
                     representatives respond within 1–2 business days.
                   </p>
@@ -106,14 +106,14 @@ export function ContactSection() {
 
           {/* Right Column: Interactive B2B Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 shadow-xs sm:p-9 dark:border-amber-500/20 dark:bg-[#111827]">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+            <div className="rounded-2xl border border-slate-200 bg-[#F4F7FA] p-7 shadow-sm sm:p-9">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div className="flex items-center gap-2.5">
                   <Building2
-                    className="h-5 w-5 text-[#C59B27] dark:text-[#D4AF37]"
+                    className="h-5 w-5 text-[#C59B27]"
                     aria-hidden="true"
                   />
-                  <h3 className="font-heading text-lg font-bold text-[#0B1120] dark:text-white">
+                  <h3 className="font-heading text-lg font-bold text-[#0B2240]">
                     B2B &amp; Distribution Inquiry Form
                   </h3>
                 </div>
@@ -122,23 +122,23 @@ export function ContactSection() {
 
               {submitted ? (
                 <div className="py-12 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#C59B27]/15 text-[#926F12] dark:bg-[#D4AF37]/15 dark:text-[#D4AF37]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#C59B27]/15 text-[#9A7611]">
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </div>
-                  <h4 className="mt-4 font-heading text-xl font-bold text-[#0B1120] dark:text-white">
+                  <h4 className="mt-4 font-heading text-xl font-bold text-[#0B2240]">
                     Corporate Inquiry Logged
                   </h4>
-                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#334155]">
                     Thank you,{" "}
-                    <strong className="font-semibold text-[#0B1120] dark:text-white">
+                    <strong className="font-semibold text-[#0B2240]">
                       {form.companyName}
                     </strong>
                     . Your{" "}
-                    <strong className="font-semibold text-[#0B1120] dark:text-white">
+                    <strong className="font-semibold text-[#0B2240]">
                       {form.inquiryType}
                     </strong>{" "}
                     inquiry for{" "}
-                    <strong className="font-semibold text-[#0B1120] dark:text-white">
+                    <strong className="font-semibold text-[#0B2240]">
                       {form.targetConcern}
                     </strong>{" "}
                     has been routed to the appropriate directorate. We will
@@ -147,7 +147,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-6 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1120] hover:bg-slate-50 dark:border-amber-500/25 dark:bg-[#090D16] dark:text-slate-100 dark:hover:bg-slate-800"
+                    className="mt-6 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B2240] hover:border-[#C59B27]"
                   >
                     Submit Another Inquiry
                   </button>
@@ -158,7 +158,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="companyName"
-                        className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+                        className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
                         Company / Organization Name
                       </label>
@@ -175,14 +175,14 @@ export function ContactSection() {
                             companyName: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1120] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20 dark:border-slate-700 dark:bg-[#090D16] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#D4AF37] dark:focus:ring-[#D4AF37]/20"
+                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="inquiryType"
-                        className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+                        className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
                         Inquiry Type
                       </label>
@@ -196,7 +196,7 @@ export function ContactSection() {
                             inquiryType: e.target.value as InquiryType,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1120] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20 dark:border-slate-700 dark:bg-[#090D16] dark:text-white dark:focus:border-[#D4AF37] dark:focus:ring-[#D4AF37]/20"
+                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       >
                         <option value="Distribution">Distribution</option>
                         <option value="Supply">Supply</option>
@@ -210,7 +210,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="targetConcern"
-                        className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+                        className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
                         Target Concern / Subsidiary
                       </label>
@@ -224,7 +224,7 @@ export function ContactSection() {
                             targetConcern: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1120] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20 dark:border-slate-700 dark:bg-[#090D16] dark:text-white dark:focus:border-[#D4AF37] dark:focus:ring-[#D4AF37]/20"
+                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       >
                         <option value="Elitebanga Food & Beverage Ltd. (Jomidar)">
                           Elitebanga Food &amp; Beverage (Jomidar)
@@ -253,7 +253,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+                        className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
                         Corporate Email Address
                       </label>
@@ -270,7 +270,7 @@ export function ContactSection() {
                             email: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1120] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20 dark:border-slate-700 dark:bg-[#090D16] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#D4AF37] dark:focus:ring-[#D4AF37]/20"
+                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       />
                     </div>
                   </div>
@@ -278,7 +278,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="message"
-                      className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+                      className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                     >
                       Proposal / Inquiry Details
                     </label>
@@ -295,17 +295,17 @@ export function ContactSection() {
                           message: e.target.value,
                         }))
                       }
-                      className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1120] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20 dark:border-slate-700 dark:bg-[#090D16] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#D4AF37] dark:focus:ring-[#D4AF37]/20"
+                      className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                     />
                   </div>
 
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500">
                       Protected under Elitebanga Group confidentiality policy.
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1120] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1E293B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 dark:bg-[#D4AF37] dark:text-[#090D16] dark:hover:bg-[#E5C158]"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B2240] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#102A43]"
                     >
                       <span>Submit Corporate Inquiry</span>
                       <Send className="h-4 w-4" aria-hidden="true" />

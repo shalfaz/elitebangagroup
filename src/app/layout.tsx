@@ -37,19 +37,6 @@ export const metadata: Metadata = {
   ],
 };
 
-const themeInitScript = `
-(function() {
-  try {
-    var stored = localStorage.getItem('elitebanga-theme');
-    if (stored === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,13 +45,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${inter.variable} h-full`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-full flex flex-col bg-white text-[#0B1120] dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200">
+      <body className="min-h-full flex flex-col bg-white text-[#334155]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
