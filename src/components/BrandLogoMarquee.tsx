@@ -33,7 +33,7 @@ export function BrandLogoMarquee() {
   return (
     <section
       aria-label="Our Brands and Initiatives"
-      className="border-t border-slate-200 bg-[#F4F7FA] py-14 sm:py-16"
+      className="border-t border-slate-200/80 bg-[#F4F7FA] pb-16 pt-16 sm:pb-20 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
