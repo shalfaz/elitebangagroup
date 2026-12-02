@@ -15,7 +15,8 @@ export default function MediaPage() {
         badge="News & Media"
         breadcrumb="News & Media"
         title="Press Releases, Announcements & Brand Stories"
-        description="Stay informed on strategic expansions, product launches, enterprise technology milestones, and community impact across Elitebanga Group."
+        description="Stay informed on strategic expansions, product launches, enterprise milestones, and community impact across Elitebanga Group."
+        backgroundImage="/images/hero-fashion-trade.jpg"
       />
       <MediaFeed />
     </>

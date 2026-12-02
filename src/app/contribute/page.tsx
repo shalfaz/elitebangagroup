@@ -22,6 +22,7 @@ export default function ContributePage() {
         breadcrumb="CSR & Impact"
         title="Community, Sustainability & Workplace Stewardship"
         description="At Elitebanga Group, enterprise growth is inseparable from lasting social impact. Our contributions are anchored in three dedicated pillars across Bangladesh."
+        backgroundImage="/images/hero-community.jpg"
       />
 
       {/* Pillar 1: Community — Featuring One World Hands (#FFFFFF) */}
