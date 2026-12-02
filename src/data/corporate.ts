@@ -97,7 +97,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/about",
     dropdown: [
       { label: "Who We Are", href: "/about#who-we-are" },
-      { label: "Vision, Mission & Values", href: "/about#vision-mission" },
+      { label: "Vision, Mission & Values", href: "/about#vision" },
       { label: "Our Core Focus", href: "/about#core-focus" },
       { label: "Leadership & Management", href: "/about#leadership" },
       { label: "Corporate Milestones", href: "/about#milestones" },

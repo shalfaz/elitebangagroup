@@ -47,7 +47,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/about#vision-mission"
+                  href="/about#vision"
                   className="transition-colors hover:text-white"
                 >
                   Vision &amp; Mission
