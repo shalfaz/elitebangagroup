@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -17,18 +19,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Elitebanga Group | Building Tomorrow's Enterprises, Rooted in Heritage",
+  title: {
+    default: "Elitebanga Group | Building Tomorrow's Enterprises, Rooted in Heritage",
+    template: "%s | Elitebanga Group",
+  },
   description:
-    "Elitebanga Group is a diversified Bangladeshi business conglomerate connecting Jomidar (Food & Beverage), Shilpalay (Fashion), Looklify (Global Trade), KoriKhata (Enterprise Tech), and One World Hands (Social Impact).",
+    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage (Jomidar), Fashions (Shilpalay), Toiletries, Global Trade (Looklify), Enterprise Tech (KoriKhata), and Social Impact (One World Hands).",
   keywords: [
     "Elitebanga Group",
     "Bangladeshi Conglomerate",
     "Jomidar",
     "Shilpalay",
+    "Elitebanga Toiletries",
     "Looklify",
     "KoriKhata",
     "One World Hands",
-    "B2B Bangladesh",
   ],
 };
 
@@ -59,8 +64,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 dark:bg-[#090E1A] dark:text-slate-50 transition-colors duration-200">
-        {children}
+      <body className="min-h-full flex flex-col bg-white text-[#0B1120] dark:bg-[#090D16] dark:text-slate-50 transition-colors duration-200">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );
