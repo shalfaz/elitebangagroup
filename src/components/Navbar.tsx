@@ -42,16 +42,13 @@ export function Navbar() {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs"
+      className="sticky top-0 z-50 w-full border-b border-[#C59B27]/25 bg-[#0B2240] shadow-md shadow-[#0B2240]/20"
     >
-      {/* Subtle Royal Gold top hairline */}
-      <div className="h-0.5 w-full bg-gradient-to-r from-[#0B2240] via-[#C59B27] to-[#0B2240]" />
-
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 md:h-24 lg:px-8">
         {/* Far Left: Golden Brand Logo */}
         <Link
           href="/"
-          className="shrink-0 focus:outline-none"
+          className="shrink-0 py-1 focus:outline-none"
           onClick={() => {
             setActiveDropdown(null);
             setMobileOpen(false);
@@ -78,8 +75,8 @@ export function Navbar() {
                   onClick={() => setActiveDropdown(null)}
                   className={`whitespace-nowrap py-2 text-sm font-semibold tracking-tight transition-colors ${
                     active
-                      ? "text-[#C59B27]"
-                      : "text-[#0B2240] hover:text-[#C59B27]"
+                      ? "text-[#D4AF37]"
+                      : "text-white/90 hover:text-[#D4AF37]"
                   }`}
                 >
                   {item.label}
@@ -99,14 +96,14 @@ export function Navbar() {
                   onClick={() => setActiveDropdown(null)}
                   className={`inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-semibold tracking-tight transition-colors ${
                     active || isOpen
-                      ? "text-[#C59B27]"
-                      : "text-[#0B2240] hover:text-[#C59B27]"
+                      ? "text-[#D4AF37]"
+                      : "text-white/90 hover:text-[#D4AF37]"
                   }`}
                 >
                   <span>{item.label}</span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${
-                      isOpen ? "rotate-180 text-[#C59B27]" : ""
+                      isOpen ? "rotate-180 text-[#D4AF37]" : ""
                     }`}
                     aria-hidden="true"
                   />
@@ -115,13 +112,13 @@ export function Navbar() {
                 {/* Minimal Title-Only Dropdown strictly left-0 beneath its own trigger */}
                 {isOpen && (
                   <div className="absolute left-0 top-full pt-2">
-                    <div className="w-60 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl shadow-slate-900/10">
+                    <div className="w-60 rounded-xl border border-[#C59B27]/25 bg-[#0B2240] py-1.5 shadow-2xl shadow-black/40">
                       {item.dropdown?.map((sub) => (
                         <Link
                           key={sub.label}
                           href={sub.href}
                           onClick={() => setActiveDropdown(null)}
-                          className="block px-4 py-2.5 text-sm font-medium text-[#0B2240] transition-colors hover:bg-[#F4F7FA] hover:text-[#C59B27]"
+                          className="block px-4 py-2.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/5 hover:text-[#D4AF37]"
                         >
                           {sub.label}
                         </Link>
@@ -140,7 +137,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#C59B27] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors hover:border-[#D4AF37]/50 hover:text-[#D4AF37] lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -152,7 +149,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden">
+        <div className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#C59B27]/25 bg-[#0B2240] px-4 pb-6 pt-3 shadow-2xl lg:hidden">
           <div className="mx-auto max-w-7xl space-y-1">
             {NAV_ITEMS.map((item) => {
               const hasDropdown = Boolean(item.dropdown?.length);
@@ -167,8 +164,8 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`block rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       active
-                        ? "bg-[#F4F7FA] text-[#C59B27]"
-                        : "text-[#0B2240] hover:bg-[#F4F7FA] hover:text-[#C59B27]"
+                        ? "bg-white/10 text-[#D4AF37]"
+                        : "text-white/90 hover:bg-white/5 hover:text-[#D4AF37]"
                     }`}
                   >
                     {item.label}
@@ -178,12 +175,12 @@ export function Navbar() {
 
               return (
                 <div key={item.label}>
-                  <div className="flex items-center justify-between rounded-lg hover:bg-[#F4F7FA]">
+                  <div className="flex items-center justify-between rounded-lg hover:bg-white/5">
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className={`flex-1 px-3.5 py-2.5 text-sm font-semibold ${
-                        active ? "text-[#C59B27]" : "text-[#0B2240]"
+                        active ? "text-[#D4AF37]" : "text-white/90"
                       }`}
                     >
                       {item.label}
@@ -194,24 +191,24 @@ export function Navbar() {
                         setMobileAccordion(isExpanded ? null : item.label)
                       }
                       aria-label={`Toggle ${item.label} submenu`}
-                      className="p-2.5 text-slate-500 hover:text-[#C59B27]"
+                      className="p-2.5 text-white/75 hover:text-[#D4AF37]"
                     >
                       <ChevronDown
                         className={`h-4 w-4 transition-transform ${
-                          isExpanded ? "rotate-180 text-[#C59B27]" : ""
+                          isExpanded ? "rotate-180 text-[#D4AF37]" : ""
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                   </div>
                   {isExpanded && (
-                    <div className="mt-1 ml-3 space-y-0.5 border-l-2 border-[#C59B27]/50 pl-3">
+                    <div className="mt-1 ml-3 space-y-0.5 border-l border-[#D4AF37]/40 pl-3">
                       {item.dropdown?.map((sub) => (
                         <Link
                           key={sub.label}
                           href={sub.href}
                           onClick={() => setMobileOpen(false)}
-                          className="block rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-[#F4F7FA] hover:text-[#C59B27]"
+                          className="block rounded-md px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-[#D4AF37]"
                         >
                           {sub.label}
                         </Link>

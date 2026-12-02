@@ -15,14 +15,14 @@ import {
   Target,
 } from "lucide-react";
 import { Hero } from "@/components/Hero";
-import { SubsidiaryLogo } from "@/components/BrandLogo";
-import { BUSINESS_CONCERNS, NEWS_ITEMS } from "@/data/corporate";
+import { ConcernCardsGrid } from "@/components/ConcernCardsGrid";
+import { NEWS_ITEMS } from "@/data/corporate";
 
 const GLANCE_METRICS = [
   {
-    value: "5+",
-    label: "Business Verticals",
-    sub: "Diversified Concerns",
+    value: "3",
+    label: "Core Subsidiaries",
+    sub: "Food, Fashion & Global Trade",
     icon: Building2,
   },
   {
@@ -33,8 +33,8 @@ const GLANCE_METRICS = [
   },
   {
     value: "100%",
-    label: "Digital ERP Governance",
-    sub: "Powered by KoriKhata",
+    label: "Quality Governed",
+    sub: "ISO-Aligned Operations",
     icon: Cpu,
   },
   {
@@ -133,20 +133,22 @@ export default function HomePage() {
                   <strong className="font-semibold text-[#0B2240]">
                     Elitebanga Group
                   </strong>{" "}
-                  is an emerging corporate conglomerate uniting local
-                  Bangladeshi heritage with modern enterprise discipline. Across
-                  Food &amp; Beverage, Fashions, Toiletries, Global Trade, and
-                  Enterprise Technology, our operating concerns deliver
-                  consistent quality to households and B2B partners nationwide.
+                  is a diversified Bangladeshi conglomerate uniting local
+                  heritage with modern enterprise discipline. Across Food &amp;
+                  Beverage (Jomidar), Artisanal Fashions (Shilpalay), and Global
+                  Trade (Looklify), our operating concerns deliver consistent
+                  quality to households and B2B partners nationwide.
                 </p>
                 <p>
-                  Every subsidiary operates under centralized financial
-                  governance powered by our proprietary multi-tenant ERP,{" "}
+                  Every subsidiary operates under centralized corporate
+                  governance, strict quality assurance, and ethical sourcing—
+                  ensuring supply-chain traceability, partner trust, and
+                  long-term institutional reliability alongside our social
+                  welfare work through{" "}
                   <strong className="font-semibold text-[#0B2240]">
-                    KoriKhata (কড়িখাঁটি)
+                    One World Hands
                   </strong>
-                  —ensuring audit readiness, supply-chain traceability, and
-                  long-term institutional reliability.
+                  .
                 </p>
               </div>
 
@@ -240,9 +242,9 @@ export default function HomePage() {
                 Diversified Enterprises Serving Millions
               </h2>
               <p className="mt-3 text-base text-[#334155]">
-                Explore the flagship brands and specialized concerns powering
-                Elitebanga Group across consumer staples, apparel, personal
-                care, global commerce, and enterprise software.
+                Explore the operating subsidiaries and flagship brands powering
+                Elitebanga Group across Food &amp; Beverage, Heritage Fashions,
+                and Global Trade.
               </p>
             </div>
             <Link
@@ -254,91 +256,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Crisp White Logo-First Cards */}
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {BUSINESS_CONCERNS.map((concern) => (
-              <article
-                key={concern.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:border-[#C59B27] hover:shadow-md"
-              >
-                <div>
-                  {/* Logo Tile Header */}
-                  <div className="flex items-start justify-between gap-4">
-                    <SubsidiaryLogo
-                      src={concern.logoSrc}
-                      alt={concern.companyName}
-                      monogram={concern.monogram}
-                      size="md"
-                    />
-                    <span className="corporate-badge shrink-0">
-                      {concern.categoryBadge}
-                    </span>
-                  </div>
-
-                  <p className="mt-5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                    {concern.companyName}
-                  </p>
-                  <h3 className="mt-1 font-heading text-xl font-extrabold text-[#0B2240]">
-                    {concern.flagshipBrand}
-                    {concern.bengaliName && (
-                      <span className="ml-1.5 text-sm font-semibold text-slate-500">
-                        ({concern.bengaliName})
-                      </span>
-                    )}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#334155] text-justify">
-                    {concern.shortDescription}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                  <Link
-                    href={`/businesses#${concern.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2240] transition-colors group-hover:text-[#C59B27]"
-                  >
-                    <span>Explore Division</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-
-                  {concern.isExternal && concern.href && (
-                    <a
-                      href={concern.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-[#C59B27]/40 bg-[#C59B27]/10 px-2.5 py-1 text-xs font-semibold text-[#9A7611] transition-colors hover:bg-[#C59B27] hover:text-white"
-                    >
-                      <span>Visit Site</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-
-            {/* 6th Balanced Tile: B2B Partnership Hub */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[#0B2240] bg-[#0B2240] p-6 text-white shadow-sm">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/50 bg-[#C59B27]/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#E5C158] uppercase">
-                  B2B &amp; Distribution
-                </span>
-                <h3 className="mt-5 font-heading text-2xl font-extrabold text-white">
-                  Partner With Elitebanga Group
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-200 text-justify">
-                  Seeking regional distribution for Jomidar or Elitebanga
-                  Toiletries, institutional supply, or cross-border trade
-                  alliances? Connect directly with our corporate desk.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C59B27] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#A67F1E]"
-              >
-                <span>Initiate B2B Inquiry</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+          {/* Logo-First Interactive Concern Cards */}
+          <div className="mt-12">
+            <ConcernCardsGrid />
           </div>
         </div>
       </section>

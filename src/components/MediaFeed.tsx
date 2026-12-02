@@ -9,7 +9,7 @@ const CATEGORIES: Array<"All" | NewsItem["category"]> = [
   "All",
   "Press Release",
   "Brand Story",
-  "Enterprise Tech",
+  "Global Trade",
   "Social Impact",
 ];
 

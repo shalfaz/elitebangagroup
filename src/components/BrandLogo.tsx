@@ -8,15 +8,15 @@ interface GroupLogoProps {
 }
 
 export function GroupLogo({ size = "nav" }: GroupLogoProps) {
-  const heightClass = size === "footer" ? "h-14" : "h-11";
+  const heightClass = size === "footer" ? "h-16" : "h-14 md:h-16";
 
   return (
     <div className="flex shrink-0 items-center">
       <Image
         src="/logos/ebg_logo.png"
         alt="Elitebanga Group"
-        width={160}
-        height={64}
+        width={200}
+        height={80}
         priority
         unoptimized
         className={`${heightClass} w-auto object-contain`}

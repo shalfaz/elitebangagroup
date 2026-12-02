@@ -227,19 +227,13 @@ export function ContactSection() {
                         className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       >
                         <option value="Elitebanga Food & Beverage Ltd. (Jomidar)">
-                          Elitebanga Food &amp; Beverage (Jomidar)
+                          Elitebanga Food &amp; Beverage Ltd. (Jomidar)
                         </option>
                         <option value="Elitebanga Fashions Limited (Shilpalay)">
-                          Elitebanga Fashions (Shilpalay)
+                          Elitebanga Fashions Limited (Shilpalay)
                         </option>
-                        <option value="Elitebanga Toiletries Ltd.">
-                          Elitebanga Toiletries Ltd.
-                        </option>
-                        <option value="Elitebanga Global Trade (Looklify)">
-                          Elitebanga Global Trade (Looklify)
-                        </option>
-                        <option value="Elitebanga Tech Ecosystem (KoriKhata)">
-                          Elitebanga Tech (KoriKhata)
+                        <option value="Elitebanga Global Trade Limited (Looklify)">
+                          Elitebanga Global Trade Limited (Looklify)
                         </option>
                         <option value="One World Hands (CSR)">
                           One World Hands (CSR)

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { GroupLogo } from "./BrandLogo";
 
 export function Footer() {
@@ -15,8 +15,8 @@ export function Footer() {
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300 text-justify">
               A diversified Bangladeshi business conglomerate uniting local
-              heritage with modern FMCG, cross-border commerce, proprietary
-              financial technology, and community stewardship.
+              heritage with quality food &amp; beverage, artisanal fashion,
+              cross-border commerce, and community stewardship.
             </p>
 
             <div className="mt-5 space-y-2 text-xs text-slate-300">
@@ -96,48 +96,26 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/businesses#jomidar"
+                  href="/businesses/food-and-beverage"
                   className="transition-colors hover:text-white"
                 >
-                  Elitebanga Food &amp; Beverage (Jomidar)
+                  Elitebanga Food &amp; Beverage Ltd.
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://shilpalay.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                >
-                  <span>Elitebanga Fashions (Shilpalay)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E5C158]" />
-                </a>
-              </li>
-              <li>
                 <Link
-                  href="/businesses#toiletries"
+                  href="/businesses/fashions"
                   className="transition-colors hover:text-white"
                 >
-                  Elitebanga Toiletries Ltd.
+                  Elitebanga Fashions Limited
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://looklify.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                >
-                  <span>Global Trade (Looklify)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E5C158]" />
-                </a>
-              </li>
-              <li>
                 <Link
-                  href="/businesses#korikhata"
+                  href="/businesses/global-trade"
                   className="transition-colors hover:text-white"
                 >
-                  Tech Ecosystem (KoriKhata)
+                  Elitebanga Global Trade Limited
                 </Link>
               </li>
             </ul>
@@ -191,7 +169,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-5">
             <span>Dhaka, Bangladesh</span>
             <span className="h-1 w-1 rounded-full bg-[#C59B27]" />
-            <span>Governed internally by KoriKhata (কড়িখাঁটি)</span>
+            <span>Building Tomorrow&apos;s Enterprises, Rooted in Heritage</span>
           </div>
         </div>
       </div>
