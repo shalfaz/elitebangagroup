@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { BrandLogoMarquee } from "@/components/BrandLogoMarquee";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
@@ -24,15 +25,13 @@ export const metadata: Metadata = {
     template: "%s | Elitebanga Group",
   },
   description:
-    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage (Jomidar), Fashions (Shilpalay), Toiletries, Global Trade (Looklify), Enterprise Tech (KoriKhata), and Social Impact (One World Hands).",
+    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage (Jomidar), Fashions (Shilpalay), Global Trade (Looklify), and Social Impact (One World Hands).",
   keywords: [
     "Elitebanga Group",
     "Bangladeshi Conglomerate",
     "Jomidar",
     "Shilpalay",
-    "Elitebanga Toiletries",
     "Looklify",
-    "KoriKhata",
     "One World Hands",
   ],
 };
@@ -50,6 +49,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-[#334155]">
         <Navbar />
         <main className="flex-1">{children}</main>
+        <BrandLogoMarquee />
         <Footer />
       </body>
     </html>

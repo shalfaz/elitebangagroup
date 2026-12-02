@@ -9,25 +9,57 @@ export interface NavItem {
   dropdown?: NavDropdownItem[];
 }
 
+export type BrandSurface = "white" | "leaf-green" | "ocean-blue";
+
+export interface SubsidiaryDetail {
+  slug: string;
+  companyName: string;
+  statusBadge: string;
+  categoryBadge: string;
+  companyLogoSrc: string;
+  logoScaleClass?: string;
+  monogram: string;
+  companyTagline: string;
+  companyOverview: string[];
+  keyOperations: string[];
+  metrics: { label: string; value: string }[];
+  contactEmail: string;
+  brand: {
+    name: string;
+    logoSrc: string;
+    logoScaleClass?: string;
+    surface: BrandSurface;
+    tagline: string;
+    story: string[];
+    offerings: string[];
+    websiteUrl?: string;
+  };
+}
+
+export interface BrandMarqueeItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  logoSrc: string;
+  logoScaleClass?: string;
+  href: string;
+  surface: BrandSurface;
+}
+
 export interface BusinessConcern {
   id: string;
+  slug: string;
   companyName: string;
   flagshipBrand: string;
-  bengaliName?: string;
   categoryBadge: string;
   logoSrc: string;
-  brandLogoSrc?: string;
+  brandLogoSrc: string;
   monogram: string;
   tagline: string;
   shortDescription: string;
-  extendedOverview: string;
-  focusAreas: string[];
-  metrics: { label: string; value: string }[];
   href?: string;
-  ctaLabel: string;
   isExternal: boolean;
   contactEmail: string;
-  iconKey: "utensils" | "shirt" | "sparkles" | "globe" | "database";
 }
 
 export interface MilestoneItem {
@@ -40,7 +72,7 @@ export interface MilestoneItem {
 export interface NewsItem {
   id: string;
   date: string;
-  category: "Press Release" | "Brand Story" | "Enterprise Tech" | "Social Impact";
+  category: "Press Release" | "Brand Story" | "Global Trade" | "Social Impact";
   subsidiary: string;
   title: string;
   summary: string;
@@ -104,155 +136,228 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-export const CORPORATE_STATS = [
-  { value: "5", label: "Strategic Business Concerns" },
-  { value: "64", label: "Districts Nationwide Reach" },
-  { value: "100%", label: "KoriKhata Digital Governance" },
-  { value: "Global", label: "Cross-Border Trade Network" },
+/** Core Operating Subsidiaries with Dedicated /businesses/[slug] Pages */
+export const SUBSIDIARIES: SubsidiaryDetail[] = [
+  {
+    slug: "food-and-beverage",
+    companyName: "Elitebanga Food & Beverage Ltd.",
+    statusBadge: "Active Operating Subsidiary",
+    categoryBadge: "Food & Beverage",
+    companyLogoSrc: "/logos/ebg_food_logo.jpg",
+    logoScaleClass: "h-28 md:h-32 scale-150",
+    monogram: "EF",
+    companyTagline:
+      "Elevating authentic Bangladeshi culinary heritage to modern national food-safety standards.",
+    companyOverview: [
+      "Elitebanga Food & Beverage Ltd. is the flagship consumer food manufacturing and distribution arm of Elitebanga Group. Built to bridge Bangladesh's rich agricultural heritage with modern hygienic processing, the company partners directly with farming cooperatives across key growing regions to guarantee pure, traceable, and unadulterated ingredients.",
+      "Operating with ISO-aligned quality assurance protocols and end-to-end supply chain visibility, the subsidiary serves retail chains, regional wholesalers, and institutional HoReCa buyers nationwide—delivering dependable taste, shelf integrity, and consistent supply across every district.",
+    ],
+    keyOperations: [
+      "Direct-from-origin agricultural sourcing & farmer cooperative partnerships",
+      "Modern hygienic processing, sorting, and moisture-locked packaging",
+      "Nationwide general trade, supermarket, and HoReCa distribution network",
+      "Strict batch-level quality assurance and cold/dry-chain governance",
+    ],
+    metrics: [
+      { label: "Flagship Brand", value: "Jomidar" },
+      { label: "Quality Standard", value: "ISO-Aligned QA" },
+      { label: "Channel", value: "National B2B & Retail" },
+    ],
+    contactEmail: "fnb@elitebangagroup.com",
+    brand: {
+      name: "Jomidar",
+      logoSrc: "/logos/ebf_band_jomider_logo.png",
+      logoScaleClass: "scale-[2.05]",
+      surface: "leaf-green",
+      tagline: "Timeless Bangladeshi culinary purity for every modern kitchen.",
+      story: [
+        "Jomidar celebrates the warmth, richness, and authenticity of traditional Bengali hospitality. Every Jomidar product is crafted to preserve heirloom flavor profiles while meeting the highest expectations of contemporary families for cleanliness, nutrition, and convenience.",
+        "From aromatic single-origin spices and pantry staples to traditional heritage beverages, Jomidar represents Elitebanga Group's uncompromising pledge: pure ingredients, honest sourcing, and unmistakable taste in every pack.",
+      ],
+      offerings: [
+        "Pure Single-Origin & Blended Heritage Spices",
+        "Artisanal Pantry Staples & Culinary Essentials",
+        "Traditional Refreshing Beverages & Mixes",
+        "Institutional & Bulk HoReCa Packaging",
+      ],
+    },
+  },
+  {
+    slug: "fashions",
+    companyName: "Elitebanga Fashions Limited",
+    statusBadge: "Active Operating Subsidiary",
+    categoryBadge: "Fashion & Apparel",
+    companyLogoSrc: "/logos/ebf_logo.png",
+    monogram: "EA",
+    companyTagline:
+      "Uniting master Bangladeshi textile artistry with precision contemporary tailoring.",
+    companyOverview: [
+      "Elitebanga Fashions Limited is the Group's dedicated apparel design, artisan sourcing, and heritage fashion subsidiary. Rooted in Bangladesh's centuries-old weaving excellence, the company invests directly in skilled handloom artisans and precision tailoring studios to produce elevated traditional menswear.",
+      "With vertically integrated design-to-fulfillment operations, Elitebanga Fashions Limited delivers small-batch exclusivity, refined fabric curation, and modern direct-to-consumer digital retail—bringing heritage Bangladeshi elegance to discerning customers at home and across the global diaspora.",
+    ],
+    keyOperations: [
+      "Direct partnerships with traditional Bangladeshi handloom & weaving clusters",
+      "In-house textile design, pattern engineering, and quality finishing",
+      "Ethical artisan compensation and heritage craft preservation",
+      "Seamless direct-to-consumer e-commerce and nationwide delivery",
+    ],
+    metrics: [
+      { label: "Flagship Brand", value: "Shilpalay" },
+      { label: "Specialty", value: "Handcrafted Panjabi" },
+      { label: "Channel", value: "Live D2C Platform" },
+    ],
+    contactEmail: "fashions@elitebangagroup.com",
+    brand: {
+      name: "Shilpalay",
+      logoSrc: "/logos/ebg_brand_shilpalay_logo.png",
+      surface: "white",
+      tagline: "Handcrafted traditional Panjabi and elevated heritage menswear.",
+      story: [
+        "Shilpalay transforms traditional Bangladeshi menswear into an expression of quiet luxury and cultural pride. Each Panjabi is thoughtfully cut from breathable fine cotton, silk blends, and authentic handloom fabrics adorned with intricate, understated embroidery.",
+        "Designed for festive occasions, corporate cultural gatherings, and everyday refined wear, Shilpalay delivers consistent sizing, superior stitching, and timeless silhouettes through its live digital storefront.",
+      ],
+      offerings: [
+        "Signature Handcrafted Festive & Heritage Panjabis",
+        "Fine Cotton & Handloom Everyday Menswear",
+        "Small-Batch Embroidered & Artisan Editions",
+        "Direct-to-Consumer Online Storefront & Gifting",
+      ],
+      websiteUrl: "https://shilpalay.vercel.app",
+    },
+  },
+  {
+    slug: "global-trade",
+    companyName: "Elitebanga Global Trade Limited",
+    statusBadge: "Active Operating Subsidiary",
+    categoryBadge: "Global Trade",
+    companyLogoSrc: "/logos/ebg_ebgtrade_logo.jpg",
+    monogram: "GT",
+    companyTagline:
+      "Connecting international supply networks with modern cross-border commerce.",
+    companyOverview: [
+      "Elitebanga Global Trade Limited drives the conglomerate's international sourcing, import-export facilitation, and cross-border digital commerce strategy. Built for speed, transparency, and commercial scale, the company bridges vetted global manufacturers with high-growth consumer and B2B markets.",
+      "Leveraging data-driven merchandising, streamlined customs coordination, and reliable last-mile fulfillment, Elitebanga Global Trade Limited empowers both everyday online shoppers and commercial buyers with seamless access to quality global goods.",
+    ],
+    keyOperations: [
+      "Verified international supplier sourcing and commercial procurement",
+      "Cross-border e-commerce infrastructure and catalog merchandising",
+      "Streamlined customs clearance and multi-corridor logistics",
+      "B2B wholesale trade facilitation and demand analytics",
+    ],
+    metrics: [
+      { label: "Flagship Platform", value: "Looklify" },
+      { label: "Footprint", value: "Cross-Border" },
+      { label: "Channel", value: "Live Trade Platform" },
+    ],
+    contactEmail: "trade@elitebangagroup.com",
+    brand: {
+      name: "Looklify",
+      logoSrc: "/logos/ebg_brand_looklify_logo.png",
+      surface: "white",
+      tagline: "Modern cross-border e-commerce and international trading platform.",
+      story: [
+        "Looklify reimagines how modern buyers discover and acquire global products. By combining curated international assortments with transparent pricing and dependable fulfillment, Looklify eliminates the friction traditionally associated with cross-border shopping and trade.",
+        "Backed by Elitebanga Global Trade Limited's logistics and governance backbone, Looklify continues to expand its product corridors and merchant partnerships across key international hubs.",
+      ],
+      offerings: [
+        "Curated Cross-Border Consumer & Lifestyle Catalog",
+        "Direct International Supplier Sourcing & Fulfillment",
+        "Transparent Order Tracking & Customer Support",
+        "B2B Commercial Procurement Corridors",
+      ],
+      websiteUrl: "https://looklify.vercel.app",
+    },
+  },
+];
+
+export function getSubsidiaryBySlug(slug: string): SubsidiaryDetail | undefined {
+  return SUBSIDIARIES.find((item) => item.slug === slug);
+}
+
+/** 4 Brands & Initiatives for Infinite Marquee Slideshow Above Footer */
+export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
+  {
+    id: "jomidar",
+    name: "Jomidar",
+    subtitle: "Food & Beverage",
+    logoSrc: "/logos/ebf_band_jomider_logo.png",
+    logoScaleClass: "scale-[2.25]",
+    href: "/businesses/food-and-beverage",
+    surface: "leaf-green",
+  },
+  {
+    id: "shilpalay",
+    name: "Shilpalay",
+    subtitle: "Heritage Fashion",
+    logoSrc: "/logos/ebg_brand_shilpalay_logo.png",
+    href: "/businesses/fashions",
+    surface: "white",
+  },
+  {
+    id: "looklify",
+    name: "Looklify",
+    subtitle: "Global Trade",
+    logoSrc: "/logos/ebg_brand_looklify_logo.png",
+    href: "/businesses/global-trade",
+    surface: "white",
+  },
+  {
+    id: "one-world-hands",
+    name: "One World Hands",
+    subtitle: "Community & CSR",
+    logoSrc: "/logos/ebg_community_owh_logo.png",
+    href: "/contribute#community",
+    surface: "ocean-blue",
+  },
 ];
 
 export const BUSINESS_CONCERNS: BusinessConcern[] = [
   {
     id: "jomidar",
+    slug: "food-and-beverage",
     companyName: "Elitebanga Food & Beverage Ltd.",
     flagshipBrand: "Jomidar",
     categoryBadge: "Food & Beverage",
-    logoSrc: "/logos/eb-fnb.png",
-    brandLogoSrc: "/logos/jomidar.png",
+    logoSrc: "/logos/ebg_food_logo.jpg",
+    brandLogoSrc: "/logos/ebf_band_jomider_logo.png",
     monogram: "JM",
     tagline: "Authentic heritage flavors crafted to modern national food-safety standards.",
     shortDescription:
-      "Jomidar brings time-honored Bangladeshi culinary staples and traditional beverages to contemporary households and institutional buyers through traceable sourcing and hygienic processing.",
-    extendedOverview:
-      "Operating as Elitebanga Food & Beverage Ltd., our flagship brand Jomidar partners directly with regional agricultural cooperatives across Bangladesh to preserve heirloom spice profiles, artisanal pantry essentials, and refreshing beverages. Every batch is governed by ISO-aligned quality assurance and real-time KoriKhata inventory controls—making Jomidar a dependable partner for national distributors, supermarkets, and HoReCa institutions.",
-    focusAreas: [
-      "Direct-from-origin agricultural procurement",
-      "ISO-aligned hygienic processing & QA",
-      "Nationwide retail & HoReCa distribution",
-      "Heritage consumer staples & beverages",
-    ],
-    metrics: [
-      { label: "Flagship Brand", value: "Jomidar" },
-      { label: "Distribution", value: "B2B & Retail" },
-    ],
-    ctaLabel: "Company Profile",
+      "Jomidar brings time-honored Bangladeshi culinary staples and traditional beverages to contemporary households and institutional buyers.",
     isExternal: false,
     contactEmail: "fnb@elitebangagroup.com",
-    iconKey: "utensils",
   },
   {
     id: "shilpalay",
+    slug: "fashions",
     companyName: "Elitebanga Fashions Limited",
     flagshipBrand: "Shilpalay",
     categoryBadge: "Fashion & Apparel",
-    logoSrc: "/logos/eb-fashion.png",
-    brandLogoSrc: "/logos/shilpalay.png",
+    logoSrc: "/logos/ebf_logo.png",
+    brandLogoSrc: "/logos/ebg_brand_shilpalay_logo.png",
     monogram: "SH",
     tagline: "Handcrafted traditional Panjabi and refined Bangladeshi heritage menswear.",
     shortDescription:
-      "Shilpalay celebrates Bangladesh's storied textile artistry by uniting master weavers with precision contemporary tailoring for discerning domestic and diaspora patrons.",
-    extendedOverview:
-      "Elitebanga Fashions Limited operates Shilpalay as a vertically integrated heritage apparel studio. By combining handloom fabrics, fine cotton weaves, and intricate embroidery with modern sizing consistency and direct-to-consumer fulfillment, Shilpalay preserves artisanal livelihoods while elevating Bangladeshi menswear.",
-    focusAreas: [
-      "Handcrafted signature Panjabi collections",
-      "Fine cotton & heritage handloom weaves",
-      "Direct-to-consumer digital storefront",
-      "Ethical artisan compensation & craft preservation",
-    ],
-    metrics: [
-      { label: "Flagship Brand", value: "Shilpalay" },
-      { label: "Platform", value: "Live Storefront" },
-    ],
+      "Shilpalay celebrates Bangladesh's storied textile artistry by uniting master weavers with precision contemporary tailoring.",
     href: "https://shilpalay.vercel.app",
-    ctaLabel: "Visit Platform",
     isExternal: true,
     contactEmail: "fashions@elitebangagroup.com",
-    iconKey: "shirt",
-  },
-  {
-    id: "toiletries",
-    companyName: "Elitebanga Toiletries Ltd.",
-    flagshipBrand: "Consumer & Personal Care",
-    categoryBadge: "Toiletries & FMCG",
-    logoSrc: "/logos/eb-toiletries.png",
-    monogram: "ET",
-    tagline: "Everyday hygiene, home care, and personal wellness formulated for modern families.",
-    shortDescription:
-      "Elitebanga Toiletries Ltd. develops accessible, dermatologically thoughtful personal care and household hygiene products engineered for high-velocity nationwide distribution.",
-    extendedOverview:
-      "As Elitebanga Group's dedicated FMCG personal and home care division, Elitebanga Toiletries Ltd. focuses on consistent formulation standards, safe ingredient sourcing, and scalable packaging. Built to serve urban and regional retail networks alike, the division bridges everyday affordability with dependable institutional quality.",
-    focusAreas: [
-      "Personal hygiene & daily skin care",
-      "Household cleaning & sanitation essentials",
-      "Quality-tested formulations & packaging",
-      "High-velocity nationwide FMCG trade",
-    ],
-    metrics: [
-      { label: "Division", value: "Consumer Care" },
-      { label: "Channel", value: "National FMCG" },
-    ],
-    ctaLabel: "Division Profile",
-    isExternal: false,
-    contactEmail: "toiletries@elitebangagroup.com",
-    iconKey: "sparkles",
   },
   {
     id: "looklify",
-    companyName: "Elitebanga Global Trade",
+    slug: "global-trade",
+    companyName: "Elitebanga Global Trade Limited",
     flagshipBrand: "Looklify",
     categoryBadge: "Global Trade",
-    logoSrc: "/logos/eb-trade.png",
-    brandLogoSrc: "/logos/looklify.png",
+    logoSrc: "/logos/ebg_ebgtrade_logo.jpg",
+    brandLogoSrc: "/logos/ebg_brand_looklify_logo.png",
     monogram: "LK",
     tagline: "Cross-border modern e-commerce and international sourcing gateway.",
     shortDescription:
-      "Looklify connects global suppliers with modern consumers and commercial buyers through transparent pricing, curated merchandising, and streamlined cross-border fulfillment.",
-    extendedOverview:
-      "Elitebanga Global Trade powers international commerce through Looklify—combining vetted cross-border supplier partnerships, demand analytics, and agile logistics to unlock global consumer and wholesale markets.",
-    focusAreas: [
-      "Cross-border e-commerce & global catalog",
-      "Verified international supplier sourcing",
-      "Streamlined customs & last-mile logistics",
-      "Data-driven merchandising & B2B sourcing",
-    ],
-    metrics: [
-      { label: "Flagship Platform", value: "Looklify" },
-      { label: "Reach", value: "Cross-Border" },
-    ],
+      "Looklify connects global suppliers with modern consumers and commercial buyers through transparent cross-border fulfillment.",
     href: "https://looklify.vercel.app",
-    ctaLabel: "Visit Platform",
     isExternal: true,
     contactEmail: "trade@elitebangagroup.com",
-    iconKey: "globe",
-  },
-  {
-    id: "korikhata",
-    companyName: "Elitebanga Tech Ecosystem",
-    flagshipBrand: "KoriKhata",
-    bengaliName: "কড়িখাঁটি",
-    categoryBadge: "Enterprise Tech",
-    logoSrc: "/logos/eb-tech.png",
-    brandLogoSrc: "/logos/korikhata.png",
-    monogram: "KK",
-    tagline: "Proprietary multi-tenant financial ledger & enterprise operations ERP.",
-    shortDescription:
-      "KoriKhata (কড়িখাঁটি) is Elitebanga Group's in-house digital core—delivering real-time double-entry accounting, multi-subsidiary treasury visibility, and audit-ready financial governance.",
-    extendedOverview:
-      "Engineered specifically for diversified Bangladeshi conglomerates, KoriKhata unifies financial operations across Food & Beverage, Fashions, Toiletries, Global Trade, and One World Hands inside a secure multi-tenant architecture. Role-based access controls, automated ledger reconciliation, supplier payables, and executive BI dashboards ensure institutional financial discipline at scale.",
-    focusAreas: [
-      "Multi-tenant group financial ledger",
-      "Real-time subsidiary treasury & P&L",
-      "Inventory & supply-chain reconciliation",
-      "Audit-ready compliance & role governance",
-    ],
-    metrics: [
-      { label: "Architecture", value: "Multi-Tenant ERP" },
-      { label: "Coverage", value: "100% Group Units" },
-    ],
-    ctaLabel: "Platform Overview",
-    isExternal: false,
-    contactEmail: "tech@elitebangagroup.com",
-    iconKey: "database",
   },
 ];
 
@@ -260,12 +365,12 @@ export const LEADERSHIP_PROFILES = [
   {
     name: "Board of Directors & Group Executive Council",
     role: "Corporate Governance & Strategic Capital Allocation",
-    bio: "Elitebanga Group is steered by an executive leadership council committed to disciplined capital allocation, institutional transparency, and generational value creation. Each concern operates with dedicated operational autonomy backed by centralized treasury, compliance, and technology stewardship.",
+    bio: "Elitebanga Group is steered by an executive leadership council committed to disciplined capital allocation, institutional transparency, and generational value creation. Each concern operates with dedicated operational autonomy backed by centralized treasury, compliance, and supply-chain stewardship.",
   },
   {
     name: "Subsidiary Managing Leadership",
     role: "Vertical Execution & Partner Excellence",
-    bio: "Our subsidiary leaders unite deep domain mastery across FMCG food processing, toiletries manufacturing, Bangladeshi textile craftsmanship, cross-border trade, and enterprise software engineering—ensuring every Elitebanga brand competes on uncompromising quality and partner trust.",
+    bio: "Our subsidiary leaders unite deep domain mastery across FMCG food processing, Bangladeshi textile craftsmanship, and cross-border international trade—ensuring every Elitebanga brand competes on uncompromising quality and partner trust.",
   },
 ];
 
@@ -275,7 +380,7 @@ export const MILESTONES: MilestoneItem[] = [
     badge: "Foundation",
     title: "Establishment of Elitebanga Group",
     description:
-      "Founded in Dhaka with an institutional mandate to modernize heritage Bangladeshi commerce through disciplined corporate governance and technology.",
+      "Founded in Dhaka with an institutional mandate to modernize heritage Bangladeshi commerce through disciplined corporate governance and quality.",
   },
   {
     year: "2022",
@@ -286,17 +391,17 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     year: "2024",
-    badge: "Global & Tech Core",
-    title: "Looklify Global Trade & KoriKhata Rollout",
+    badge: "Global Trade",
+    title: "Launch of Elitebanga Global Trade & Looklify",
     description:
-      "Expanded into cross-border e-commerce with Looklify and deployed KoriKhata (কড়িখাঁটি) as the unified multi-tenant ERP and accounting backbone.",
+      "Expanded into cross-border e-commerce and international sourcing with Looklify, connecting global suppliers with domestic and regional markets.",
   },
   {
     year: "2025–2026",
-    badge: "FMCG & Impact",
-    title: "Elitebanga Toiletries & One World Hands Expansion",
+    badge: "Scale & Impact",
+    title: "Nationwide B2B Expansion & One World Hands",
     description:
-      "Launched Elitebanga Toiletries Ltd. for nationwide personal care distribution while scaling bilingual community programs through One World Hands.",
+      "Accelerated nationwide distribution across our operating subsidiaries while scaling bilingual community development programs through One World Hands.",
   },
 ];
 
@@ -304,20 +409,20 @@ export const NEWS_ITEMS: NewsItem[] = [
   {
     id: "news-1",
     date: "November 2026",
-    category: "Enterprise Tech",
-    subsidiary: "KoriKhata (কড়িখাঁটি)",
-    title: "KoriKhata Unifies Real-Time Financial Governance Across All Five Group Concerns",
+    category: "Press Release",
+    subsidiary: "Elitebanga Food & Beverage Ltd.",
+    title: "Jomidar Expands Direct-from-Origin Agricultural Sourcing Across Northern Bangladesh",
     summary:
-      "Elitebanga Group completes full multi-tenant ERP rollout across Food & Beverage, Fashions, Toiletries, and Global Trade—cutting month-end reconciliation cycles by over 60%.",
+      "New farmer cooperative alliances strengthen Jomidar's ingredient traceability, fair farm-gate pricing, and nationwide distribution readiness.",
   },
   {
     id: "news-2",
     date: "October 2026",
-    category: "Press Release",
-    subsidiary: "Elitebanga Toiletries Ltd.",
-    title: "Elitebanga Toiletries Ltd. Announces Nationwide Distribution Expansion Plan",
+    category: "Global Trade",
+    subsidiary: "Looklify — Global Trade",
+    title: "Looklify Strengthens Cross-Border Fulfillment Corridors for B2B & Retail",
     summary:
-      "The Group's consumer and personal care division establishes regional warehousing partnerships to serve retail pharmacies and general trade outlets across all 64 districts.",
+      "New international sourcing alliances improve catalog reliability and accelerate customs clearance for modern commerce buyers.",
   },
   {
     id: "news-3",
@@ -341,19 +446,19 @@ export const NEWS_ITEMS: NewsItem[] = [
     id: "news-5",
     date: "July 2026",
     category: "Press Release",
-    subsidiary: "Looklify — Global Trade",
-    title: "Looklify Strengthens Cross-Border Fulfillment Corridors for B2B & Retail",
+    subsidiary: "Elitebanga Group",
+    title: "Elitebanga Group Strengthens Multi-Subsidiary Quality & Supply Chain Governance",
     summary:
-      "New international sourcing alliances improve catalog reliability and accelerate customs clearance for modern commerce buyers.",
+      "Unified operational benchmarks across Food & Beverage, Fashions, and Global Trade accelerate partner turnaround and retail reliability.",
   },
   {
     id: "news-6",
     date: "June 2026",
     category: "Brand Story",
-    subsidiary: "Jomidar — Food & Beverage",
-    title: "Jomidar Deepens Direct-from-Origin Agricultural Partnerships Across Northern Bangladesh",
+    subsidiary: "Elitebanga Group",
+    title: "Elitebanga Group Advances Workplace Safety & Sustainable Packaging Standards",
     summary:
-      "Working directly with farmer cooperatives ensures superior ingredient traceability, fair farm-gate pricing, and consistent culinary authenticity.",
+      "Group-wide ESG audits introduce recyclable packaging initiatives and enhanced occupational health benchmarks across all operating units.",
   },
 ];
 
@@ -368,30 +473,14 @@ export const CAREER_ROLES: CareerRole[] = [
   },
   {
     id: "role-2",
-    title: "FMCG Brand & Trade Marketing Lead",
-    subsidiary: "Elitebanga Toiletries Ltd.",
-    department: "Brand Management",
-    location: "Dhaka",
-    type: "Full-Time",
-  },
-  {
-    id: "role-3",
-    title: "Full-Stack Systems Engineer (KoriKhata)",
-    subsidiary: "Elitebanga Tech Ecosystem",
-    department: "Engineering",
-    location: "Dhaka (Hybrid)",
-    type: "Full-Time",
-  },
-  {
-    id: "role-4",
     title: "Cross-Border Trade Operations Specialist",
-    subsidiary: "Elitebanga Global Trade (Looklify)",
+    subsidiary: "Elitebanga Global Trade Limited (Looklify)",
     department: "Supply Chain",
     location: "Dhaka / Remote",
     type: "Full-Time",
   },
   {
-    id: "role-5",
+    id: "role-3",
     title: "Textile Production & Quality Assurance Lead",
     subsidiary: "Elitebanga Fashions Limited (Shilpalay)",
     department: "Production",
@@ -399,11 +488,27 @@ export const CAREER_ROLES: CareerRole[] = [
     type: "Full-Time",
   },
   {
-    id: "role-6",
+    id: "role-4",
+    title: "Food Quality Assurance & Compliance Officer",
+    subsidiary: "Elitebanga Food & Beverage Ltd. (Jomidar)",
+    department: "Quality Assurance",
+    location: "Dhaka",
+    type: "Full-Time",
+  },
+  {
+    id: "role-5",
     title: "Community Programs Coordinator",
     subsidiary: "One World Hands (CSR)",
     department: "Social Impact",
     location: "Dhaka / Field",
+    type: "Full-Time",
+  },
+  {
+    id: "role-6",
+    title: "Corporate Finance & Audit Analyst",
+    subsidiary: "Elitebanga Group Headquarters",
+    department: "Finance",
+    location: "Dhaka",
     type: "Full-Time",
   },
 ];

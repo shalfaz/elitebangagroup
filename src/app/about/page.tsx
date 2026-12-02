@@ -35,7 +35,7 @@ const CORE_VALUES = [
   {
     title: "Operational Precision",
     description:
-      "Data-driven supply chains and real-time multi-tenant ledger visibility powered by KoriKhata.",
+      "Data-driven supply chains, batch-level quality assurance, and disciplined financial governance across every concern.",
     icon: Cpu,
   },
   {
@@ -63,9 +63,9 @@ const CORE_FOCUS = [
   },
   {
     badge: "Focus 03",
-    title: "Proprietary Enterprise Digitization",
+    title: "Quality Assurance & Supply Excellence",
     description:
-      "Running 100% of subsidiary accounting, treasury, and inventory control on KoriKhata (কড়িখাঁটি) for institutional speed and audit readiness.",
+      "Enforcing rigorous ISO-aligned quality benchmarks, traceable agricultural and textile procurement, and dependable nationwide distribution.",
     icon: Cpu,
   },
   {
@@ -110,10 +110,9 @@ export default function AboutPage() {
                     institutional mandate: to build enduring Bangladeshi
                     enterprises that honor local heritage while competing at
                     modern global standards. Serving as a strategic holding and
-                    operational hub, the Group connects five specialized
-                    concerns across consumer staples, artisanal apparel,
-                    personal care, cross-border trade, and proprietary
-                    financial software.
+                    operational hub, the Group connects three core operating
+                    subsidiaries across Food &amp; Beverage, Artisanal Fashions,
+                    and Global Trade.
                   </p>
                   <p>
                     Rather than operating fragmented ventures, Elitebanga Group
@@ -121,25 +120,18 @@ export default function AboutPage() {
                     cultivated for{" "}
                     <strong className="font-semibold text-[#0B2240]">
                       Jomidar
-                    </strong>
-                    ,{" "}
+                    </strong>{" "}
+                    and{" "}
                     <strong className="font-semibold text-[#0B2240]">
                       Shilpalay
-                    </strong>
-                    , and{" "}
-                    <strong className="font-semibold text-[#0B2240]">
-                      Elitebanga Toiletries Ltd.
                     </strong>{" "}
-                    leverage the commercial agility of{" "}
+                    work hand-in-hand with the cross-border commercial
+                    infrastructure of{" "}
                     <strong className="font-semibold text-[#0B2240]">
                       Looklify
                     </strong>{" "}
-                    and the unified financial governance of our in-house
-                    multi-tenant ERP,{" "}
-                    <strong className="font-semibold text-[#0B2240]">
-                      KoriKhata (কড়িখাঁটি)
-                    </strong>
-                    .
+                    under unified corporate stewardship and institutional
+                    discipline.
                   </p>
                   <p>
                     Every commercial milestone is paired with a long-term

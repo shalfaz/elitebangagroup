@@ -54,7 +54,6 @@ export default function ContactPage() {
                       </h3>
                       <p className="text-xs font-semibold text-[#9A7611]">
                         {concern.flagshipBrand}
-                        {concern.bengaliName ? ` (${concern.bengaliName})` : ""}
                       </p>
                     </div>
                   </div>
@@ -91,12 +90,14 @@ export default function ContactPage() {
             <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#C59B27] hover:shadow-md">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <SubsidiaryLogo
-                    src="/logos/one-world-hands.png"
-                    alt="One World Hands"
-                    monogram="OW"
-                    size="sm"
-                  />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] p-1.5 shadow-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/logos/ebg_community_owh_logo.png"
+                      alt="One World Hands"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                   <div>
                     <h3 className="font-heading text-base font-bold text-[#0B2240]">
                       One World Hands

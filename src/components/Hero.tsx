@@ -22,7 +22,7 @@ const HERO_SLIDES: HeroSlide[] = [
     badge: "Group Heritage & Scale",
     headline: "Building Tomorrow's Enterprises, Rooted in Bangladeshi Heritage",
     subtitle:
-      "A diversified Bangladeshi conglomerate uniting five high-trust business verticals—spanning Food & Beverage, Fashions, Toiletries, Global Trade, and Proprietary ERP Technology.",
+      "A diversified Bangladeshi conglomerate uniting high-trust operating concerns—spanning Food & Beverage (Jomidar), Artisanal Fashions (Shilpalay), Global Trade (Looklify), and Social Impact.",
     imageSrc: "/images/hero-heritage.jpg",
     imageAlt: "Modern corporate skyline representing Elitebanga Group",
     primaryCta: { label: "Explore Our Businesses", href: "/businesses" },
@@ -30,13 +30,13 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "fmcg",
-    badge: "Food, Beverage & Consumer Care",
+    badge: "Food & Beverage Excellence",
     headline: "Pure Quality for Every Household",
     subtitle:
-      "Delivering authentic Bangladeshi culinary staples through Jomidar and trusted personal & household care through Elitebanga Toiletries Ltd.—engineered for nationwide distribution.",
+      "Delivering authentic Bangladeshi culinary staples and traditional beverages through Elitebanga Food & Beverage Ltd. and its flagship brand Jomidar—crafted for nationwide distribution.",
     imageSrc: "/images/hero-fmcg.jpg",
     imageAlt: "Quality-assured food and consumer care manufacturing",
-    primaryCta: { label: "Explore FMCG Divisions", href: "/businesses#jomidar" },
+    primaryCta: { label: "Explore Food & Beverage", href: "/businesses/food-and-beverage" },
     secondaryCta: { label: "Distribution Inquiries", href: "/contact" },
   },
   {
@@ -47,7 +47,7 @@ const HERO_SLIDES: HeroSlide[] = [
       "Celebrating timeless Bangladeshi handloom artistry with Shilpalay while connecting modern cross-border commerce and international sourcing through Looklify.",
     imageSrc: "/images/hero-fashion-trade.jpg",
     imageAlt: "Bangladeshi artisanal textiles and global trade",
-    primaryCta: { label: "Discover Shilpalay & Looklify", href: "/businesses#shilpalay" },
+    primaryCta: { label: "Discover Shilpalay & Looklify", href: "/businesses/fashions" },
     secondaryCta: { label: "Partner With Us", href: "/contact" },
   },
   {
