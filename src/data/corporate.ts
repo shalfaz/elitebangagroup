@@ -69,13 +69,22 @@ export interface MilestoneItem {
   description: string;
 }
 
+export type NewsCategory = "Brand Launch" | "CSR & Community" | "Corporate";
+
 export interface NewsItem {
   id: string;
+  slug: string;
   date: string;
-  category: "Press Release" | "Brand Story" | "Global Trade" | "Social Impact";
+  dateBn: string;
+  category: NewsCategory;
+  categoryBn: string;
   subsidiary: string;
   title: string;
+  titleBn: string;
   summary: string;
+  summaryBn: string;
+  body: string[];
+  bodyBn: string[];
 }
 
 export interface CareerRole {
@@ -166,8 +175,8 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     contactEmail: "fnb@elitebangagroup.com",
     brand: {
       name: "Jomidar",
-      logoSrc: "/logos/ebf_band_jomider_logo.png",
-      logoScaleClass: "scale-[2.05]",
+      logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
+      logoScaleClass: "scale-125",
       surface: "leaf-green",
       tagline: "Timeless Bangladeshi culinary purity for every modern kitchen.",
       story: [
@@ -252,7 +261,7 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     contactEmail: "trade@elitebangagroup.com",
     brand: {
       name: "Looklify",
-      logoSrc: "/logos/ebg_brand_looklify_logo.png",
+      logoSrc: "/logos/ebg_brand_looklify_logo.png?v=2",
       surface: "white",
       tagline: "Modern cross-border e-commerce and international trading platform.",
       story: [
@@ -280,8 +289,8 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     id: "jomidar",
     name: "Jomidar",
     subtitle: "Food & Beverage",
-    logoSrc: "/logos/ebf_band_jomider_logo.png",
-    logoScaleClass: "scale-[2.25]",
+    logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
+    logoScaleClass: "scale-[1.35]",
     href: "/businesses/food-and-beverage",
     surface: "leaf-green",
   },
@@ -297,7 +306,7 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     id: "looklify",
     name: "Looklify",
     subtitle: "Global Trade",
-    logoSrc: "/logos/ebg_brand_looklify_logo.png",
+    logoSrc: "/logos/ebg_brand_looklify_logo.png?v=2",
     href: "/businesses/global-trade",
     surface: "white",
   },
@@ -305,7 +314,7 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     id: "one-world-hands",
     name: "One World Hands",
     subtitle: "Community & CSR",
-    logoSrc: "/logos/ebg_community_owh_logo.png",
+    logoSrc: "/logos/ebg_community_owh_logo.png?v=2",
     href: "/contribute#community",
     surface: "ocean-blue",
   },
@@ -408,59 +417,155 @@ export const MILESTONES: MilestoneItem[] = [
 export const NEWS_ITEMS: NewsItem[] = [
   {
     id: "news-1",
+    slug: "jomidar-expands-direct-agricultural-sourcing-bangladesh",
     date: "November 2026",
-    category: "Press Release",
+    dateBn: "নভেম্বর ২০২৬",
+    category: "Brand Launch",
+    categoryBn: "ব্র্যান্ড লঞ্চ",
     subsidiary: "Elitebanga Food & Beverage Ltd.",
     title: "Jomidar Expands Direct-from-Origin Agricultural Sourcing Across Northern Bangladesh",
+    titleBn: "উত্তর বাংলাদেশে সরাসরি কৃষি উৎস নেটওয়ার্ক সম্প্রসারণ করেছে জমিদার",
     summary:
       "New farmer cooperative alliances strengthen Jomidar's ingredient traceability, fair farm-gate pricing, and nationwide distribution readiness.",
+    summaryBn:
+      "নতুন কৃষক সমবায় অংশীদারিত্ব জমিদারের উপাদানের বিশুদ্ধতা, ন্যায্য মূল্য এবং দেশব্যাপী সরবরাহ সক্ষমতা আরও শক্তিশালী করেছে।",
+    body: [
+      "Elitebanga Food & Beverage Ltd. has announced a major expansion of its direct-from-origin agricultural sourcing network across northern Bangladesh to support growing nationwide demand for its flagship brand, Jomidar.",
+      "Through direct agreements with regional farming cooperatives, Jomidar secures single-origin spices and heirloom culinary staples straight from harvest—eliminating unnecessary middlemen while ensuring fair farm-gate compensation for local growers.",
+      "Every harvested lot undergoes strict moisture control, laboratory purity screening, and ISO-aligned hygienic packaging before entering Jomidar's national retail and HoReCa distribution channels.",
+    ],
+    bodyBn: [
+      "এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেড তার ফ্ল্যাগশিপ ব্র্যান্ড জমিদারের দেশব্যাপী ক্রমবর্ধমান চাহিদা পূরণে উত্তর বাংলাদেশে সরাসরি কৃষি উৎস নেটওয়ার্ক সম্প্রসারণের ঘোষণা দিয়েছে।",
+      "আঞ্চলিক কৃষক সমবায়ের সাথে সরাসরি চুক্তির মাধ্যমে জমিদার খাঁটি মসলা ও ঐতিহ্যবাহী খাদ্যপণ্য সরাসরি মাঠ থেকে সংগ্রহ করছে—যাতে কৃষকরা ন্যায্য মূল্য পান এবং ভোক্তারা পান শতভাগ বিশুদ্ধতা।",
+      "প্রতিটি ব্যাচ কঠোর মান নিয়ন্ত্রণ, আর্দ্রতা পরীক্ষা এবং স্বাস্থ্যসম্মত প্যাকেজিংয়ের মাধ্যমে দেশব্যাপী খুচরা ও প্রাতিষ্ঠানিক বাজারে সরবরাহ করা হচ্ছে।",
+    ],
   },
   {
     id: "news-2",
+    slug: "shilpalay-artisanal-heritage-panjabi-collection",
     date: "October 2026",
-    category: "Global Trade",
-    subsidiary: "Looklify — Global Trade",
-    title: "Looklify Strengthens Cross-Border Fulfillment Corridors for B2B & Retail",
+    dateBn: "অক্টোবর ২০২৬",
+    category: "Brand Launch",
+    categoryBn: "ব্র্যান্ড লঞ্চ",
+    subsidiary: "Elitebanga Fashions Limited",
+    title: "Shilpalay Unveils Artisanal Heritage Panjabi Collection Supporting Local Weavers",
+    titleBn: "দেশীয় তাঁতশিল্পীদের পাশে দাঁড়িয়ে শিল্পালয়ের নতুন ঐতিহ্যবাহী পাঞ্জাবি কালেকশন",
     summary:
-      "New international sourcing alliances improve catalog reliability and accelerate customs clearance for modern commerce buyers.",
+      "Our latest seasonal line deepens direct income pathways for master craftsmen across traditional Bangladeshi handloom clusters while expanding diaspora fulfillment.",
+    summaryBn:
+      "নতুন এই কালেকশন ঐতিহ্যবাহী তাঁতশিল্পীদের সরাসরি আয়ের সুযোগ বাড়ানোর পাশাপাশি দেশ-বিদেশে গ্রাহকদের হাতে নান্দনিক পাঞ্জাবি পৌঁছে দিচ্ছে।",
+    body: [
+      "Elitebanga Fashions Limited has unveiled Shilpalay's newest Artisanal Heritage Panjabi collection, crafted in collaboration with master handloom weavers and embroidery artisans across Bangladesh.",
+      "Focusing on breathable fine cottons, subtle hand-stitched motifs, and precision contemporary tailoring, the collection reflects Shilpalay's mission to make heritage Bangladeshi menswear effortless for festive and formal occasions alike.",
+      "Customers across Bangladesh and the global diaspora can explore the complete seasonal lineup directly through Shilpalay's live digital storefront.",
+    ],
+    bodyBn: [
+      "এলিটবঙ্গ ফ্যাশনস লিমিটেড দেশের ঐতিহ্যবাহী তাঁত ও সূচিশিল্পীদের সাথে যৌথভাবে শিল্পালয়ের নতুন আর্টিসানাল হেরিটেজ পাঞ্জাবি কালেকশন উন্মোচন করেছে।",
+      "আরামদায়ক সুতি কাপড়, সূক্ষ্ম কারুকাজ এবং আধুনিক টেইলরিংয়ের সমন্বয়ে তৈরি এই কালেকশন উৎসব ও প্রাতিষ্ঠানিক অনুষ্ঠানের জন্য অনন্য।",
+      "দেশ ও প্রবাসের গ্রাহকরা শিল্পালয়ের লাইভ অনলাইন প্ল্যাটফর্ম থেকে সরাসরি নতুন কালেকশন সংগ্রহ করতে পারবেন।",
+    ],
   },
   {
     id: "news-3",
+    slug: "one-world-hands-bilingual-community-education-welfare-drive",
     date: "September 2026",
-    category: "Brand Story",
-    subsidiary: "Shilpalay — Fashions",
-    title: "Shilpalay Unveils Artisanal Heritage Panjabi Collection Supporting Local Weavers",
+    dateBn: "সেপ্টেম্বর ২০২৬",
+    category: "CSR & Community",
+    categoryBn: "সিএসআর ও কমিউনিটি",
+    subsidiary: "One World Hands",
+    title: "One World Hands Scales Bilingual Community Education & Welfare Drive",
+    titleBn: "দেশজুড়ে শিক্ষা ও মানবিক সহায়তা কার্যক্রম সম্প্রসারণ করেছে One World Hands",
     summary:
-      "Our latest seasonal line deepens direct income pathways for master craftsmen across traditional Bangladeshi handloom clusters while expanding diaspora fulfillment.",
+      "Elitebanga Group's CSR arm broadens grassroots literacy, youth mentorship, and seasonal humanitarian relief programs across underserved communities.",
+    summaryBn:
+      "এলিটবঙ্গ গ্রুপের সামাজিক কল্যাণ উদ্যোগ One World Hands সুবিধাবঞ্চিত এলাকায় শিক্ষা, তরুণদের দক্ষতা উন্নয়ন এবং মৌসুমী ত্রাণ কার্যক্রম জোরদার করেছে।",
+    body: [
+      "One World Hands, the flagship humanitarian and social welfare initiative of Elitebanga Group, has expanded its bilingual community education and seasonal relief programs to reach additional underserved districts.",
+      "Key initiatives include distributing school supplies and educational stipends for first-generation learners, conducting youth digital literacy workshops, and maintaining transparent field-verified case tracking for winter and emergency relief.",
+      "Through its bilingual English and Bangla portal, One World Hands continues to build an accountable bridge between community needs and structured social support.",
+    ],
+    bodyBn: [
+      "এলিটবঙ্গ গ্রুপের ফ্ল্যাগশিপ মানবিক উদ্যোগ One World Hands দেশের আরও নতুন সুবিধাবঞ্চিত জেলায় শিক্ষা ও সামাজিক কল্যাণ কার্যক্রম সম্প্রসারণ করেছে।",
+      "এর আওতায় শিক্ষার্থীদের মাঝে শিক্ষা উপকরণ ও বৃত্তি বিতরণ, তরুণদের ডিজিটাল দক্ষতা কর্মশালা এবং স্বচ্ছ যাচাইয়ের মাধ্যমে শীতবস্ত্র ও জরুরি ত্রাণ সহায়তা প্রদান করা হচ্ছে।",
+      "ইংরেজি ও বাংলা দ্বিভাষিক প্ল্যাটফর্মের মাধ্যমে One World Hands স্বচ্ছ ও জবাবদিহিমূলক মানবিক সহায়তা নিশ্চিত করছে।",
+    ],
   },
   {
     id: "news-4",
+    slug: "looklify-strengthens-cross-border-fulfillment-corridors",
     date: "August 2026",
-    category: "Social Impact",
-    subsidiary: "One World Hands",
-    title: "One World Hands Scales Bilingual Community Education & Welfare Drive",
+    dateBn: "আগস্ট ২০২৬",
+    category: "Corporate",
+    categoryBn: "কর্পোরেট",
+    subsidiary: "Elitebanga Global Trade Limited",
+    title: "Looklify Strengthens Cross-Border Fulfillment Corridors for B2B & Retail",
+    titleBn: "বিটুবি ও খুচরা বাণিজ্যে ক্রস-বর্ডার সরবরাহ করিডোর জোরদার করেছে Looklify",
     summary:
-      "Elitebanga Group's CSR arm broadens grassroots literacy, youth mentorship, and seasonal humanitarian relief programs across underserved communities.",
+      "New international sourcing alliances improve catalog reliability and accelerate customs clearance for modern commerce buyers.",
+    summaryBn:
+      "নতুন আন্তর্জাতিক সোর্সিং অংশীদারিত্ব পণ্যের প্রাপ্যতা বাড়িয়েছে এবং দ্রুত কাস্টমস ও ডেলিভারি প্রক্রিয়া নিশ্চিত করছে।",
+    body: [
+      "Elitebanga Global Trade Limited has finalized new international supplier and logistics partnerships to expand cross-border fulfillment speed on its flagship commerce platform, Looklify.",
+      "The upgraded trade corridors reduce transit lead times and strengthen end-to-end order visibility for both individual online shoppers and institutional wholesale procurement partners.",
+      "This milestone reinforces Elitebanga Group's commitment to connecting Bangladesh with transparent, modern international trade infrastructure.",
+    ],
+    bodyBn: [
+      "এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেড তার ফ্ল্যাগশিপ প্ল্যাটফর্ম Looklify-এর আন্তর্জাতিক সরবরাহ গতি বাড়াতে নতুন গ্লোবাল সাপ্লায়ার ও লজিস্টিকস অংশীদারিত্ব সম্পন্ন করেছে।",
+      "এই নতুন ট্রেড করিডোরের ফলে পণ্য পরিবহনের সময় কমেছে এবং খুচরা ও প্রাতিষ্ঠানিক ক্রেতাদের জন্য অর্ডার ট্র্যাকিং আরও স্বচ্ছ হয়েছে।",
+      "এটি বাংলাদেশকে আধুনিক আন্তর্জাতিক বাণিজ্যের সাথে যুক্ত করার ক্ষেত্রে এলিটবঙ্গ গ্রুপের অঙ্গীকারকে আরও দৃঢ় করেছে।",
+    ],
   },
   {
     id: "news-5",
+    slug: "elitebanga-group-multi-subsidiary-quality-governance",
     date: "July 2026",
-    category: "Press Release",
+    dateBn: "জুলাই ২০২৬",
+    category: "Corporate",
+    categoryBn: "কর্পোরেট",
     subsidiary: "Elitebanga Group",
     title: "Elitebanga Group Strengthens Multi-Subsidiary Quality & Supply Chain Governance",
+    titleBn: "সকল অঙ্গপ্রতিষ্ঠানে সমন্বিত মান নিয়ন্ত্রণ ও সাপ্লাই চেইন সুশাসন জোরদার করেছে এলিটবঙ্গ গ্রুপ",
     summary:
       "Unified operational benchmarks across Food & Beverage, Fashions, and Global Trade accelerate partner turnaround and retail reliability.",
+    summaryBn:
+      "খাদ্য ও পানীয়, ফ্যাশন এবং গ্লোবাল ট্রেড জুড়ে সমন্বিত মানদণ্ড পরিবেশক ও গ্রাহকদের আস্থা আরও সুদৃঢ় করেছে।",
+    body: [
+      "Elitebanga Group has completed a group-wide governance review establishing unified quality assurance, vendor compliance, and distribution turnaround benchmarks across all three operating subsidiaries.",
+      "By harmonizing procurement documentation and batch audit protocols across Food & Beverage, Fashions, and Global Trade, the Group ensures partners experience consistent institutional reliability regardless of vertical.",
+    ],
+    bodyBn: [
+      "এলিটবঙ্গ গ্রুপ তার তিনটি প্রধান অঙ্গপ্রতিষ্ঠানে সমন্বিত মান নিয়ন্ত্রণ, ভেন্ডর কমপ্লায়েন্স এবং দ্রুত সরবরাহ নিশ্চিত করতে গ্রুপ-ব্যাপী সুশাসন মানদণ্ড বাস্তবায়ন করেছে।",
+      "খাদ্য ও পানীয়, ফ্যাশন ও গ্লোবাল ট্রেডে অভিন্ন অডিট ও মান যাচাই প্রক্রিয়া চালু হওয়ায় ব্যবসায়িক অংশীদারদের সেবা আরও নির্ভরযোগ্য হয়েছে।",
+    ],
   },
   {
     id: "news-6",
+    slug: "elitebanga-group-workplace-safety-sustainable-packaging",
     date: "June 2026",
-    category: "Brand Story",
+    dateBn: "জুন ২০২৬",
+    category: "CSR & Community",
+    categoryBn: "সিএসআর ও কমিউনিটি",
     subsidiary: "Elitebanga Group",
     title: "Elitebanga Group Advances Workplace Safety & Sustainable Packaging Standards",
+    titleBn: "কর্মক্ষেত্রের নিরাপত্তা ও পরিবেশবান্ধব প্যাকেজিং মানদণ্ডে নতুন অগ্রগতি",
     summary:
       "Group-wide ESG audits introduce recyclable packaging initiatives and enhanced occupational health benchmarks across all operating units.",
+    summaryBn:
+      "গ্রুপ-ব্যাপী ইএসজি অডিটের মাধ্যমে রিসাইক্লেবল প্যাকেজিং এবং উন্নত কর্মক্ষেত্র নিরাপত্তা ব্যবস্থা চালু করা হয়েছে।",
+    body: [
+      "As part of its annual environmental and workplace stewardship review, Elitebanga Group has introduced updated occupational safety checklists and recyclable packaging targets across its operational facilities.",
+      "The program prioritizes safe working environments for warehouse teams and partner handloom artisans while progressively lowering single-use plastic footprint across consumer SKUs.",
+    ],
+    bodyBn: [
+      "বার্ষিক পরিবেশ ও কর্মক্ষেত্র নিরাপত্তা পর্যালোচনার অংশ হিসেবে এলিটবঙ্গ গ্রুপ তার সকল কার্যক্রমে উন্নত নিরাপত্তা মানদণ্ড এবং রিসাইক্লেবল প্যাকেজিং লক্ষ্যমাত্রা চালু করেছে।",
+      "এই উদ্যোগের মাধ্যমে কর্মী ও তাঁতশিল্পীদের নিরাপদ কর্মপরিবেশ নিশ্চিত করার পাশাপাশি ভোক্তাপণ্যে প্লাস্টিকের ব্যবহার ক্রমান্বয়ে কমানো হচ্ছে।",
+    ],
   },
 ];
+
+export function getNewsBySlug(slug: string): NewsItem | undefined {
+  return NEWS_ITEMS.find((item) => item.slug === slug);
+}
 
 export const CAREER_ROLES: CareerRole[] = [
   {

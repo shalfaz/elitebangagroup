@@ -8,7 +8,7 @@ interface GroupLogoProps {
 }
 
 export function GroupLogo({ size = "nav" }: GroupLogoProps) {
-  const heightClass = size === "footer" ? "h-16" : "h-14 md:h-16";
+  const heightClass = size === "footer" ? "h-14 sm:h-16" : "h-11 md:h-15";
 
   return (
     <div className="flex shrink-0 items-center">

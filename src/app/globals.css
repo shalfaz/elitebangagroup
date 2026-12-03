@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
   --color-navy: #0B2240;
   --color-navy-deep: #102A43;
   --color-cool-gray: #F4F7FA;
@@ -13,8 +13,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     color-scheme: light;
+    overflow-x: clip;
   }
 
   body {
@@ -23,7 +24,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -35,6 +36,27 @@
     font-family: var(--font-heading);
     color: #0b2240;
   }
+
+  /* Normalized Bengali typography metrics to prevent layout shift on EN <-> বাং switch */
+  html[data-lang="bn"] body {
+    font-family: var(--font-hind-siliguri), var(--font-inter), sans-serif;
+    line-height: 1.75;
+  }
+
+  html[data-lang="bn"] h1,
+  html[data-lang="bn"] h2,
+  html[data-lang="bn"] h3,
+  html[data-lang="bn"] h4,
+  html[data-lang="bn"] h5,
+  html[data-lang="bn"] h6 {
+    font-family: var(--font-hind-siliguri), var(--font-plus-jakarta), sans-serif;
+    line-height: 1.42;
+    letter-spacing: 0 !important;
+  }
+
+  html[data-lang="bn"] p {
+    line-height: 1.75;
+  }
 }
 
 /* Uniform corporate pill badges — Clean Slate & Royal Metallic Gold */
@@ -44,6 +66,16 @@
 
 .corporate-badge-gold {
   @apply inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/40 bg-[#C59B27]/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#9A7611] uppercase;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle corporate architectural grid background */
@@ -72,4 +104,23 @@
 
 .marquee-wrapper:hover .animate-marquee {
   animation-play-state: paused;
+}
+
+/* Clean print styles for Corporate Profile PDF export */
+@media print {
+  header,
+  footer,
+  .no-print,
+  section[aria-label="Our Brands and Initiatives"] {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0b2240 !important;
+  }
 }
