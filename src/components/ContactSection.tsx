@@ -9,6 +9,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 type InquiryCategory =
   | "General Inquiry"
@@ -35,6 +36,9 @@ const INITIAL_FORM: FormState = {
 };
 
 export function ContactSection() {
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
+
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
 
@@ -49,20 +53,24 @@ export function ContactSection() {
   };
 
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
           {/* Left Column: Corporate Office & Partnership Details */}
           <div className="flex h-full flex-col justify-between">
             <div>
-              <span className="corporate-badge-gold">Get In Touch</span>
+              <span className="corporate-badge-gold">
+                {isBn ? "যোগাযোগ করুন" : "Get In Touch"}
+              </span>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240]">
-                Corporate Office &amp; Partnerships
+                {isBn
+                  ? "কর্পোরেট কার্যালয় ও অংশীদারিত্ব"
+                  : "Corporate Office & Partnerships"}
               </h2>
               <p className="mt-4 text-sm leading-7 text-[#334155] sm:text-[15px] text-justify">
-                Reach our Dhaka corporate office for general communications,
-                regional distribution, strategic brand alliances, or investor
-                relations across Elitebanga Group&apos;s operating concerns.
+                {isBn
+                  ? "সাধারণ যোগাযোগ, আঞ্চলিক ডিস্ট্রিবিউশন, ব্র্যান্ড অংশীদারিত্ব বা বিনিয়োগ সংক্রান্ত বিষয়ে আমাদের ঢাকা প্রধান কার্যালয়ে যোগাযোগ করুন।"
+                  : "Reach our Dhaka corporate office for general communications, regional distribution, strategic brand alliances, or investor relations across Elitebanga Group's operating concerns."}
               </p>
             </div>
 
@@ -74,12 +82,22 @@ export function ContactSection() {
                 </span>
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#0B2240]">
-                    Corporate Headquarters
+                    {isBn ? "প্রধান কার্যালয়" : "Corporate Headquarters"}
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#334155]">
-                    Elitebanga Group Corporate House
-                    <br />
-                    Dhaka, Bangladesh
+                    {isBn ? (
+                      <>
+                        এলিটবঙ্গ গ্রুপ কর্পোরেট হাউস
+                        <br />
+                        ঢাকা, বাংলাদেশ
+                      </>
+                    ) : (
+                      <>
+                        Elitebanga Group Corporate House
+                        <br />
+                        Dhaka, Bangladesh
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -91,7 +109,9 @@ export function ContactSection() {
                 </span>
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#0B2240]">
-                    General &amp; Corporate Inquiries
+                    {isBn
+                      ? "সাধারণ ও কর্পোরেট অনুসন্ধান"
+                      : "General & Corporate Inquiries"}
                   </h3>
                   <div className="mt-1 space-y-1 text-sm text-[#334155]">
                     <p>
@@ -121,12 +141,14 @@ export function ContactSection() {
                 </span>
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#0B2240]">
-                    Investor, Distribution &amp; Corporate Partnerships
+                    {isBn
+                      ? "বিনিয়োগ, ডিস্ট্রিবিউশন ও কর্পোরেট পার্টনারশিপ"
+                      : "Investor, Distribution & Corporate Partnerships"}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#334155] text-justify">
-                    Dedicated commercial support for Jomidar regional
-                    distribution, Shilpalay retail partnerships, Looklify
-                    cross-border trade, and institutional investor inquiries.
+                    {isBn
+                      ? "জমিদারের আঞ্চলিক ডিস্ট্রিবিউশন, শিল্পালয়ের রিটেইল অংশীদারিত্ব, Looklify ক্রস-বর্ডার বাণিজ্য এবং প্রাতিষ্ঠানিক বিনিয়োগ বিষয়ে বিশেষায়িত সহায়তা।"
+                      : "Dedicated commercial support for Jomidar regional distribution, Shilpalay retail partnerships, Looklify cross-border trade, and institutional investor inquiries."}
                   </p>
                 </div>
               </div>
@@ -138,10 +160,12 @@ export function ContactSection() {
                 </span>
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#0B2240]">
-                    Business Hours
+                    {isBn ? "অফিস সময়সূচি" : "Business Hours"}
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-[#334155]">
-                    Sunday – Thursday, 9:00 AM – 6:00 PM (BST)
+                    {isBn
+                      ? "রবিবার – বৃহস্পতিবার, সকাল ৯:০০ – সন্ধ্যা ৬:০০ (BST)"
+                      : "Sunday – Thursday, 9:00 AM – 6:00 PM (BST)"}
                   </p>
                 </div>
               </div>
@@ -154,11 +178,12 @@ export function ContactSection() {
               <div>
                 <div className="border-b border-slate-100 pb-4">
                   <h3 className="font-heading text-xl font-extrabold text-[#0B2240]">
-                    Send Us a Message
+                    {isBn ? "আমাদের বার্তা পাঠান" : "Send Us a Message"}
                   </h3>
                   <p className="mt-1 text-xs text-slate-500">
-                    Select an inquiry category below and our corporate desk will
-                    respond within 1–2 business days.
+                    {isBn
+                      ? "নিচের ফর্মটি পূরণ করুন, আমাদের টিম ১–২ কর্মদিবসের মধ্যে আপনার সাথে যোগাযোগ করবে।"
+                      : "Select an inquiry category below and our corporate desk will respond within 1–2 business days."}
                   </p>
                 </div>
               </div>
@@ -169,27 +194,19 @@ export function ContactSection() {
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </div>
                   <h4 className="mt-4 font-heading text-xl font-bold text-[#0B2240]">
-                    Message Received
+                    {isBn ? "বার্তা গৃহীত হয়েছে" : "Message Received"}
                   </h4>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#334155]">
-                    Thank you,{" "}
-                    <strong className="font-semibold text-[#0B2240]">
-                      {form.fullName}
-                    </strong>
-                    . Your{" "}
-                    <strong className="font-semibold text-[#0B2240]">
-                      {form.category}
-                    </strong>{" "}
-                    submission has been routed to the appropriate Elitebanga
-                    Group desk. We will reply to{" "}
-                    <span className="underline">{form.email}</span> shortly.
+                    {isBn
+                      ? `ধন্যবাদ, ${form.fullName}। আপনার বার্তা সফলভাবে আমাদের কর্পোরেট ডেস্কে পৌঁছেছে। আমরা শীঘ্রই ${form.email} ঠিকানায় উত্তর পাঠাব।`
+                      : `Thank you, ${form.fullName}. Your ${form.category} submission has been routed to the appropriate Elitebanga Group desk. We will reply to ${form.email} shortly.`}
                   </p>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="mt-6 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611]"
                   >
-                    Send Another Message
+                    {isBn ? "আরেকটি বার্তা পাঠান" : "Send Another Message"}
                   </button>
                 </div>
               ) : (
@@ -203,14 +220,14 @@ export function ContactSection() {
                         htmlFor="fullName"
                         className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
-                        Full Name
+                        {isBn ? "পূর্ণ নাম" : "Full Name"}
                       </label>
                       <input
                         id="fullName"
                         name="fullName"
                         type="text"
                         required
-                        placeholder="Your full name"
+                        placeholder={isBn ? "আপনার নাম" : "Your full name"}
                         value={form.fullName}
                         onChange={(e) =>
                           setForm((prev) => ({
@@ -218,7 +235,7 @@ export function ContactSection() {
                             fullName: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
+                        className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       />
                     </div>
 
@@ -227,7 +244,7 @@ export function ContactSection() {
                         htmlFor="email"
                         className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
-                        Email Address
+                        {isBn ? "ইমেইল ঠিকানা" : "Email Address"}
                       </label>
                       <input
                         id="email"
@@ -242,7 +259,7 @@ export function ContactSection() {
                             email: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
+                        className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       />
                     </div>
                   </div>
@@ -253,7 +270,7 @@ export function ContactSection() {
                         htmlFor="phone"
                         className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
-                        Phone Number
+                        {isBn ? "ফোন নম্বর" : "Phone Number"}
                       </label>
                       <input
                         id="phone"
@@ -267,7 +284,7 @@ export function ContactSection() {
                             phone: e.target.value,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
+                        className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       />
                     </div>
 
@@ -276,7 +293,7 @@ export function ContactSection() {
                         htmlFor="category"
                         className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                       >
-                        Inquiry Category
+                        {isBn ? "বিষয়ের ধরন" : "Inquiry Category"}
                       </label>
                       <select
                         id="category"
@@ -288,17 +305,21 @@ export function ContactSection() {
                             category: e.target.value as InquiryCategory,
                           }))
                         }
-                        className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
+                        className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0B2240] focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                       >
-                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="General Inquiry">
+                          {isBn ? "সাধারণ অনুসন্ধান" : "General Inquiry"}
+                        </option>
                         <option value="Distribution & Supply">
-                          Distribution &amp; Supply
+                          {isBn
+                            ? "ডিস্ট্রিবিউশন ও সরবরাহ"
+                            : "Distribution & Supply"}
                         </option>
                         <option value="Brand Partnership">
-                          Brand Partnership
+                          {isBn ? "ব্র্যান্ড পার্টনারশিপ" : "Brand Partnership"}
                         </option>
                         <option value="Investor Relations">
-                          Investor Relations
+                          {isBn ? "বিনিয়োগ সম্পর্ক" : "Investor Relations"}
                         </option>
                       </select>
                     </div>
@@ -309,14 +330,18 @@ export function ContactSection() {
                       htmlFor="subject"
                       className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                     >
-                      Subject
+                      {isBn ? "বিষয়" : "Subject"}
                     </label>
                     <input
                       id="subject"
                       name="subject"
                       type="text"
                       required
-                      placeholder="Brief subject of your inquiry"
+                      placeholder={
+                        isBn
+                          ? "আপনার বার্তার সংক্ষিপ্ত বিষয়"
+                          : "Brief subject of your inquiry"
+                      }
                       value={form.subject}
                       onChange={(e) =>
                         setForm((prev) => ({
@@ -324,7 +349,7 @@ export function ContactSection() {
                           subject: e.target.value,
                         }))
                       }
-                      className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
+                      className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-[#0B2240] placeholder:text-slate-400 focus:border-[#C59B27] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/20"
                     />
                   </div>
 
@@ -333,14 +358,18 @@ export function ContactSection() {
                       htmlFor="message"
                       className="block text-xs font-semibold tracking-wide text-[#0B2240] uppercase"
                     >
-                      Message
+                      {isBn ? "বার্তা" : "Message"}
                     </label>
                     <textarea
                       id="message"
                       name="message"
                       rows={5}
                       required
-                      placeholder="Share your message, distribution region, partnership scope, or investment inquiry..."
+                      placeholder={
+                        isBn
+                          ? "আপনার বার্তা, ডিস্ট্রিবিউশন এলাকা বা অংশীদারিত্বের বিস্তারিত লিখুন..."
+                          : "Share your message, distribution region, partnership scope, or investment inquiry..."
+                      }
                       value={form.message}
                       onChange={(e) =>
                         setForm((prev) => ({
@@ -355,9 +384,9 @@ export function ContactSection() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B2240] px-7 py-3.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#102A43] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B2240] px-7 py-3.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#102A43] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 sm:w-auto"
                     >
-                      <span>Submit Message</span>
+                      <span>{isBn ? "বার্তা পাঠান" : "Submit Message"}</span>
                       <ArrowRight
                         className="h-4 w-4 text-[#E5C158]"
                         aria-hidden="true"
