@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getTranslations } from "@/data/translations";
-import { Hero } from "@/components/Hero";
+import { HeroSlider } from "@/components/HeroSlider";
 import { ConcernCardsGrid } from "@/components/ConcernCardsGrid";
 import { NEWS_ITEMS } from "@/data/corporate";
 
@@ -71,7 +71,7 @@ export function HomeContent() {
   return (
     <>
       {/* 1. Full-Width Interactive Hero Banner Slider */}
-      <Hero />
+      <HeroSlider />
 
       {/* 2. At A Glance / Key Corporate Metrics Strip */}
       <section className="border-b border-slate-200 bg-white py-12 sm:py-14">

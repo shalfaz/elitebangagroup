@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer className="border-t-2 border-[#C59B27] bg-[#0B2240] text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand Overview & Corporate Profile (lg:col-span-4) */}
           <div className="lg:col-span-4">
@@ -203,13 +203,8 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-slate-300 sm:flex-row">
+        <div className="mt-12 border-t border-white/15 pt-5 pb-6 text-center text-xs text-slate-300">
           <p>{t.footer.copyright}</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <span>{t.footer.location}</span>
-            <span className="h-1 w-1 rounded-full bg-[#C59B27]" />
-            <span>{t.brand.tagline}</span>
-          </div>
         </div>
       </div>
     </footer>

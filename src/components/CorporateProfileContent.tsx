@@ -71,8 +71,8 @@ export function CorporateProfileContent() {
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#334155] text-justify">
               {isBn
-                ? "২০২৪ সালে ঢাকায় যাত্রা শুরু করা এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। গ্রুপটি ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি প্রধান খাতে কার্যক্রম পরিচালনার পাশাপাশি সমাজকল্যাণ ও কমিউনিটি উন্নয়নে নিরলস কাজ করছে।"
-                : "Founded in Dhaka in 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, the Group pairs disciplined operations with dedicated community stewardship."}
+                ? "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। গ্রুপটি ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি প্রধান খাতে কার্যক্রম পরিচালনার পাশাপাশি সমাজকল্যাণ ও কমিউনিটি উন্নয়নে নিরলস কাজ করছে।"
+                : "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, the Group pairs disciplined operations with dedicated community stewardship."}
             </p>
           </div>
 

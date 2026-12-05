@@ -389,7 +389,7 @@ export const MILESTONES: MilestoneItem[] = [
     badge: "FOUNDATION",
     title: "Inception of Elitebanga Group & Food Venture",
     description:
-      "Established in Dhaka in early 2024, initiating operations in the Food & Beverage sector with pure spices, quality essentials, and direct sourcing foundations.",
+      "Since 2024, Elitebanga Group initiated operations in the Food & Beverage sector with pure spices, quality essentials, and direct sourcing foundations.",
   },
   {
     year: "2025",

@@ -34,7 +34,7 @@ export const TRANSLATIONS = {
         headline:
           "Building Tomorrow's Enterprises, Rooted in Bangladeshi Heritage",
         subtitle:
-          "Founded in Dhaka in 2024, Elitebanga Group unites high-trust operating enterprises across Food & Beverage, Artisanal Fashion, Global Trade, and Social Welfare.",
+          "Since 2024, Elitebanga Group unites high-trust operating enterprises across Food & Beverage, Artisanal Fashion, Global Trade, and Social Welfare.",
         primaryLabel: "Explore Our Businesses",
         secondaryLabel: "About Elitebanga Group",
       },
@@ -76,7 +76,7 @@ export const TRANSLATIONS = {
       whoWeAreBadge: "Who We Are",
       whoWeAreTitle: "Rooted in Heritage, Built for Generations",
       whoWeAreP1:
-        "Founded in Dhaka in 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, our operating enterprises are built to enrich lives and deliver enduring quality across the nation.",
+        "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, our operating enterprises are built to enrich lives and deliver enduring quality across the nation.",
       whoWeAreP2:
         "Guided by integrity, thoughtful innovation, and a deep commitment to our communities, we pair disciplined business practices with meaningful social responsibility—creating lasting value for every household, partner, and generation we serve.",
       discoverHeritage: "Discover Our Heritage",
@@ -156,7 +156,7 @@ export const TRANSLATIONS = {
         badge: "গ্রুপ ঐতিহ্য ও পরিধি",
         headline: "ঐতিহ্যের শিকড়ে আগামী দিনের শিল্প-প্রতিষ্ঠান নির্মাণ",
         subtitle:
-          "২০২৪ সালে ঢাকায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য এবং সমাজকল্যাণমূলক উদ্যোগকে এক আস্থার বন্ধনে যুক্ত করেছে।",
+          "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য এবং সমাজকল্যাণমূলক উদ্যোগকে এক আস্থার বন্ধনে যুক্ত করেছে।",
         primaryLabel: "আমাদের প্রতিষ্ঠানসমূহ",
         secondaryLabel: "এলিটবঙ্গ গ্রুপ সম্পর্কে",
       },
@@ -198,7 +198,7 @@ export const TRANSLATIONS = {
       whoWeAreBadge: "আমরা কারা",
       whoWeAreTitle: "ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল",
       whoWeAreP1:
-        "২০২৪ সালে ঢাকায় যাত্রা শুরু করা এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—আমাদের প্রতিটি প্রতিষ্ঠান দেশের মানুষের জীবনযাত্রায় আস্থা ও উৎকর্ষ যোগ করতে প্রতিশ্রুতিবদ্ধ।",
+        "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—আমাদের প্রতিটি প্রতিষ্ঠান দেশের মানুষের জীবনযাত্রায় আস্থা ও উৎকর্ষ যোগ করতে প্রতিশ্রুতিবদ্ধ।",
       whoWeAreP2:
         "সততা, সুশৃঙ্খল ব্যবস্থাপনা এবং সামাজিক দায়বদ্ধতার আদর্শে অনুপ্রাণিত হয়ে আমরা ব্যবসার পাশাপাশি আর্তমানবতার সেবা ও সমাজকল্যাণে কাজ করে যাচ্ছি—যাতে প্রতিটি পরিবার ও অংশীদারের জন্য তৈরি হয় দীর্ঘস্থায়ী ও ইতিবাচক পরিবর্তন।",
       discoverHeritage: "আমাদের যাত্রা জানুন",

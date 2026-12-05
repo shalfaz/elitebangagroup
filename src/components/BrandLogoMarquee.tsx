@@ -8,21 +8,12 @@ import { BRAND_MARQUEE_ITEMS, type BrandSurface } from "@/data/corporate";
 
 function getTileClasses(surface: BrandSurface) {
   if (surface === "leaf-green") {
-    return {
-      card: "border-[#16A34A] bg-gradient-to-br from-[#15803D] to-[#22C55E] hover:border-[#14532D] shadow-sm",
-      label: "text-white",
-    };
+    return "border-[#16A34A] bg-gradient-to-br from-[#15803D] to-[#22C55E] hover:border-[#14532D] shadow-sm";
   }
   if (surface === "ocean-blue") {
-    return {
-      card: "border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] hover:border-[#0369A1] shadow-sm",
-      label: "text-white",
-    };
+    return "border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] hover:border-[#0369A1] shadow-sm";
   }
-  return {
-    card: "border-slate-200 bg-white hover:border-[#C59B27] shadow-xs",
-    label: "text-slate-600",
-  };
+  return "border-slate-200 bg-white hover:border-[#C59B27] shadow-xs";
 }
 
 export function BrandLogoMarquee() {
@@ -61,41 +52,26 @@ export function BrandLogoMarquee() {
           aria-hidden="true"
         />
 
-        <div className="animate-marquee flex items-center gap-4 px-3 sm:gap-6">
+        <div className="animate-marquee flex items-center gap-4 px-3 py-1 sm:gap-6">
           {trackItems.map((item, idx) => {
-            const styles = getTileClasses(item.surface);
+            const cardClasses = getTileClasses(item.surface);
             return (
               <Link
                 key={`${item.id}-${idx}`}
                 href={item.href}
-                aria-label={`${item.name} — ${item.subtitle}`}
-                className={`group flex h-28 w-44 shrink-0 flex-col items-center justify-between rounded-xl border px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:h-36 sm:w-56 sm:px-6 sm:py-4 ${styles.card}`}
+                aria-label={item.name}
+                className={`group flex h-28 w-48 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:h-36 sm:w-60 sm:px-7 sm:py-5 ${cardClasses}`}
               >
-                <div className="flex h-16 w-full items-center justify-center overflow-hidden sm:h-20">
-                  <Image
-                    src={item.logoSrc}
-                    alt={item.name}
-                    width={200}
-                    height={80}
-                    unoptimized
-                    className={`h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-16 ${
-                      item.logoScaleClass ?? ""
-                    }`}
-                  />
-                </div>
-                <span
-                  className={`mt-1.5 text-[9px] font-bold tracking-widest uppercase sm:mt-2 sm:text-[10px] ${styles.label}`}
-                >
-                  {lang === "bn"
-                    ? item.id === "jomidar"
-                      ? "খাদ্য ও পানীয়"
-                      : item.id === "shilpalay"
-                      ? "ঐতিহ্যবাহী ফ্যাশন"
-                      : item.id === "looklify"
-                      ? "গ্লোবাল ট্রেড"
-                      : "কমিউনিটি ও সিএসআর"
-                    : item.subtitle}
-                </span>
+                <Image
+                  src={item.logoSrc}
+                  alt={item.name}
+                  width={220}
+                  height={96}
+                  unoptimized
+                  className={`h-16 max-w-[88%] w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 ${
+                    item.logoScaleClass ?? ""
+                  }`}
+                />
               </Link>
             );
           })}
