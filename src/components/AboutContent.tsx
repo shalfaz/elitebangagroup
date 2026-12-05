@@ -40,7 +40,7 @@ const MILESTONES_BN = [
     badge: "প্রতিষ্ঠা",
     title: "এলিটবঙ্গ গ্রুপ ও খাদ্য উদ্যোগের সূচনা",
     description:
-      "২০২৪ সালের শুরুতে ঢাকায় প্রতিষ্ঠিত হয়ে বিশুদ্ধ মসলা, মানসম্মত নিত্যপ্রয়োজনীয় খাদ্যপণ্য এবং সরাসরি সোর্সিং ব্যবস্থার মাধ্যমে ফুড অ্যান্ড বেভারেজ খাতে কার্যক্রম শুরু।",
+      "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বিশুদ্ধ মসলা, মানসম্মত নিত্যপ্রয়োজনীয় খাদ্যপণ্য এবং সরাসরি সোর্সিং ব্যবস্থার মাধ্যমে ফুড অ্যান্ড বেভারেজ খাতে কার্যক্রম শুরু করে।",
   },
   {
     year: "২০২৫",
@@ -176,8 +176,8 @@ export function AboutContent() {
         breadcrumbBn="আমাদের সম্পর্কে"
         title="Rooted in Heritage, Built for Generations"
         titleBn="ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল"
-        description="Founded in Dhaka in 2024, Elitebanga Group is a diversified Bangladeshi conglomerate dedicated to building enduring enterprises anchored in trust, quality, innovation, and social welfare."
-        descriptionBn="২০২৪ সালে ঢাকায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী শিল্পগোষ্ঠী—যা আস্থা, মান, উদ্ভাবন এবং সমাজকল্যাণের ভিত্তিতে টেকসই প্রতিষ্ঠান গড়ে তুলছে।"
+        description="Since 2024, Elitebanga Group is a diversified Bangladeshi conglomerate dedicated to building enduring enterprises anchored in trust, quality, innovation, and social welfare."
+        descriptionBn="২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ আস্থা, মান, উদ্ভাবন এবং সমাজকল্যাণের ভিত্তিতে বাংলাদেশে বহুমুখী ও টেকসই শিল্প-প্রতিষ্ঠান গড়ে তুলছে।"
         backgroundImage="/images/hero-heritage.jpg"
         showProfileButton
       />
@@ -479,8 +479,8 @@ export function AboutContent() {
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#334155] sm:text-[15px]">
                   {isBn
-                    ? "২০২৪ সালে প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ ব্যবসার প্রতিটি ক্ষেত্রে মান, উদ্ভাবন এবং আস্থাকে নতুন উচ্চতায় নিয়ে যাওয়ার দৃঢ় প্রত্যয়ে যাত্রা শুরু করে।"
-                    : "Founded in 2024, Elitebanga Group began its journey with a bold vision to redefine quality, innovation, and trust in every sphere of business."}
+                    ? "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ ব্যবসার প্রতিটি ক্ষেত্রে মান, উদ্ভাবন এবং আস্থাকে নতুন উচ্চতায় নিয়ে যাওয়ার দৃঢ় প্রত্যয়ে এগিয়ে চলেছে।"
+                    : "Since 2024, Elitebanga Group has pursued a bold vision to redefine quality, innovation, and trust in every sphere of business."}
                 </p>
 
                 <div className="mt-7 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
