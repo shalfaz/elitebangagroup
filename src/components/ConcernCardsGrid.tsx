@@ -45,18 +45,18 @@ export function ConcernCardsGrid() {
             key={sub.slug}
             href={`/businesses/${sub.slug}`}
             aria-label={`Explore ${sub.companyName} — Flagship Brand: ${sub.brand.name}`}
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-[#C59B27] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 md:h-56 md:items-center md:justify-center md:p-8"
+            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-[#C59B27] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 md:h-60 md:items-center md:justify-center"
           >
             {/* Default State: Centered Subsidiary Logo */}
-            <div className="flex h-44 w-full items-center justify-center overflow-hidden p-6 transition-transform duration-500 ease-out md:h-full md:p-0 md:group-hover:scale-105">
+            <div className="flex min-h-[168px] w-full items-center justify-center overflow-hidden px-4 py-5 transition-transform duration-500 ease-out sm:min-h-[200px] sm:px-6 sm:py-6 md:h-full md:group-hover:scale-105">
               <Image
                 src={sub.companyLogoSrc}
                 alt={sub.companyName}
-                width={280}
-                height={160}
+                width={320}
+                height={180}
                 unoptimized
-                className={`w-auto object-contain ${
-                  sub.logoScaleClass ?? "h-24 md:h-28"
+                className={`h-auto w-auto max-h-32 max-w-full object-contain sm:max-h-36 md:max-h-40 ${
+                  sub.logoScaleClass ?? ""
                 }`}
               />
             </div>

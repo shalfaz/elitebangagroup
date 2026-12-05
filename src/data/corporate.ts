@@ -9,7 +9,7 @@ export interface NavItem {
   dropdown?: NavDropdownItem[];
 }
 
-export type BrandSurface = "white" | "leaf-green" | "ocean-blue";
+export type BrandSurface = "white" | "royal-black" | "ocean-blue";
 
 export interface SubsidiaryDetail {
   slug: string;
@@ -153,7 +153,7 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     statusBadge: "Active Operating Subsidiary",
     categoryBadge: "Food & Beverage",
     companyLogoSrc: "/logos/ebg_food_logo.jpg",
-    logoScaleClass: "h-28 md:h-32 scale-150",
+    logoScaleClass: "scale-[1.32]",
     monogram: "EF",
     companyTagline:
       "Elevating authentic Bangladeshi culinary heritage to modern national food-safety standards.",
@@ -176,8 +176,8 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     brand: {
       name: "Jomidar",
       logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
-      logoScaleClass: "scale-125",
-      surface: "leaf-green",
+      logoScaleClass: "scale-[1.28]",
+      surface: "royal-black",
       tagline: "Timeless Bangladeshi culinary purity for every modern kitchen.",
       story: [
         "Jomidar celebrates the warmth, richness, and authenticity of traditional Bengali hospitality. Every Jomidar product is crafted to preserve heirloom flavor profiles while meeting the highest expectations of contemporary families for cleanliness, nutrition, and convenience.",
@@ -290,9 +290,9 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     name: "Jomidar",
     subtitle: "Food & Beverage",
     logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
-    logoScaleClass: "scale-[1.35]",
+    logoScaleClass: "scale-[1.28]",
     href: "/businesses/food-and-beverage",
-    surface: "leaf-green",
+    surface: "royal-black",
   },
   {
     id: "shilpalay",
