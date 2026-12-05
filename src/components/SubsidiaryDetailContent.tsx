@@ -216,16 +216,16 @@ export function SubsidiaryDetailContent({
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Company Logo Card */}
             <div className="lg:col-span-4">
-              <div className="flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div className="flex aspect-[16/10] min-h-[176px] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 py-5 shadow-sm sm:min-h-[220px] sm:px-6 sm:py-6">
                 <Image
                   src={subsidiary.companyLogoSrc}
                   alt={subsidiary.companyName}
-                  width={280}
-                  height={160}
+                  width={340}
+                  height={200}
                   priority
                   unoptimized
-                  className={`w-auto object-contain ${
-                    subsidiary.logoScaleClass ?? "h-32"
+                  className={`h-auto w-auto max-h-36 max-w-full object-contain sm:max-h-44 ${
+                    subsidiary.logoScaleClass ?? ""
                   }`}
                 />
               </div>
@@ -310,31 +310,24 @@ export function SubsidiaryDetailContent({
             {/* Left Column: Flagship Brand Logo Box */}
             <div className="lg:col-span-5">
               <div
-                className={`flex h-72 flex-col items-center justify-center overflow-hidden rounded-2xl border p-8 shadow-sm ${
-                  subsidiary.brand.surface === "leaf-green"
-                    ? "border-[#16A34A] bg-gradient-to-br from-[#15803D] to-[#22C55E]"
+                className={`flex aspect-[16/10] min-h-[180px] w-full items-center justify-center overflow-hidden rounded-2xl border px-4 py-5 shadow-sm sm:min-h-[220px] sm:px-6 sm:py-6 ${
+                  subsidiary.brand.surface === "royal-black"
+                    ? "border-neutral-800 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A]"
                     : subsidiary.brand.surface === "ocean-blue"
                     ? "border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7]"
                     : "border-slate-200 bg-white"
                 }`}
               >
-                <div className="flex h-48 w-full items-center justify-center overflow-hidden">
-                  <Image
-                    src={subsidiary.brand.logoSrc}
-                    alt={`${subsidiary.brand.name} Official Logo`}
-                    width={280}
-                    height={180}
-                    unoptimized
-                    className={`h-36 w-auto object-contain ${
-                      subsidiary.brand.logoScaleClass ?? ""
-                    }`}
-                  />
-                </div>
-                {subsidiary.brand.surface === "leaf-green" && (
-                  <span className="mt-4 text-xs font-bold tracking-[0.22em] text-white/95 uppercase">
-                    {isBn ? "খাদ্য ও পানীয়" : "Food & Beverage"}
-                  </span>
-                )}
+                <Image
+                  src={subsidiary.brand.logoSrc}
+                  alt={`${subsidiary.brand.name} Official Logo`}
+                  width={360}
+                  height={220}
+                  unoptimized
+                  className={`h-auto w-auto max-h-36 max-w-full object-contain sm:max-h-44 ${
+                    subsidiary.brand.logoScaleClass ?? ""
+                  }`}
+                />
               </div>
             </div>
 

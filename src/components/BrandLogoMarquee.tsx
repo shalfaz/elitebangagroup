@@ -7,8 +7,8 @@ import { getTranslations } from "@/data/translations";
 import { BRAND_MARQUEE_ITEMS, type BrandSurface } from "@/data/corporate";
 
 function getTileClasses(surface: BrandSurface) {
-  if (surface === "leaf-green") {
-    return "border-[#16A34A] bg-gradient-to-br from-[#15803D] to-[#22C55E] hover:border-[#14532D] shadow-sm";
+  if (surface === "royal-black") {
+    return "border-neutral-800 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] hover:border-[#C59B27] shadow-sm";
   }
   if (surface === "ocean-blue") {
     return "border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] hover:border-[#0369A1] shadow-sm";
@@ -60,15 +60,15 @@ export function BrandLogoMarquee() {
                 key={`${item.id}-${idx}`}
                 href={item.href}
                 aria-label={item.name}
-                className={`group flex h-28 w-48 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:h-36 sm:w-60 sm:px-7 sm:py-5 ${cardClasses}`}
+                className={`group flex h-32 w-52 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:h-36 sm:w-64 sm:px-6 sm:py-4 ${cardClasses}`}
               >
                 <Image
                   src={item.logoSrc}
                   alt={item.name}
-                  width={220}
-                  height={96}
+                  width={260}
+                  height={120}
                   unoptimized
-                  className={`h-16 max-w-[88%] w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 ${
+                  className={`h-auto w-auto max-h-24 max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-28 ${
                     item.logoScaleClass ?? ""
                   }`}
                 />
