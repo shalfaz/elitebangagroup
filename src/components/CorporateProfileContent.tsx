@@ -71,8 +71,8 @@ export function CorporateProfileContent() {
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#334155] text-justify">
               {isBn
-                ? "এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী ব্যবসায়িক শিল্পগোষ্ঠী—যা দেশীয় ঐতিহ্যের সাথে আধুনিক বাণিজ্য ও সামাজিক কল্যাণকে সংযুক্ত করে। ঢাকায় প্রধান কার্যালয় নিয়ে গ্রুপটি তিনটি প্রধান অঙ্গপ্রতিষ্ঠান—এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেড (জমিদার), এলিটবঙ্গ ফ্যাশনস লিমিটেড (শিল্পালয়) এবং এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেড (Looklify)—এবং ফ্ল্যাগশিপ মানবিক উদ্যোগ One World Hands পরিচালনা করছে।"
-                : "Elitebanga Group is a diversified Bangladeshi business conglomerate bridging local heritage with global commerce and social stewardship. Headquartered in Dhaka, the Group connects three core operating subsidiaries—Elitebanga Food & Beverage Ltd. (Jomidar), Elitebanga Fashions Limited (Shilpalay), and Elitebanga Global Trade Limited (Looklify)—alongside its flagship bilingual social impact initiative, One World Hands."}
+                ? "২০২৪ সালে ঢাকায় যাত্রা শুরু করা এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। গ্রুপটি ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি প্রধান খাতে কার্যক্রম পরিচালনার পাশাপাশি সমাজকল্যাণ ও কমিউনিটি উন্নয়নে নিরলস কাজ করছে।"
+                : "Founded in Dhaka in 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, the Group pairs disciplined operations with dedicated community stewardship."}
             </p>
           </div>
 
@@ -109,8 +109,8 @@ export function CorporateProfileContent() {
             <div>
               <h2 className="font-heading text-base font-extrabold tracking-wide text-[#0B2240] uppercase">
                 {isBn
-                  ? "০৩. সামাজিক অবদান (One World Hands)"
-                  : "03. Social Impact (One World Hands)"}
+                  ? "০৩. সামাজিক ও পরিবেশগত অবদান"
+                  : "03. Social & Environmental Stewardship"}
               </h2>
               <ul className="mt-3 space-y-2 text-xs text-[#334155]">
                 {(isBn
