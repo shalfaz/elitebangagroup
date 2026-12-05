@@ -4,7 +4,7 @@ export const TRANSLATIONS = {
   en: {
     brand: {
       name: "Elitebanga Group",
-      tagline: "Building Tomorrow's Enterprises, Rooted in Heritage",
+      tagline: "Rooted in Heritage, Built for Generations",
     },
     nav: {
       home: "Home",
@@ -34,7 +34,7 @@ export const TRANSLATIONS = {
         headline:
           "Building Tomorrow's Enterprises, Rooted in Bangladeshi Heritage",
         subtitle:
-          "A diversified Bangladeshi conglomerate uniting high-trust operating concerns—spanning Food & Beverage (Jomidar), Artisanal Fashions (Shilpalay), Global Trade (Looklify), and Social Impact.",
+          "Founded in Dhaka in 2024, Elitebanga Group unites high-trust operating enterprises across Food & Beverage, Artisanal Fashion, Global Trade, and Social Welfare.",
         primaryLabel: "Explore Our Businesses",
         secondaryLabel: "About Elitebanga Group",
       },
@@ -43,7 +43,7 @@ export const TRANSLATIONS = {
         badge: "Food & Beverage Excellence",
         headline: "Pure Quality for Every Household",
         subtitle:
-          "Delivering authentic Bangladeshi culinary staples and traditional beverages through Elitebanga Food & Beverage Ltd. and its flagship brand Jomidar—crafted for nationwide distribution.",
+          "Delivering authentic Bangladeshi culinary staples, pure spices, and household food essentials crafted with strict quality assurance for nationwide distribution.",
         primaryLabel: "Explore Food & Beverage",
         secondaryLabel: "Distribution Inquiries",
       },
@@ -52,8 +52,8 @@ export const TRANSLATIONS = {
         badge: "Artisanal Fashion & Global Trade",
         headline: "Taking Local Craftsmanship to Global Markets",
         subtitle:
-          "Celebrating timeless Bangladeshi handloom artistry with Shilpalay while connecting modern cross-border commerce and international sourcing through Looklify.",
-        primaryLabel: "Discover Shilpalay & Looklify",
+          "Celebrating timeless Bangladeshi handloom artistry alongside modern cross-border commerce and international sourcing networks.",
+        primaryLabel: "Explore Our Ventures",
         secondaryLabel: "Partner With Us",
       },
       {
@@ -61,7 +61,7 @@ export const TRANSLATIONS = {
         badge: "Social Impact & Sustainability",
         headline: "Empowering Communities Across Bangladesh",
         subtitle:
-          "Advancing bilingual community education, humanitarian relief, environmental stewardship, and dignified workplaces through One World Hands and group-wide ESG standards.",
+          "Advancing community education, seasonal relief, environmental stewardship, and safe, dignified workplaces across every community we touch.",
         primaryLabel: "Explore Our Impact",
         secondaryLabel: "Community Programs",
       },
@@ -74,23 +74,23 @@ export const TRANSLATIONS = {
         { value: "Global", label: "Trade Network", sub: "Cross-Border Commerce" },
       ],
       whoWeAreBadge: "Who We Are",
-      whoWeAreTitle: "A Diversified Bangladeshi Conglomerate Built on Trust",
+      whoWeAreTitle: "Rooted in Heritage, Built for Generations",
       whoWeAreP1:
-        "Headquartered in Dhaka, Elitebanga Group is a diversified Bangladeshi conglomerate uniting local heritage with modern enterprise discipline. Across Food & Beverage (Jomidar), Artisanal Fashions (Shilpalay), and Global Trade (Looklify), our operating concerns deliver consistent quality to households and B2B partners nationwide.",
+        "Founded in Dhaka in 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, our operating enterprises are built to enrich lives and deliver enduring quality across the nation.",
       whoWeAreP2:
-        "Every subsidiary operates under centralized corporate governance, strict quality assurance, and ethical sourcing—ensuring supply-chain traceability, partner trust, and long-term institutional reliability alongside our social welfare work through One World Hands.",
+        "Guided by integrity, thoughtful innovation, and a deep commitment to our communities, we pair disciplined business practices with meaningful social responsibility—creating lasting value for every household, partner, and generation we serve.",
       discoverHeritage: "Discover Our Heritage",
       corporateInquiries: "Corporate Inquiries",
       visionTitle: "Our Vision",
       visionText:
-        "To stand as a benchmark Bangladeshi conglomerate admired for heritage-rooted brands, operational precision, and social stewardship.",
+        "Our vision is to create lasting value and a positive impact in society by improving quality of life and ensuring people’s well-being — and to be Bangladesh’s most admired and progressive global conglomerate.",
       missionTitle: "Our Mission",
       missionText:
-        "To build high-trust consumer and B2B enterprises delivering enduring value for customers, distributors, and communities.",
+        "Our mission is to uphold the heritage of our nation by achieving operational excellence in developing and delivering high-quality, innovative, and affordable products and services for the greater welfare of society.",
       concernsBadge: "Our Brands & Concerns",
       concernsTitle: "Diversified Enterprises Serving Millions",
       concernsSubtitle:
-        "Explore the operating subsidiaries and flagship brands powering Elitebanga Group across Food & Beverage, Heritage Fashions, and Global Trade.",
+        "Explore the operating subsidiaries and flagship brands powering Elitebanga Group across Food & Beverage, Artisanal Fashion, and Global Trade.",
       viewAllConcerns: "View All Concerns",
       contributeBadge: "What We Contribute",
       contributeTitle: "Committed to People, Community & Planet",
@@ -127,7 +127,7 @@ export const TRANSLATIONS = {
   bn: {
     brand: {
       name: "এলিটবঙ্গ গ্রুপ",
-      tagline: "ঐতিহ্যের শিকড়ে আগামী দিনের শিল্প-প্রতিষ্ঠান নির্মাণ",
+      tagline: "ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল",
     },
     nav: {
       home: "হোম",
@@ -156,7 +156,7 @@ export const TRANSLATIONS = {
         badge: "গ্রুপ ঐতিহ্য ও পরিধি",
         headline: "ঐতিহ্যের শিকড়ে আগামী দিনের শিল্প-প্রতিষ্ঠান নির্মাণ",
         subtitle:
-          "এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী ব্যবসায়িক শিল্পগোষ্ঠী—যা খাদ্য ও পানীয় (জমিদার), ঐতিহ্যবাহী ফ্যাশন (শিল্পালয়), গ্লোবাল ট্রেড (Looklify) এবং সামাজিক কল্যাণমূলক উদ্যোগে নিরলস কাজ করছে।",
+          "২০২৪ সালে ঢাকায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য এবং সমাজকল্যাণমূলক উদ্যোগকে এক আস্থার বন্ধনে যুক্ত করেছে।",
         primaryLabel: "আমাদের প্রতিষ্ঠানসমূহ",
         secondaryLabel: "এলিটবঙ্গ গ্রুপ সম্পর্কে",
       },
@@ -165,7 +165,7 @@ export const TRANSLATIONS = {
         badge: "খাদ্য ও পানীয় উৎকর্ষতা",
         headline: "প্রতিটি পরিবারের জন্য বিশুদ্ধ ও মানসম্মত পণ্য",
         subtitle:
-          "এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেড এবং এর ফ্ল্যাগশিপ ব্র্যান্ড জমিদারের মাধ্যমে দেশজুড়ে খাঁটি বাংলাদেশি খাদ্যপণ্য ও পানীয় পৌঁছে দিচ্ছি।",
+          "কঠোর মান নিয়ন্ত্রণের মাধ্যমে দেশজুড়ে খাঁটি মসলা, নিত্যপ্রয়োজনীয় খাদ্যপণ্য এবং স্বাস্থ্যসম্মত পানীয় পৌঁছে দিতে আমরা প্রতিশ্রুতিবদ্ধ।",
         primaryLabel: "খাদ্য ও পানীয় বিভাগ",
         secondaryLabel: "ডিস্ট্রিবিউশন যোগাযোগ",
       },
@@ -174,8 +174,8 @@ export const TRANSLATIONS = {
         badge: "ঐতিহ্যবাহী ফ্যাশন ও বিশ্ববাণিজ্য",
         headline: "দেশীয় কারুশিল্প ও বাণিজ্যকে বিশ্বদরবারে পৌঁছে দেওয়া",
         subtitle:
-          "শিল্পালয়ের মাধ্যমে বাংলার ঐতিহ্যবাহী তাঁত ও পাঞ্জাবি শিল্পকে তুলে ধরার পাশাপাশি Looklify-এর মাধ্যমে আধুনিক ক্রস-বর্ডার বাণিজ্য সম্প্রসারণ করছি।",
-        primaryLabel: "শিল্পালয় ও Looklify দেখুন",
+          "বাংলার চিরায়ত তাঁত ও কারুশিল্পকে সম্মান জানানোর পাশাপাশি আধুনিক ক্রস-বর্ডার বাণিজ্য ও আন্তর্জাতিক সোর্সিং নেটওয়ার্ক সম্প্রসারণ করছি।",
+        primaryLabel: "আমাদের উদ্যোগসমূহ দেখুন",
         secondaryLabel: "আমাদের সাথে যুক্ত হোন",
       },
       {
@@ -183,7 +183,7 @@ export const TRANSLATIONS = {
         badge: "সামাজিক প্রভাব ও টেকসই উন্নয়ন",
         headline: "বাংলাদেশজুড়ে কমিউনিটির ক্ষমতায়ন ও কল্যাণ",
         subtitle:
-          "One World Hands-এর মাধ্যমে শিক্ষা, মানবিক সহায়তা, পরিবেশ সুরক্ষা এবং নিরাপদ কর্মপরিবেশ নিশ্চিত করতে আমরা প্রতিশ্রুতিবদ্ধ।",
+          "শিক্ষা সহায়তা, মৌসুমী ত্রাণ, পরিবেশ সুরক্ষা এবং নিরাপদ ও মর্যাদাপূর্ণ কর্মপরিবেশ নিশ্চিত করতে আমরা নিরলস কাজ করছি।",
         primaryLabel: "আমাদের সামাজিক অবদান",
         secondaryLabel: "কমিউনিটি কার্যক্রম",
       },
@@ -196,23 +196,23 @@ export const TRANSLATIONS = {
         { value: "গ্লোবাল", label: "ট্রেড নেটওয়ার্ক", sub: "আন্তর্জাতিক বাণিজ্য" },
       ],
       whoWeAreBadge: "আমরা কারা",
-      whoWeAreTitle: "আস্থা ও ঐতিহ্যের ভিত্তিতে গড়ে ওঠা বাংলাদেশি শিল্পগোষ্ঠী",
+      whoWeAreTitle: "ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল",
       whoWeAreP1:
-        "ঢাকায় প্রধান কার্যালয় নিয়ে পরিচালিত এলিটবঙ্গ গ্রুপ একটি বহুমুখী বাংলাদেশি কর্পোরেট শিল্পগোষ্ঠী, যা দেশীয় ঐতিহ্যের সাথে আধুনিক কর্পোরেট ব্যবস্থাপনার সমন্বয় ঘটায়। খাদ্য ও পানীয় (জমিদার), ঐতিহ্যবাহী ফ্যাশন (শিল্পালয়) এবং গ্লোবাল ট্রেড (Looklify)-এর মাধ্যমে আমরা সারা দেশে মানসম্মত পণ্য ও সেবা পৌঁছে দিচ্ছি।",
+        "২০২৪ সালে ঢাকায় যাত্রা শুরু করা এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—আমাদের প্রতিটি প্রতিষ্ঠান দেশের মানুষের জীবনযাত্রায় আস্থা ও উৎকর্ষ যোগ করতে প্রতিশ্রুতিবদ্ধ।",
       whoWeAreP2:
-        "আমাদের প্রতিটি অঙ্গপ্রতিষ্ঠান কেন্দ্রীয় সুশাসন, কঠোর মান নিয়ন্ত্রণ এবং নৈতিক উৎস ব্যবস্থাপনার আওতায় পরিচালিত হয়—এবং পাশাপাশি One World Hands-এর মাধ্যমে সমাজকল্যাণমূলক কর্মকাণ্ড এগিয়ে নিচ্ছে।",
-      discoverHeritage: "আমাদের ইতিহাস জানুন",
+        "সততা, সুশৃঙ্খল ব্যবস্থাপনা এবং সামাজিক দায়বদ্ধতার আদর্শে অনুপ্রাণিত হয়ে আমরা ব্যবসার পাশাপাশি আর্তমানবতার সেবা ও সমাজকল্যাণে কাজ করে যাচ্ছি—যাতে প্রতিটি পরিবার ও অংশীদারের জন্য তৈরি হয় দীর্ঘস্থায়ী ও ইতিবাচক পরিবর্তন।",
+      discoverHeritage: "আমাদের যাত্রা জানুন",
       corporateInquiries: "কর্পোরেট যোগাযোগ",
       visionTitle: "আমাদের ভিশন",
-      missionTitle: "আমাদের মিশন",
       visionText:
-        "ঐতিহ্যনির্ভর ব্র্যান্ড, প্রাতিষ্ঠানিক উৎকর্ষতা এবং সামাজিক দায়বদ্ধতার জন্য বাংলাদেশ ও আন্তর্জাতিক অঙ্গনে একটি আদর্শ শিল্পগোষ্ঠী হিসেবে প্রতিষ্ঠিত হওয়া।",
+        "মানুষের জীবনমান উন্নয়ন ও কল্যাণ নিশ্চিত করার মাধ্যমে সমাজে দীর্ঘস্থায়ী মূল্য ও ইতিবাচক প্রভাব সৃষ্টি করা—এবং বাংলাদেশের সর্বাধিক প্রশংসিত ও অগ্রসরমান বৈশ্বিক শিল্পগোষ্ঠীতে পরিণত হওয়া।",
+      missionTitle: "আমাদের মিশন",
       missionText:
-        "স্বচ্ছ ব্যবস্থাপনা, আধুনিক সরবরাহ ব্যবস্থা এবং অন্তর্ভুক্তিমূলক প্রবৃদ্ধির মাধ্যমে গ্রাহক, পরিবেশক ও সমাজের জন্য দীর্ঘমেয়াদী মূল্য সৃষ্টি করা।",
+        "সমাজের বৃহত্তর কল্যাণে উচ্চমানের, উদ্ভাবনী ও সাশ্রয়ী পণ্য ও সেবা উদ্ভাবন ও সরবরাহে পরিচালনাগত উৎকর্ষ অর্জনের মাধ্যমে আমাদের জাতির ঐতিহ্য সমুন্নত রাখা।",
       concernsBadge: "আমাদের ব্র্যান্ড ও প্রতিষ্ঠানসমূহ",
       concernsTitle: "বহুমুখী উদ্যোগে মানুষের সেবায়",
       concernsSubtitle:
-        "খাদ্য ও পানীয়, ঐতিহ্যবাহী ফ্যাশন এবং গ্লোবাল ট্রেডে এলিটবঙ্গ গ্রুপের অঙ্গপ্রতিষ্ঠান ও ফ্ল্যাগশিপ ব্র্যান্ডসমূহ সম্পর্কে জানুন।",
+        "খাদ্য ও পানীয়, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্যে এলিটবঙ্গ গ্রুপের অঙ্গপ্রতিষ্ঠান ও ব্র্যান্ডসমূহ সম্পর্কে জানুন।",
       viewAllConcerns: "সকল প্রতিষ্ঠান দেখুন",
       contributeBadge: "আমাদের অবদান",
       contributeTitle: "মানুষ, কমিউনিটি ও পরিবেশের প্রতি প্রতিশ্রুতিবদ্ধ",

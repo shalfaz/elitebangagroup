@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Elitebanga Group",
   },
   description:
-    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage (Jomidar), Fashions (Shilpalay), Global Trade (Looklify), and Social Impact (One World Hands).",
+    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship.",
   keywords: [
     "Elitebanga Group",
     "Bangladeshi Conglomerate",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "Elitebanga Group",
     title: "Elitebanga Group | Building Tomorrow's Enterprises, Rooted in Heritage",
     description:
-      "A diversified Bangladeshi conglomerate connecting Jomidar (Food & Beverage), Shilpalay (Heritage Fashion), Looklify (Global Trade), and One World Hands (Social Impact).",
+      "A diversified Bangladeshi conglomerate uniting Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship.",
     images: [
       {
         url: "/images/hero-heritage.jpg",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elitebanga Group | Diversified Bangladeshi Conglomerate",
     description:
-      "Connecting Food & Beverage (Jomidar), Heritage Fashion (Shilpalay), Global Trade (Looklify), and Social Impact (One World Hands).",
+      "Connecting Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship across Bangladesh and beyond.",
     images: ["/images/hero-heritage.jpg"],
   },
 };

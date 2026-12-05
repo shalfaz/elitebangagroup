@@ -32,7 +32,7 @@ export function HomeContent() {
 
   const csrCards = [
     {
-      title: isBn ? "কমিউনিটি — One World Hands" : "Community — One World Hands",
+      title: isBn ? "কমিউনিটি উন্নয়ন" : "Community",
       badge: isBn ? "সামাজিক কল্যাণ" : "Social Welfare",
       description: isBn
         ? "সুবিধাবঞ্চিত জেলাগুলোতে দ্বিভাষিক শিক্ষা সহায়তা, তরুণদের দক্ষতা উন্নয়ন এবং স্বচ্ছ মৌসুমী ত্রাণ কার্যক্রম।"
@@ -159,7 +159,7 @@ export function HomeContent() {
                     </p>
                   </div>
                   <span className="rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[11px] font-semibold backdrop-blur-xs">
-                    {isBn ? "প্রতিষ্ঠিত ২০২১" : "Est. 2021"}
+                    {isBn ? "প্রতিষ্ঠিত ২০২৪" : "Est. 2024"}
                   </span>
                 </div>
               </div>

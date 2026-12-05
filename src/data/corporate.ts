@@ -372,45 +372,45 @@ export const BUSINESS_CONCERNS: BusinessConcern[] = [
 
 export const LEADERSHIP_PROFILES = [
   {
-    name: "Board of Directors & Group Executive Council",
-    role: "Corporate Governance & Strategic Capital Allocation",
-    bio: "Elitebanga Group is steered by an executive leadership council committed to disciplined capital allocation, institutional transparency, and generational value creation. Each concern operates with dedicated operational autonomy backed by centralized treasury, compliance, and supply-chain stewardship.",
+    name: "Board of Directors & Corporate Governance",
+    role: "Institutional Oversight & Strategic Stewardship",
+    bio: "Elitebanga Group is guided by an institutional governance framework dedicated to ethical stewardship, disciplined capital allocation, and transparent corporate accountability. Strategic decisions across the Group prioritize sustainable long-term growth, strict regulatory compliance, and enduring trust with partners and communities.",
   },
   {
-    name: "Subsidiary Managing Leadership",
-    role: "Vertical Execution & Partner Excellence",
-    bio: "Our subsidiary leaders unite deep domain mastery across FMCG food processing, Bangladeshi textile craftsmanship, and cross-border international trade—ensuring every Elitebanga brand competes on uncompromising quality and partner trust.",
+    name: "Subsidiary Executive Management",
+    role: "Operational Excellence & Value Creation",
+    bio: "Each operating concern across Food & Beverage, Artisanal Fashion, and Global Trade is led by experienced executive management teams focused on quality assurance, supply-chain precision, continuous innovation, and dependable service delivery nationwide.",
   },
 ];
 
 export const MILESTONES: MilestoneItem[] = [
   {
-    year: "2021",
-    badge: "Foundation",
-    title: "Establishment of Elitebanga Group",
-    description:
-      "Founded in Dhaka with an institutional mandate to modernize heritage Bangladeshi commerce through disciplined corporate governance and quality.",
-  },
-  {
-    year: "2022",
-    badge: "Heritage & Consumer",
-    title: "Launch of Shilpalay & Jomidar Supply Chain",
-    description:
-      "Introduced handcrafted Panjabi collections under Elitebanga Fashions Limited while establishing direct agricultural sourcing networks for Jomidar.",
-  },
-  {
     year: "2024",
-    badge: "Global Trade",
-    title: "Launch of Elitebanga Global Trade & Looklify",
+    badge: "FOUNDATION",
+    title: "Inception of Elitebanga Group & Food Venture",
     description:
-      "Expanded into cross-border e-commerce and international sourcing with Looklify, connecting global suppliers with domestic and regional markets.",
+      "Established in Dhaka in early 2024, initiating operations in the Food & Beverage sector with pure spices, quality essentials, and direct sourcing foundations.",
   },
   {
-    year: "2025–2026",
-    badge: "Scale & Impact",
-    title: "Nationwide B2B Expansion & One World Hands",
+    year: "2025",
+    badge: "BRAND EXPANSION",
+    title: "Flagship Food Brand Launch & Global Trade Entry",
     description:
-      "Accelerated nationwide distribution across our operating subsidiaries while scaling bilingual community development programs through One World Hands.",
+      "Officially launched our flagship consumer food brand in 2025 while expanding into cross-border commerce and international sourcing through Elitebanga Global Trade Limited.",
+  },
+  {
+    year: "2026",
+    badge: "HERITAGE FASHION",
+    title: "Expansion into Artisanal Fashions",
+    description:
+      "Introduced handcrafted Bangladeshi heritage apparel and contemporary ethnic fashion under Elitebanga Fashions Limited, celebrating local artisan craftsmanship.",
+  },
+  {
+    year: "2027",
+    badge: "SOCIAL IMPACT",
+    title: "Nationwide Scale & Community Stewardship",
+    description:
+      "Scaling nationwide B2B distribution alongside structured community education, seasonal relief, and youth empowerment programs.",
   },
 ];
 

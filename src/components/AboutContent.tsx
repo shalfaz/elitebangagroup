@@ -1,14 +1,15 @@
 "use client";
 
 import {
-  Compass,
-  Cpu,
+  Award,
+  Ban,
   Eye,
-  Globe2,
-  Landmark,
-  Layers,
-  Shield,
+  Heart,
+  HeartHandshake,
+  Leaf,
+  Scale,
   Target,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -22,45 +23,45 @@ import { LEADERSHIP_PROFILES, MILESTONES } from "@/data/corporate";
 
 const LEADERSHIP_BN = [
   {
-    name: "পরিচালনা পর্ষদ ও গ্রুপ এক্সিকিউটিভ কাউন্সিল",
-    role: "কর্পোরেট সুশাসন ও কৌশলগত মূলধন ব্যবস্থাপনা",
-    bio: "এলিটবঙ্গ গ্রুপ একটি অভিজ্ঞ নির্বাহী পর্ষদের মাধ্যমে পরিচালিত হয়, যারা সুশৃঙ্খল মূলধন বিনিয়োগ, প্রাতিষ্ঠানিক স্বচ্ছতা এবং দীর্ঘমেয়াদী মূল্য সৃষ্টিতে প্রতিশ্রুতিবদ্ধ। প্রতিটি অঙ্গপ্রতিষ্ঠান নিজস্ব পরিচালনায় স্বতন্ত্র দক্ষতার পাশাপাশি কেন্দ্রীয় অডিট ও কমপ্লায়েন্স কাঠামোর আওতায় কাজ করে।",
+    name: "পরিচালনা পর্ষদ ও কর্পোরেট সুশাসন",
+    role: "প্রাতিষ্ঠানিক তদারকি ও কৌশলগত নির্দেশনা",
+    bio: "এলিটবঙ্গ গ্রুপ একটি প্রাতিষ্ঠানিক সুশাসন কাঠামোর মাধ্যমে পরিচালিত হয়, যা নৈতিক ব্যবস্থাপনা, সুশৃঙ্খল মূলধন বিনিয়োগ এবং স্বচ্ছ কর্পোরেট জবাবদিহিতায় প্রতিশ্রুতিবদ্ধ। গ্রুপের প্রতিটি কৌশলগত সিদ্ধান্তে দীর্ঘমেয়াদী টেকসই প্রবৃদ্ধি, কঠোর কমপ্লায়েন্স এবং অংশীদার ও সমাজের আস্থাকে সর্বোচ্চ অগ্রাধিকার দেওয়া হয়।",
   },
   {
-    name: "অঙ্গপ্রতিষ্ঠান ব্যবস্থাপনা নেতৃত্ব",
-    role: "বিভাগীয় পরিচালনা ও পার্টনার প্রবৃদ্ধি",
-    bio: "আমাদের অঙ্গপ্রতিষ্ঠানের নেতৃত্ববৃন্দ খাদ্য প্রক্রিয়াকরণ, বাংলাদেশের ঐতিহ্যবাহী বস্ত্র ও তাঁতশিল্প এবং আন্তর্জাতিক ক্রস-বর্ডার বাণিজ্যে গভীর অভিজ্ঞতাসম্পন্ন—যার ফলে প্রতিটি ব্র্যান্ড মান ও নির্ভরযোগ্যতায় অগ্রগামী।",
+    name: "অঙ্গপ্রতিষ্ঠান নির্বাহী ব্যবস্থাপনা",
+    role: "পরিচালনাগত উৎকর্ষ ও দীর্ঘমেয়াদী মূল্য সৃষ্টি",
+    bio: "ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য খাতের প্রতিটি অঙ্গপ্রতিষ্ঠান দক্ষ নির্বাহী ব্যবস্থাপনা দলের নেতৃত্বে পরিচালিত হয়—যারা মান নিয়ন্ত্রণ, সাপ্লাই চেইনের নিখুঁততা, ধারাবাহিক উদ্ভাবন এবং দেশব্যাপী নির্ভরযোগ্য সেবা নিশ্চিত করেন।",
   },
 ];
 
 const MILESTONES_BN = [
   {
-    year: "২০২১",
-    badge: "প্রতিষ্ঠা",
-    title: "এলিটবঙ্গ গ্রুপ প্রতিষ্ঠা",
-    description:
-      "সুশৃঙ্খল কর্পোরেট সুশাসন ও মানসম্মত উৎপাদনের মাধ্যমে দেশীয় ঐতিহ্যবাহী বাণিজ্যকে আধুনিক রূপ দিতে ঢাকায় যাত্রা শুরু।",
-  },
-  {
-    year: "২০২২",
-    badge: "ঐতিহ্য ও ভোক্তাপণ্য",
-    title: "শিল্পালয় ও জমিদার সাপ্লাই চেইন সূচনা",
-    description:
-      "এলিটবঙ্গ ফ্যাশনস লিমিটেডের অধীনে শিল্পালয়ের পাঞ্জাবি কালেকশন উন্মোচন এবং জমিদারের জন্য সরাসরি কৃষি সোর্সিং নেটওয়ার্ক স্থাপন।",
-  },
-  {
     year: "২০২৪",
-    badge: "গ্লোবাল ট্রেড",
-    title: "এলিটবঙ্গ গ্লোবাল ট্রেড ও Looklify চালু",
+    badge: "প্রতিষ্ঠা",
+    title: "এলিটবঙ্গ গ্রুপ ও খাদ্য উদ্যোগের সূচনা",
     description:
-      "আন্তর্জাতিক সোর্সিং ও ক্রস-বর্ডার ই-কমার্স সম্প্রসারণে Looklify প্ল্যাটফর্ম চালু করে বিশ্ববাজারের সাথে সংযোগ স্থাপন।",
+      "২০২৪ সালের শুরুতে ঢাকায় প্রতিষ্ঠিত হয়ে বিশুদ্ধ মসলা, মানসম্মত নিত্যপ্রয়োজনীয় খাদ্যপণ্য এবং সরাসরি সোর্সিং ব্যবস্থার মাধ্যমে ফুড অ্যান্ড বেভারেজ খাতে কার্যক্রম শুরু।",
   },
   {
-    year: "২০২৫–২০২৬",
-    badge: "সম্প্রসারণ ও কল্যাণ",
-    title: "দেশব্যাপী বিটুবি সম্প্রসারণ ও One World Hands",
+    year: "২০২৫",
+    badge: "ব্র্যান্ড সম্প্রসারণ",
+    title: "ফ্ল্যাগশিপ ফুড ব্র্যান্ড উন্মোচন ও বৈশ্বিক বাণিজ্যে প্রবেশ",
     description:
-      "সকল অঙ্গপ্রতিষ্ঠানের দেশব্যাপী ডিস্ট্রিবিউশন ত্বরান্বিত করার পাশাপাশি One World Hands-এর মাধ্যমে দ্বিভাষিক কমিউনিটি উন্নয়ন কার্যক্রম সম্প্রসারণ।",
+      "২০২৫ সালে আমাদের ফ্ল্যাগশিপ কনজিউমার ফুড ব্র্যান্ড আনুষ্ঠানিকভাবে বাজারে আনার পাশাপাশি এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেডের মাধ্যমে ক্রস-বর্ডার বাণিজ্য ও আন্তর্জাতিক সোর্সিংয়ে পদার্পণ।",
+  },
+  {
+    year: "২০২৬",
+    badge: "ঐতিহ্যবাহী ফ্যাশন",
+    title: "দেশীয় কারুশিল্প ও ফ্যাশন খাতে সম্প্রসারণ",
+    description:
+      "এলিটবঙ্গ ফ্যাশনস লিমিটেডের অধীনে দেশীয় কারুশিল্পীদের নিপুণ হাতের ছোঁয়ায় ঐতিহ্যবাহী বাংলাদেশি পোশাক ও সমসাময়িক এথনিক ফ্যাশন প্রবর্তন।",
+  },
+  {
+    year: "২০২৭",
+    badge: "সামাজিক প্রভাব",
+    title: "দেশব্যাপী বিস্তার ও কমিউনিটি কল্যাণ",
+    description:
+      "দেশব্যাপী বিটুবি ডিস্ট্রিবিউশন সম্প্রসারণের পাশাপাশি কাঠামোগত কমিউনিটি শিক্ষা, মৌসুমী ত্রাণ ও তরুণ ক্ষমতায়ন কর্মসূচির পরিসর বৃদ্ধি।",
   },
 ];
 
@@ -98,75 +99,68 @@ export function AboutContent() {
 
   const coreValues = [
     {
-      title: isBn ? "প্রাতিষ্ঠানিক সততা" : "Institutional Integrity",
+      title: isBn ? "কমিউনিটির প্রতি অঙ্গীকার" : "Community Commitment",
       description: isBn
-        ? "প্রতিটি অঙ্গপ্রতিষ্ঠানে স্বচ্ছ আর্থিক প্রতিবেদন, নৈতিক সোর্সিং এবং জবাবদিহিমূলক কর্পোরেট সুশাসন।"
-        : "Transparent financial reporting, ethical sourcing, and accountable corporate governance across every subsidiary.",
-      icon: Shield,
+        ? "একটি দায়িত্বশীল কর্পোরেট প্রতিষ্ঠান হিসেবে আমরা কমিউনিটির ক্ষমতায়ন এবং টেকসই সামাজিক উন্নয়নে সক্রিয় ভূমিকা রাখি।"
+        : "We act as a responsible corporate citizen, empowering communities and contributing to sustainable social development.",
+      icon: HeartHandshake,
     },
     {
-      title: isBn ? "ঐতিহ্য সংরক্ষণ" : "Heritage Stewardship",
+      title: isBn ? "টেকসই পরিবেশ অগ্রাধিকার" : "Sustainability First",
       description: isBn
-        ? "বাংলার খাঁটি রন্ধন ও বস্ত্রশিল্পের ঐতিহ্য অক্ষুণ্ণ রেখে আধুনিক মানদণ্ডে উন্নীত করা।"
-        : "Preserving authentic Bangladeshi culinary and textile traditions while elevating them to modern quality benchmarks.",
-      icon: Landmark,
+        ? "একটি সুস্থ ও সবুজ পৃথিবীর জন্য আমরা পরিবেশ সুরক্ষা এবং প্রাকৃতিক সম্পদের দায়িত্বশীল ব্যবহারকে অগ্রাধিকার দিই।"
+        : "We prioritize environmental stewardship, protecting nature’s resources for a healthier, greener planet.",
+      icon: Leaf,
     },
     {
-      title: isBn ? "পরিচালনাগত নিখুঁততা" : "Operational Precision",
+      title: isBn ? "উদ্দেশ্যমুখী প্রবৃদ্ধি" : "Purpose-Driven Growth",
       description: isBn
-        ? "তথ্যনির্ভর সাপ্লাই চেইন, ব্যাচ-ভিত্তিক মান যাচাই এবং সুশৃঙ্খল আর্থিক ব্যবস্থাপনা।"
-        : "Data-driven supply chains, batch-level quality assurance, and disciplined financial governance across every concern.",
-      icon: Cpu,
-    },
-    {
-      title: isBn ? "সম্মিলিত সমৃদ্ধি" : "Shared Prosperity",
-      description: isBn
-        ? "দেশজুড়ে কৃষক, তাঁতশিল্পী, কর্মী ও অংশীদার কমিউনিটির জন্য টেকসই জীবিকা সৃষ্টি।"
-        : "Creating sustainable livelihoods for farmers, weavers, employees, and partner communities nationwide.",
-      icon: Users,
+        ? "দায়িত্ববোধের সাথে অর্থনৈতিক সাফল্য অর্জনের মাধ্যমে আমরা এমন উদ্ভাবনী পণ্য ও সেবা পৌঁছে দিই যা সমাজের জন্য দীর্ঘমেয়াদী মূল্য সৃষ্টি করে।"
+        : "We pursue economic success with responsibility, delivering innovative solutions, products, and services that create long-term value for society.",
+      icon: TrendingUp,
     },
   ];
 
   const coreFocus = [
     {
       badge: isBn ? "লক্ষ্য ০১" : "Focus 01",
-      title: isBn
-        ? "ঐতিহ্যনির্ভর ব্র্যান্ড নির্মাণ"
-        : "Heritage-to-Market Brand Building",
+      title: isBn ? "মানুষই প্রথম" : "People First",
       description: isBn
-        ? "বাংলার ঐতিহ্যবাহী খাদ্যপণ্য এবং হস্তশিল্পের পাঞ্জাবিকে দেশ ও প্রবাসের আস্থার ব্র্যান্ডে রূপান্তর করা।"
-        : "Transforming culturally rooted Bangladeshi categories—traditional food staples and handcrafted Panjabis—into trusted national and diaspora brands.",
-      icon: Layers,
+        ? "বৈচিত্র্য, সমতা এবং পেশাগত বিকাশের মাধ্যমে কর্মীদের ক্ষমতায়ন নিশ্চিত করা।"
+        : "Empowering employees through diversity, equality, and growth.",
+      icon: Users,
     },
     {
       badge: isBn ? "লক্ষ্য ০২" : "Focus 02",
-      title: isBn
-        ? "ক্রস-বর্ডার বাণিজ্য অবকাঠামো"
-        : "Cross-Border Trade Infrastructure",
+      title: isBn ? "গ্রাহকই সর্বদা কেন্দ্রে" : "Customers Always",
       description: isBn
-        ? "Looklify-এর মাধ্যমে আধুনিক আন্তর্জাতিক সোর্সিং, ই-কমার্স ও দ্রুত সরবরাহ ব্যবস্থা সম্প্রসারণ।"
-        : "Expanding Bangladesh's commercial connectivity through Looklify's modern international sourcing, e-commerce merchandising, and fulfillment workflows.",
-      icon: Globe2,
+        ? "সকল কার্যক্রমের কেন্দ্রে গ্রাহকদের রেখে আস্থা ও পারস্পরিক সম্মান গড়ে তোলা।"
+        : "Building trust and respect by putting customers at the heart of everything.",
+      icon: Heart,
     },
     {
       badge: isBn ? "লক্ষ্য ০৩" : "Focus 03",
-      title: isBn
-        ? "মান নিয়ন্ত্রণ ও সরবরাহ উৎকর্ষতা"
-        : "Quality Assurance & Supply Excellence",
+      title: isBn ? "উৎকর্ষতা" : "Excellence",
       description: isBn
-        ? "আন্তর্জাতিক মানদণ্ড অনুযায়ী পণ্য যাচাই, স্বচ্ছ কাঁচামাল সংগ্রহ এবং নির্ভরযোগ্য দেশব্যাপী ডিস্ট্রিবিউশন।"
-        : "Enforcing rigorous ISO-aligned quality benchmarks, traceable agricultural and textile procurement, and dependable nationwide distribution.",
-      icon: Cpu,
+        ? "পরিকল্পিত নকশা, উদ্ভাবন এবং কঠোর কমপ্লায়েন্সের মাধ্যমে সর্বোচ্চ মান নিশ্চিত করা।"
+        : "Ensuring quality by design, innovation, and strict compliance.",
+      icon: Award,
     },
     {
       badge: isBn ? "লক্ষ্য ০৪" : "Focus 04",
-      title: isBn
-        ? "পরিমাপযোগ্য সামাজিক ও পরিবেশগত প্রভাব"
-        : "Measurable Social & Environmental Impact",
+      title: isBn ? "সততা ও নৈতিকতা" : "Integrity",
       description: isBn
-        ? "One World Hands-এর মাধ্যমে কমিউনিটি কল্যাণ, পরিবেশবান্ধব প্যাকেজিং এবং নিরাপদ কর্মক্ষেত্র নিশ্চিত করা।"
-        : "Embedding community upliftment via One World Hands alongside responsible packaging, artisan welfare, and safe workplaces across all concerns.",
-      icon: Compass,
+        ? "সত্যবাদিতা, স্বচ্ছতা, নৈতিক মূল্যবোধ এবং সর্বোচ্চ আদর্শ চর্চা করা।"
+        : "Practicing truth, transparency, morality, and the highest ethical standards.",
+      icon: Scale,
+    },
+    {
+      badge: isBn ? "লক্ষ্য ০৫" : "Focus 05",
+      title: isBn ? "জিরো টলারেন্স" : "Zero Tolerance",
+      description: isBn
+        ? "দুর্নীতি, অনিয়ম এবং যেকোনো অনৈতিক কর্মকাণ্ডের বিরুদ্ধে আপসহীন অবস্থান বজায় রাখা।"
+        : "Standing firm against corruption, malpractice, and unfair practices.",
+      icon: Ban,
     },
   ];
 
@@ -180,10 +174,10 @@ export function AboutContent() {
         badgeBn="এলিটবঙ্গ গ্রুপ সম্পর্কে"
         breadcrumb="About Us"
         breadcrumbBn="আমাদের সম্পর্কে"
-        title="Bridging Local Heritage with Global Enterprise"
-        titleBn="দেশীয় ঐতিহ্যের সাথে বৈশ্বিক বাণিজ্যের মেলবন্ধন"
-        description="Elitebanga Group is a diversified Bangladeshi conglomerate established to build generational enterprises anchored in operational discipline, quality assurance, and community stewardship."
-        descriptionBn="এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী শিল্পগোষ্ঠী—যা প্রাতিষ্ঠানিক শৃঙ্খলা, মান নিয়ন্ত্রণ এবং সামাজিক দায়বদ্ধতার ভিত্তিতে দীর্ঘস্থায়ী প্রতিষ্ঠান গড়ে তুলছে।"
+        title="Rooted in Heritage, Built for Generations"
+        titleBn="ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল"
+        description="Founded in Dhaka in 2024, Elitebanga Group is a diversified Bangladeshi conglomerate dedicated to building enduring enterprises anchored in trust, quality, innovation, and social welfare."
+        descriptionBn="২০২৪ সালে ঢাকায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী শিল্পগোষ্ঠী—যা আস্থা, মান, উদ্ভাবন এবং সমাজকল্যাণের ভিত্তিতে টেকসই প্রতিষ্ঠান গড়ে তুলছে।"
         backgroundImage="/images/hero-heritage.jpg"
         showProfileButton
       />
@@ -204,87 +198,67 @@ export function AboutContent() {
                 </span>
                 <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240] sm:text-3xl">
                   {isBn
-                    ? "কর্পোরেট পরিচিতি ও শিল্পগোষ্ঠীর দর্শন"
-                    : "Corporate Story & Conglomerate Ethos"}
+                    ? "এলিটবঙ্গ গ্রুপের যাত্রা — ছোট শুরু, বড় স্বপ্ন"
+                    : "The Journey of Elitebanga Group — Small Start, Big Dreams"}
                 </h2>
 
                 <div className="mt-6 space-y-4 text-sm leading-7 text-[#334155] sm:text-[15px] text-justify">
                   {isBn ? (
                     <>
                       <p>
-                        দেশীয় ঐতিহ্যকে সম্মান জানিয়ে আধুনিক বৈশ্বিক মানদণ্ডে
-                        প্রতিযোগিতামূলক প্রতিষ্ঠান গড়ে তোলার সুস্পষ্ট লক্ষ্য নিয়ে
-                        ঢাকায় প্রতিষ্ঠিত হয় <strong>এলিটবঙ্গ গ্রুপ</strong>।
-                        কৌশলগত হোল্ডিং ও পরিচালনা কেন্দ্র হিসেবে গ্রুপটি খাদ্য ও
-                        পানীয়, ঐতিহ্যবাহী ফ্যাশন এবং গ্লোবাল ট্রেড—এই তিনটি মূল
-                        অঙ্গপ্রতিষ্ঠানকে একসূত্রে সংযুক্ত করেছে।
+                        ২০২৪ সালে এলিটবঙ্গ গ্রুপ তার যাত্রা শুরু করে একটি
+                        সুস্পষ্ট লক্ষ্য নিয়ে—দেশীয় শিল্পকে সম্মান জানানো,
+                        মানুষের আস্থা ও দৈনন্দিন চাহিদাকে সর্বোচ্চ গুরুত্ব দেওয়া
+                        এবং সময়ের পরীক্ষায় উত্তীর্ণ টেকসই প্রতিষ্ঠান গড়ে তোলা।
+                        স্বল্প পরিসরে বিশুদ্ধ মসলা ও নিত্যপ্রয়োজনীয় খাদ্যপণ্য
+                        দিয়ে যে উদ্যোগের সূচনা হয়েছিল, সুশৃঙ্খল পরিকল্পনা ও
+                        নিরলস পরিশ্রমে তা আজ বহুমুখী প্রতিষ্ঠানে রূপ নিয়েছে।
                       </p>
                       <p>
-                        বিচ্ছিন্নভাবে ব্যবসা পরিচালনার পরিবর্তে এলিটবঙ্গ গ্রুপ
-                        সমন্বিত সক্ষমতায় বিশ্বাসী।{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          জমিদার (Jomidar)
-                        </strong>{" "}
-                        এবং{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          শিল্পালয় (Shilpalay)
-                        </strong>
-                        -এর কৃষি ও তাঁতশিল্পের সরবরাহ নেটওয়ার্ক{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          Looklify
-                        </strong>
-                        -এর আন্তর্জাতিক বাণিজ্য অবকাঠামোর সাথে সম্মিলিতভাবে কাজ
-                        করে।
+                        যাত্রার প্রথম দিন থেকেই আমরা বিশ্বাস করি ব্যবসা কেবল
+                        মুনাফার মাধ্যম নয়, বরং ইতিবাচক সামাজিক পরিবর্তনেরও
+                        শক্তিশালী চালিকাশক্তি। বর্তমানে ফুড অ্যান্ড বেভারেজ,
+                        দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি
+                        মূল খাতে আস্থা, মান, উদ্ভাবন ও সমাজকল্যাণ—এই চারটি দৃঢ়
+                        স্তম্ভের ওপর দাঁড়িয়ে এলিটবঙ্গ গ্রুপ এগিয়ে চলেছে।
                       </p>
                       <p>
-                        আমাদের প্রতিটি ব্যবসায়িক সাফল্যের সাথে যুক্ত রয়েছে{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          One World Hands
-                        </strong>
-                        -এর মাধ্যমে দীর্ঘমেয়াদী সামাজিক দায়বদ্ধতা—যা দেশজুড়ে
-                        মর্যাদাপূর্ণ কর্মসংস্থান ও টেকসই কমিউনিটি গঠনে ভূমিকা
-                        রাখছে।
+                        আমাদের পথচলার প্রাথমিক পর্যায়ে থাকলেও আধুনিক উৎপাদন
+                        ব্যবস্থা, প্রযুক্তিনির্ভর পরিচালনা, দক্ষ জনবল এবং
+                        পরিবেশবান্ধব উদ্যোগে আমরা নিয়মিত বিনিয়োগ করছি। সামাজিক
+                        কল্যাণমূলক কার্যক্রমের পাশাপাশি আমাদের চূড়ান্ত লক্ষ্য
+                        হলো বাংলাদেশের নিজস্ব প্রতিষ্ঠানকে বিশ্বমঞ্চে গর্বের সাথে
+                        প্রতিষ্ঠিত করা।
                       </p>
                     </>
                   ) : (
                     <>
                       <p>
-                        Elitebanga Group was founded in Dhaka with a clear
-                        institutional mandate: to build enduring Bangladeshi
-                        enterprises that honor local heritage while competing at
-                        modern global standards. Serving as a strategic holding
-                        and operational hub, the Group connects three core
-                        operating subsidiaries across Food &amp; Beverage,
-                        Artisanal Fashions, and Global Trade.
+                        In 2024, Elitebanga Group began its journey with a
+                        clear, determined vision: to honor local Bangladeshi
+                        industries, put people&apos;s trust and everyday needs
+                        first, and build enduring enterprises that stand the
+                        test of time. What started as a humble initiative
+                        focused on pure, high-quality spices and household food
+                        essentials soon grew through disciplined execution,
+                        thoughtful decisions, and relentless dedication.
                       </p>
                       <p>
-                        Rather than operating fragmented ventures, Elitebanga
-                        Group compounds capability across its ecosystem. Supply
-                        chains cultivated for{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          Jomidar
-                        </strong>{" "}
-                        and{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          Shilpalay
-                        </strong>{" "}
-                        work hand-in-hand with the cross-border commercial
-                        infrastructure of{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          Looklify
-                        </strong>{" "}
-                        under unified corporate stewardship and institutional
-                        discipline.
+                        From day one, we have believed that enterprise is not
+                        merely about commercial success—it is a catalyst for
+                        positive social change. Today, Elitebanga Group operates
+                        across Food &amp; Beverage, Artisanal Fashion, and
+                        Global Trade, standing firmly on four foundational
+                        pillars: Trust, Quality, Innovation, and Social Welfare.
                       </p>
                       <p>
-                        Every commercial milestone is paired with a long-term
-                        commitment to social upliftment through{" "}
-                        <strong className="font-semibold text-[#0B2240]">
-                          One World Hands
-                        </strong>
-                        , ensuring our growth creates dignified livelihoods,
-                        transparent B2B partnerships, and resilient communities
-                        nationwide.
+                        While still in the early chapters of our growth, we are
+                        actively investing in modern production standards,
+                        technology-driven operations, a skilled team, and
+                        eco-conscious initiatives. Paired with our dedicated
+                        community welfare efforts, our ultimate goal is to
+                        establish proud Bangladeshi enterprises on the global
+                        stage.
                       </p>
                     </>
                   )}
@@ -293,22 +267,22 @@ export function AboutContent() {
                 <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2">
                   <div className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-4">
                     <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                      {isBn ? "সুশাসন কাঠামো" : "Governance Model"}
+                      {isBn ? "মূল স্তম্ভসমূহ" : "FOUNDATIONAL PILLARS"}
                     </p>
                     <p className="mt-1 font-heading text-sm font-bold text-[#0B2240]">
                       {isBn
-                        ? "কেন্দ্রীয় অর্থ ব্যবস্থাপনা ও প্রাতিষ্ঠানিক অডিট"
-                        : "Centralized Treasury & Institutional Audit"}
+                        ? "আস্থা, মান, উদ্ভাবন ও সমাজকল্যাণ"
+                        : "Trust, Quality, Innovation & Social Welfare"}
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-4">
                     <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                      {isBn ? "অংশীদার প্রতিশ্রুতি" : "Partner Promise"}
+                      {isBn ? "চূড়ান্ত লক্ষ্য" : "ULTIMATE AMBITION"}
                     </p>
                     <p className="mt-1 font-heading text-sm font-bold text-[#0B2240]">
                       {isBn
-                        ? "দীর্ঘমেয়াদী বিটুবি ও ভোক্তা নির্ভরযোগ্যতা"
-                        : "Generational B2B & Consumer Reliability"}
+                        ? "বিশ্বমঞ্চে বাংলাদেশের সুনাম প্রতিষ্ঠা"
+                        : "Establishing Bangladeshi Excellence Globally"}
                     </p>
                   </div>
                 </div>
@@ -329,67 +303,71 @@ export function AboutContent() {
                     : "Guiding Principles for Long-Term Value"}
                 </h2>
 
-                <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-6">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
-                      <Eye className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-[#0B2240]">
-                      {isBn ? "আমাদের ভিশন" : "Our Vision"}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
-                      {isBn
-                        ? "ঐতিহ্যনির্ভর ব্র্যান্ড, পরিচালনাগত উৎকর্ষতা এবং নীতিবান সামাজিক অবদানের জন্য দেশীয় ও আন্তর্জাতিক বাজারে একটি আদর্শ বাংলাদেশি শিল্পগোষ্ঠী হিসেবে স্বীকৃতি অর্জন।"
-                        : "To be a benchmark Bangladeshi conglomerate recognized across regional and global markets for heritage-rooted brands, operational excellence, and principled social impact."}
-                    </p>
+                <div className="mt-7 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA] p-6">
+                    <div>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
+                        <Eye className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-4 font-heading text-lg font-bold text-[#0B2240]">
+                        {isBn ? "আমাদের ভিশন" : "Our Vision"}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
+                        {isBn
+                          ? "মানুষের জীবনমান উন্নয়ন ও কল্যাণ নিশ্চিত করার মাধ্যমে সমাজে দীর্ঘস্থায়ী মূল্য ও ইতিবাচক প্রভাব সৃষ্টি করা—এবং বাংলাদেশের সর্বাধিক প্রশংসিত ও অগ্রসরমান বৈশ্বিক শিল্পগোষ্ঠীতে পরিণত হওয়া।"
+                          : "Our vision is to create lasting value and a positive impact in society by improving quality of life and ensuring people’s well-being — and to be Bangladesh’s most admired and progressive global conglomerate."}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-6">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
-                      <Target className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-[#0B2240]">
-                      {isBn ? "আমাদের মিশন" : "Our Mission"}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
-                      {isBn
-                        ? "স্বচ্ছ সুশাসন, আধুনিক লজিস্টিকস এবং অন্তর্ভুক্তিমূলক প্রবৃদ্ধির মাধ্যমে অংশীদার, কারুশিল্পী ও কমিউনিটির জন্য উচ্চ-আস্থার প্রতিষ্ঠান গড়ে তোলা।"
-                        : "To build high-trust consumer and B2B enterprises powered by transparent governance, modern logistics, and inclusive growth for our partners, artisans, and communities."}
-                    </p>
+                  <div className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA] p-6">
+                    <div>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2240] text-[#E5C158]">
+                        <Target className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-4 font-heading text-lg font-bold text-[#0B2240]">
+                        {isBn ? "আমাদের মিশন" : "Our Mission"}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
+                        {isBn
+                          ? "সমাজের বৃহত্তর কল্যাণে উচ্চমানের, উদ্ভাবনী ও সাশ্রয়ী পণ্য ও সেবা উদ্ভাবন ও সরবরাহে পরিচালনাগত উৎকর্ষ অর্জনের মাধ্যমে আমাদের জাতির ঐতিহ্য সমুন্নত রাখা।"
+                          : "Our mission is to uphold the heritage of our nation by achieving operational excellence in developing and delivering high-quality, innovative, and affordable products and services for the greater welfare of society."}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <div className="mt-8 border-t border-slate-100 pt-7">
                   <div className="mb-5 flex items-center justify-between">
                     <h3 className="font-heading text-lg font-bold text-[#0B2240]">
-                      {isBn
-                        ? "কর্পোরেট মূল মূল্যবোধ"
-                        : "Core Corporate Values"}
+                      {isBn ? "আমাদের মূল্যবোধ" : "Our Values"}
                     </h3>
                     <span className="corporate-badge">
-                      {isBn ? "৪টি স্তম্ভ" : "4 Pillars"}
+                      {isBn ? "৩টি স্তম্ভ" : "3 Pillars"}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
                     {coreValues.map((val) => {
                       const Icon = val.icon;
                       return (
                         <div
                           key={val.title}
-                          className="rounded-xl border border-slate-200 bg-[#F4F7FA]/70 p-5"
+                          className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA]/70 p-5"
                         >
-                          <div className="flex items-center gap-2.5">
-                            <Icon
-                              className="h-4 w-4 shrink-0 text-[#C59B27]"
-                              aria-hidden="true"
-                            />
-                            <h4 className="font-heading text-sm font-bold text-[#0B2240]">
-                              {val.title}
-                            </h4>
+                          <div>
+                            <div className="flex items-center gap-2.5">
+                              <Icon
+                                className="h-4 w-4 shrink-0 text-[#C59B27]"
+                                aria-hidden="true"
+                              />
+                              <h4 className="font-heading text-sm font-bold text-[#0B2240]">
+                                {val.title}
+                              </h4>
+                            </div>
+                            <p className="mt-2.5 text-xs leading-relaxed text-[#334155] text-justify">
+                              {val.description}
+                            </p>
                           </div>
-                          <p className="mt-2 text-xs leading-relaxed text-[#334155]">
-                            {val.description}
-                          </p>
                         </div>
                       );
                     })}
@@ -398,7 +376,7 @@ export function AboutContent() {
               </article>
             </StageSection>
 
-            {/* Stage 03 — Our Core Focus */}
+            {/* Stage 03 — Our Core Focus (5 Exact Pillars) */}
             <StageSection id="core-focus">
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
                 <span className="corporate-badge-gold">
@@ -406,33 +384,35 @@ export function AboutContent() {
                 </span>
                 <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240] sm:text-3xl">
                   {isBn
-                    ? "বাস্তবায়নের চারটি কৌশলগত স্তম্ভ"
-                    : "Four Strategic Pillars of Execution"}
+                    ? "আমাদের কার্যক্রমের পাঁচটি মূল অগ্রাধিকার"
+                    : "Five Core Focus Pillars"}
                 </h2>
 
-                <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="mt-7 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {coreFocus.map((item) => {
                     const Icon = item.icon;
                     return (
                       <div
                         key={item.title}
-                        className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-6 transition-colors hover:border-[#C59B27]"
+                        className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA] p-6 transition-colors hover:border-[#C59B27]"
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="corporate-badge-gold">
-                            {item.badge}
-                          </span>
-                          <Icon
-                            className="h-5 w-5 text-[#0B2240]/50"
-                            aria-hidden="true"
-                          />
+                        <div>
+                          <div className="flex items-center justify-between">
+                            <span className="corporate-badge-gold">
+                              {item.badge}
+                            </span>
+                            <Icon
+                              className="h-5 w-5 text-[#0B2240]/60"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <h3 className="mt-4 font-heading text-base font-bold text-[#0B2240]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                            {item.description}
+                          </p>
                         </div>
-                        <h3 className="mt-4 font-heading text-base font-bold text-[#0B2240]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#334155] text-justify">
-                          {item.description}
-                        </p>
                       </div>
                     );
                   })}
@@ -450,39 +430,41 @@ export function AboutContent() {
                 </span>
                 <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240] sm:text-3xl">
                   {isBn
-                    ? "আমাদের অঙ্গপ্রতিষ্ঠানে নির্বাহী নেতৃত্ব"
-                    : "Executive Stewardship Across Our Concerns"}
+                    ? "প্রাতিষ্ঠানিক সুশাসন ও নির্বাহী ব্যবস্থাপনা"
+                    : "Institutional Governance & Executive Stewardship"}
                 </h2>
 
-                <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div className="mt-7 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2">
                   {activeLeadership.map((leader) => (
                     <div
                       key={leader.name}
-                      className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-6"
+                      className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA] p-6"
                     >
-                      <div className="flex items-center gap-3.5">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B2240] text-[#E5C158]">
-                          <Users className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <h3 className="font-heading text-base font-bold text-[#0B2240]">
-                            {leader.name}
-                          </h3>
-                          <p className="text-[11px] font-semibold tracking-wide text-[#9A7611] uppercase">
-                            {leader.role}
-                          </p>
+                      <div>
+                        <div className="flex items-center gap-3.5">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B2240] text-[#E5C158]">
+                            <Users className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h3 className="font-heading text-base font-bold text-[#0B2240]">
+                              {leader.name}
+                            </h3>
+                            <p className="text-[11px] font-semibold tracking-wide text-[#9A7611] uppercase">
+                              {leader.role}
+                            </p>
+                          </div>
                         </div>
+                        <p className="mt-4 text-sm leading-7 text-[#334155] text-justify">
+                          {leader.bio}
+                        </p>
                       </div>
-                      <p className="mt-4 text-sm leading-7 text-[#334155] text-justify">
-                        {leader.bio}
-                      </p>
                     </div>
                   ))}
                 </div>
               </article>
             </StageSection>
 
-            {/* Stage 05 — Corporate Milestones */}
+            {/* Stage 05 — Corporate Milestones (2024–2027 Roadmap) */}
             <StageSection id="milestones">
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
                 <span className="corporate-badge-gold">
@@ -491,30 +473,39 @@ export function AboutContent() {
                     : "05 · Corporate Milestones"}
                 </span>
                 <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240] sm:text-3xl">
-                  {isBn ? "আমাদের অগ্রযাত্রার ধারাবাহিকতা" : "Our Growth Trajectory"}
+                  {isBn
+                    ? "আমাদের অগ্রযাত্রার রোডম্যাপ (২০২৪–২০২৭)"
+                    : "Our Growth Roadmap (2024–2027)"}
                 </h2>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#334155] sm:text-[15px]">
+                  {isBn
+                    ? "২০২৪ সালে প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ ব্যবসার প্রতিটি ক্ষেত্রে মান, উদ্ভাবন এবং আস্থাকে নতুন উচ্চতায় নিয়ে যাওয়ার দৃঢ় প্রত্যয়ে যাত্রা শুরু করে।"
+                    : "Founded in 2024, Elitebanga Group began its journey with a bold vision to redefine quality, innovation, and trust in every sphere of business."}
+                </p>
 
-                <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="mt-7 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
                   {activeMilestones.map((item) => (
                     <div
                       key={item.year}
-                      className="rounded-xl border border-slate-200 bg-[#F4F7FA] p-6 transition-colors hover:border-[#C59B27]"
+                      className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F7FA] p-6 transition-colors hover:border-[#C59B27]"
                     >
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-2.5">
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#C59B27]" />
-                          <span className="font-heading text-xl font-extrabold text-[#0B2240]">
-                            {item.year}
-                          </span>
+                      <div>
+                        <div className="flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-2.5">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#C59B27]" />
+                            <span className="font-heading text-xl font-extrabold text-[#0B2240]">
+                              {item.year}
+                            </span>
+                          </div>
+                          <span className="corporate-badge">{item.badge}</span>
                         </div>
-                        <span className="corporate-badge">{item.badge}</span>
+                        <h3 className="mt-3.5 font-heading text-base font-bold text-[#0B2240]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#334155] text-justify">
+                          {item.description}
+                        </p>
                       </div>
-                      <h3 className="mt-3.5 font-heading text-base font-bold text-[#0B2240]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#334155] text-justify">
-                        {item.description}
-                      </p>
                     </div>
                   ))}
                 </div>

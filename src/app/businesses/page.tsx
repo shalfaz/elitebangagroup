@@ -4,7 +4,7 @@ import { BusinessesContent } from "@/components/BusinessesContent";
 export const metadata: Metadata = {
   title: "Our Businesses & Concerns",
   description:
-    "Explore Elitebanga Group's operating subsidiaries: Elitebanga Food & Beverage Ltd. (Jomidar), Elitebanga Fashions Limited (Shilpalay), and Elitebanga Global Trade Limited (Looklify).",
+    "Explore Elitebanga Group's operating subsidiaries: Elitebanga Food & Beverage Ltd., Elitebanga Fashions Limited, and Elitebanga Global Trade Limited.",
 };
 
 export default function BusinessesPage() {
