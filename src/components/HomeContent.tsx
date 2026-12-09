@@ -203,31 +203,17 @@ export function HomeContent() {
       </section>
 
       {/* 4. Our Brands & Concerns */}
-      <section className="border-b border-slate-200 bg-white py-20 sm:py-24">
+      <section className="border-b border-slate-200/80 bg-slate-50/90 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="corporate-badge-gold">
-                {t.home.concernsBadge}
-              </span>
-              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
-                {t.home.concernsTitle}
-              </h2>
-              <p className="mt-3 text-base text-[#334155]">
-                {t.home.concernsSubtitle}
-              </p>
-            </div>
-            <Link
-              href="/businesses"
-              className="inline-flex items-center gap-2 self-start rounded-lg bg-[#0B2240] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#102A43] lg:self-auto"
-            >
-              <span>{t.home.viewAllConcerns}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+          <div className="mb-10">
+            <span className="corporate-badge-gold">{t.home.concernsBadge}</span>
+            <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
+              {t.home.concernsTitle}
+            </h2>
           </div>
 
-          <div className="mt-12">
-            <ConcernCardsGrid />
+          <div>
+            <ConcernCardsGrid variant="carousel" />
           </div>
         </div>
       </section>

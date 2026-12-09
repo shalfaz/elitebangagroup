@@ -1,109 +1,195 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { SUBSIDIARIES } from "@/data/corporate";
+import { SUBSIDIARIES, type SubsidiaryDetail } from "@/data/corporate";
 
-const SUB_NAMES_BN: Record<
-  string,
-  { company: string; brand: string; category: string }
-> = {
-  "food-and-beverage": {
-    company: "এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেড",
-    brand: "জমিদার (Jomidar)",
-    category: "খাদ্য ও পানীয়",
-  },
-  fashions: {
-    company: "এলিটবঙ্গ ফ্যাশনস লিমিটেড",
-    brand: "শিল্পালয় (Shilpalay)",
-    category: "ফ্যাশন ও পোশাক",
-  },
-  "global-trade": {
-    company: "এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেড",
-    brand: "Looklify",
-    category: "গ্লোবাল ট্রেড",
-  },
-};
+interface ConcernCardsGridProps {
+  variant?: "grid" | "carousel";
+}
 
-export function ConcernCardsGrid() {
-  const { lang } = useLanguage();
-  const isBn = lang === "bn";
+interface ConcernCardProps {
+  subsidiary: SubsidiaryDetail;
+  isBn: boolean;
+  duplicate?: boolean;
+  carousel?: boolean;
+}
+
+function ConcernCard({
+  subsidiary,
+  isBn,
+  duplicate = false,
+  carousel = false,
+}: ConcernCardProps) {
+  const companyLabel = isBn
+    ? subsidiary.companyNameBn
+    : subsidiary.companyName;
+  const brandLabel = isBn
+    ? subsidiary.brand.nameBn
+    : subsidiary.brand.name;
+  const categoryLabel = isBn
+    ? subsidiary.categoryBadgeBn
+    : subsidiary.categoryBadge;
+  const cardSize = carousel
+    ? "w-[280px] sm:w-[340px] h-[210px] sm:h-[230px]"
+    : "w-full h-60";
+  const logoSize = carousel
+    ? "max-h-[110px] sm:max-h-[125px] max-w-[78%]"
+    : "max-h-40 max-w-full";
+  const logoPadding = carousel ? "" : "px-8 py-6";
 
   return (
-    <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-7">
-      {SUBSIDIARIES.map((sub) => {
-        const bnInfo = SUB_NAMES_BN[sub.slug];
-        const companyLabel = isBn && bnInfo ? bnInfo.company : sub.companyName;
-        const brandLabel = isBn && bnInfo ? bnInfo.brand : sub.brand.name;
-        const categoryLabel =
-          isBn && bnInfo ? bnInfo.category : sub.categoryBadge;
+    <Link
+      data-concern-card
+      href={`/businesses/${subsidiary.slug}`}
+      aria-label={
+        isBn
+          ? `${companyLabel} — ফ্ল্যাগশিপ ব্র্যান্ড: ${brandLabel}`
+          : `Explore ${subsidiary.companyName} — Flagship Brand: ${subsidiary.brand.name}`
+      }
+      aria-hidden={duplicate || undefined}
+      tabIndex={duplicate ? -1 : undefined}
+      className={`group relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_4px_20px_rgba(11,34,64,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 ${cardSize}`}
+    >
+      <Image
+        src={subsidiary.companyLogoSrc}
+        alt={subsidiary.companyName}
+        width={320}
+        height={180}
+        unoptimized
+        className={`h-auto w-auto object-contain ${logoSize} ${logoPadding} ${
+          subsidiary.logoScaleClass ?? ""
+        }`}
+      />
 
-        return (
-          <Link
-            key={sub.slug}
-            href={`/businesses/${sub.slug}`}
-            aria-label={`Explore ${sub.companyName} — Flagship Brand: ${sub.brand.name}`}
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-[#C59B27] hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] focus-visible:ring-offset-2 md:h-60 md:items-center md:justify-center"
+      <div className="absolute inset-0 flex translate-y-full flex-col justify-between bg-[#0B2240] p-6 text-white transition-all duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0">
+        <div>
+          <span className="inline-flex max-w-full truncate rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#E5C158] uppercase">
+            {categoryLabel}
+          </span>
+          <h3 className="mt-4 line-clamp-2 font-heading text-lg font-extrabold leading-snug text-white">
+            {companyLabel}
+          </h3>
+          <p className="mt-2 text-sm font-medium text-slate-200">
+            {isBn ? "ফ্ল্যাগশিপ ব্র্যান্ড: " : "Flagship Brand: "}
+            <span className="font-bold text-[#D4AF37]">{brandLabel}</span>
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1.5 border-t border-white/15 pt-3 text-xs font-bold tracking-wide text-[#D4AF37] uppercase">
+          <span>{isBn ? "আরও দেখুন" : "View More"}</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function ConcernCardsGrid({
+  variant = "grid",
+}: ConcernCardsGridProps) {
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
+  const isCarousel = variant === "carousel";
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const resumeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [interactionPaused, setInteractionPaused] = useState(false);
+
+  useEffect(
+    () => () => {
+      if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
+    },
+    [],
+  );
+
+  const pauseAutoSlide = () => {
+    setInteractionPaused(true);
+    if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
+  };
+
+  const resumeAutoSlideSoon = () => {
+    if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
+    resumeTimeout.current = setTimeout(
+      () => setInteractionPaused(false),
+      4000,
+    );
+  };
+
+  const handleViewportScroll = () => {
+    const viewport = viewportRef.current;
+    const track = viewport?.firstElementChild;
+    const firstSet = track?.firstElementChild;
+    if (!(viewport && firstSet instanceof HTMLElement)) return;
+
+    const cycleWidth = firstSet.getBoundingClientRect().width;
+    if (cycleWidth === 0) return;
+
+    while (viewport.scrollLeft >= cycleWidth) {
+      viewport.scrollLeft -= cycleWidth;
+    }
+  };
+
+  if (!isCarousel) {
+    return (
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SUBSIDIARIES.map((subsidiary) => (
+          <ConcernCard
+            key={subsidiary.slug}
+            subsidiary={subsidiary}
+            isBn={isBn}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={viewportRef}
+      onScroll={handleViewportScroll}
+      onPointerDown={pauseAutoSlide}
+      onPointerUp={resumeAutoSlideSoon}
+      onPointerCancel={resumeAutoSlideSoon}
+      onPointerLeave={resumeAutoSlideSoon}
+      onWheel={() => {
+        pauseAutoSlide();
+        resumeAutoSlideSoon();
+      }}
+      role="region"
+      aria-label={isBn ? "ব্যবসাসমূহ ক্যারোসেল" : "Businesses carousel"}
+      aria-roledescription="carousel"
+      className="no-scrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x"
+    >
+      <div
+        className={`animate-marquee flex w-max hover:[animation-play-state:paused] motion-reduce:animate-none ${
+          interactionPaused ? "[animation-play-state:paused]" : ""
+        }`}
+        style={{ animationDuration: "24s" }}
+      >
+        {[false, true].map((duplicate) => (
+          <div
+            key={duplicate ? "duplicate" : "original"}
+            aria-hidden={duplicate || undefined}
+            className="flex shrink-0 gap-6 pr-6"
           >
-            {/* Default State: Centered Subsidiary Logo */}
-            <div className="flex min-h-[168px] w-full items-center justify-center overflow-hidden px-4 py-5 transition-transform duration-500 ease-out sm:min-h-[200px] sm:px-6 sm:py-6 md:h-full md:group-hover:scale-105">
-              <Image
-                src={sub.companyLogoSrc}
-                alt={sub.companyName}
-                width={320}
-                height={180}
-                unoptimized
-                className={`h-auto w-auto max-h-32 max-w-full object-contain sm:max-h-36 md:max-h-40 ${
-                  sub.logoScaleClass ?? ""
-                }`}
+            {SUBSIDIARIES.map((subsidiary) => (
+              <ConcernCard
+                key={`${subsidiary.slug}-${duplicate ? "duplicate" : "original"}`}
+                subsidiary={subsidiary}
+                isBn={isBn}
+                duplicate={duplicate}
+                carousel
               />
-            </div>
-
-            {/* Mobile & Touch Indicator Bar */}
-            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-[#F4F7FA] px-4 py-3 md:hidden">
-              <div className="min-w-0">
-                <p className="truncate font-heading text-xs font-bold text-[#0B2240]">
-                  {companyLabel}
-                </p>
-                <p className="text-[11px] font-medium text-slate-500">
-                  {isBn ? "ব্র্যান্ড: " : "Brand: "}
-                  {brandLabel}
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#9A7611]">
-                <span>{isBn ? "প্রোফাইল দেখুন" : "View Profile"}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-            </div>
-
-            {/* Desktop Hover State: Directional Glass Blur Navy Overlay */}
-            <div className="absolute inset-0 hidden translate-y-full flex-col justify-between bg-[#0B2240]/88 p-6 text-white opacity-0 backdrop-blur-md transition-all duration-300 ease-out md:flex md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
-              <div>
-                <span className="inline-block rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#E5C158] uppercase">
-                  {categoryLabel}
-                </span>
-                <h3 className="mt-3 font-heading text-lg font-extrabold leading-snug text-white">
-                  {companyLabel}
-                </h3>
-                <p className="mt-1.5 text-xs font-medium text-slate-200">
-                  {isBn ? "ফ্ল্যাগশিপ ব্র্যান্ড: " : "Flagship Brand: "}
-                  <span className="font-bold text-[#E5C158]">{brandLabel}</span>
-                </p>
-              </div>
-
-              <div className="flex items-center gap-1.5 border-t border-white/15 pt-3 text-xs font-bold tracking-wide text-[#D4AF37] uppercase">
-                <span>{isBn ? "বিস্তারিত দেখুন" : "View More"}</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </div>
-            </div>
-          </Link>
-        );
-      })}
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

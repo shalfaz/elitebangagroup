@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getTranslations } from "@/data/translations";
+import { SUBSIDIARIES } from "@/data/corporate";
 import { GroupLogo } from "./BrandLogo";
 
 function LanguagePill() {
@@ -69,7 +70,16 @@ export function Navbar() {
         { label: t.nav.aboutSub.milestones, href: "/about#milestones" },
       ],
     },
-    { key: "businesses", label: t.nav.businesses, href: "/businesses" },
+    {
+      key: "businesses",
+      label: t.nav.businesses,
+      href: "/businesses",
+      dropdown: SUBSIDIARIES.map((subsidiary) => ({
+        label:
+          lang === "bn" ? subsidiary.companyNameBn : subsidiary.companyName,
+        href: `/businesses/${subsidiary.slug}`,
+      })),
+    },
     {
       key: "contribute",
       label: t.nav.contribute,

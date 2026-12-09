@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Elitebanga Group",
   },
   description:
-    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship.",
+    "Elitebanga Group is a diversified Bangladeshi conglomerate spanning Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, Restaurant Franchising, and Community Stewardship.",
   keywords: [
     "Elitebanga Group",
     "Bangladeshi Conglomerate",
@@ -42,6 +42,8 @@ export const metadata: Metadata = {
     "Shilpalay",
     "Looklify",
     "One World Hands",
+    "The Bengal Meridian",
+    "Mamar Kettle",
   ],
   icons: {
     icon: [
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "Elitebanga Group",
     title: "Elitebanga Group | Building Tomorrow's Enterprises, Rooted in Heritage",
     description:
-      "A diversified Bangladeshi conglomerate uniting Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship.",
+      "A diversified Bangladeshi conglomerate uniting Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, Restaurant Franchising, and Community Stewardship.",
     images: [
       {
         url: "/images/hero-heritage.jpg",
@@ -71,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elitebanga Group | Diversified Bangladeshi Conglomerate",
     description:
-      "Connecting Food & Beverage, Artisanal Fashion, Global Trade, and Community Stewardship across Bangladesh and beyond.",
+      "Connecting Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, Restaurant Franchising, and Community Stewardship across Bangladesh and beyond.",
     images: ["/images/hero-heritage.jpg"],
   },
 };

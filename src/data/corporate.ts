@@ -9,13 +9,15 @@ export interface NavItem {
   dropdown?: NavDropdownItem[];
 }
 
-export type BrandSurface = "white" | "royal-black" | "ocean-blue";
+export type BrandSurface = "white" | "royal-black" | "ocean-blue" | "deep-navy";
 
 export interface SubsidiaryDetail {
   slug: string;
   companyName: string;
+  companyNameBn: string;
   statusBadge: string;
   categoryBadge: string;
+  categoryBadgeBn: string;
   companyLogoSrc: string;
   logoScaleClass?: string;
   monogram: string;
@@ -26,6 +28,7 @@ export interface SubsidiaryDetail {
   contactEmail: string;
   brand: {
     name: string;
+    nameBn: string;
     logoSrc: string;
     logoScaleClass?: string;
     surface: BrandSurface;
@@ -33,6 +36,8 @@ export interface SubsidiaryDetail {
     story: string[];
     offerings: string[];
     websiteUrl?: string;
+    inquiryLabel?: string;
+    inquiryLabelBn?: string;
   };
 }
 
@@ -150,9 +155,11 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
   {
     slug: "food-and-beverage",
     companyName: "Elitebanga Food & Beverage Ltd.",
+    companyNameBn: "এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেড",
     statusBadge: "Active Operating Subsidiary",
     categoryBadge: "Food & Beverage",
-    companyLogoSrc: "/logos/ebg_food_logo.jpg",
+    categoryBadgeBn: "খাদ্য ও পানীয়",
+    companyLogoSrc: "/logos/ebg_food_logo.png",
     logoScaleClass: "scale-[1.32]",
     monogram: "EF",
     companyTagline:
@@ -175,7 +182,8 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     contactEmail: "fnb@elitebangagroup.com",
     brand: {
       name: "Jomidar",
-      logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
+      nameBn: "জমিদার (Jomidar)",
+      logoSrc: "/logos/ebf_band_jomider_logo.png",
       logoScaleClass: "scale-[1.28]",
       surface: "royal-black",
       tagline: "Timeless Bangladeshi culinary purity for every modern kitchen.",
@@ -194,8 +202,10 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
   {
     slug: "fashions",
     companyName: "Elitebanga Fashions Limited",
+    companyNameBn: "এলিটবঙ্গ ফ্যাশনস লিমিটেড",
     statusBadge: "Active Operating Subsidiary",
     categoryBadge: "Fashion & Apparel",
+    categoryBadgeBn: "ফ্যাশন ও পোশাক",
     companyLogoSrc: "/logos/ebf_logo.png",
     monogram: "EA",
     companyTagline:
@@ -218,6 +228,7 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     contactEmail: "fashions@elitebangagroup.com",
     brand: {
       name: "Shilpalay",
+      nameBn: "শিল্পালয় (Shilpalay)",
       logoSrc: "/logos/ebg_brand_shilpalay_logo.png",
       surface: "white",
       tagline: "Handcrafted traditional Panjabi and elevated heritage menswear.",
@@ -237,8 +248,10 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
   {
     slug: "global-trade",
     companyName: "Elitebanga Global Trade Limited",
+    companyNameBn: "এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেড",
     statusBadge: "Active Operating Subsidiary",
     categoryBadge: "Global Trade",
+    categoryBadgeBn: "গ্লোবাল ট্রেড",
     companyLogoSrc: "/logos/ebg_ebgtrade_logo.jpg",
     monogram: "GT",
     companyTagline:
@@ -261,7 +274,8 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
     contactEmail: "trade@elitebangagroup.com",
     brand: {
       name: "Looklify",
-      logoSrc: "/logos/ebg_brand_looklify_logo.png?v=2",
+      nameBn: "Looklify",
+      logoSrc: "/logos/ebg_brand_looklify_logo.png",
       surface: "white",
       tagline: "Modern cross-border e-commerce and international trading platform.",
       story: [
@@ -277,19 +291,112 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
       websiteUrl: "https://looklify.vercel.app",
     },
   },
+  {
+    slug: "media-communications",
+    companyName: "Meridian Media & Communications Ltd.",
+    companyNameBn: "মেরিডিয়ান মিডিয়া অ্যান্ড কমিউনিকেশন্স লিমিটেড",
+    statusBadge: "Active Operating Subsidiary",
+    categoryBadge: "MEDIA & COMMUNICATIONS",
+    categoryBadgeBn: "মিডিয়া ও যোগাযোগ",
+    companyLogoSrc: "/logos/ebg_media_logo.jpeg",
+    monogram: "MC",
+    companyTagline:
+      "Independent journalism and public-interest communications connecting Bangladesh with global audiences.",
+    companyOverview: [
+      "Meridian Media & Communications Ltd. is an independent digital journalism and broadcast media company focused on credible, bilingual reporting for audiences in Bangladesh and around the world.",
+      "Its work spans current affairs, broadcast production, civic storytelling, and public-interest communications, connecting local perspectives with global audiences through trustworthy journalism.",
+    ],
+    keyOperations: [
+      "Independent digital journalism and verified bilingual reporting",
+      "Broadcast media production and modern newsroom standards",
+      "Civic storytelling and public-interest communications",
+      "National and global coverage for audiences in Bangladesh and abroad",
+    ],
+    metrics: [
+      { label: "Flagship Brand", value: "The Bengal Meridian" },
+      { label: "Coverage", value: "National & Global" },
+      { label: "Format", value: "Bilingual Digital News" },
+    ],
+    contactEmail: "media@elitebangagroup.com",
+    brand: {
+      name: "The Bengal Meridian",
+      nameBn: "দ্য বেঙ্গল মেরিডিয়ান",
+      logoSrc: "/logos/ebg_media_brand_logo.jpg",
+      surface: "deep-navy",
+      tagline:
+        "Bilingual digital news and current affairs, grounded in verified reporting.",
+      story: [
+        "A bilingual (EN | বাং) digital news and current affairs portal delivering verified national, business, technology, and global coverage with modern newsroom standards.",
+      ],
+      offerings: [
+        "Verified National News & Current Affairs",
+        "Business, Technology & Global Coverage",
+        "Bilingual Digital Journalism (EN | বাং)",
+        "Broadcast Media & Civic Storytelling",
+      ],
+      websiteUrl: "https://the-bengal-meridian.vercel.app/",
+    },
+  },
+  {
+    slug: "restaurant-franchise",
+    companyName: "Elitebanga Restaurant Franchise",
+    companyNameBn: "এলিটবঙ্গ রেস্টুরেন্ট ফ্র্যাঞ্চাইজি",
+    statusBadge: "Active Operating Subsidiary",
+    categoryBadge: "HOSPITALITY & QSR FRANCHISE",
+    categoryBadgeBn: "আতিথেয়তা ও কিউএসআর ফ্র্যাঞ্চাইজি",
+    companyLogoSrc: "/logos/ebg_restaurant_logo.jpeg",
+    monogram: "RF",
+    companyTagline:
+      "Scalable quick-service restaurant concepts and hygienic franchise operations across Bangladesh.",
+    companyOverview: [
+      "Elitebanga Restaurant Franchise develops scalable quick-service restaurant (QSR) concepts and standardized culinary kiosks for high-footfall urban locations across Bangladesh.",
+      "The business modernizes street food through hygienic operations, consistent culinary standards, and a franchise model designed for key urban hubs.",
+    ],
+    keyOperations: [
+      "Scalable quick-service restaurant concepts",
+      "Standardized culinary kiosks and franchise operations",
+      "Hygienic street-food modernization and quality standards",
+      "Expansion across high-footfall urban hubs in Bangladesh",
+    ],
+    metrics: [
+      { label: "Flagship Brand", value: "Mamar Kettle" },
+      { label: "Specialty", value: "Tea & Artisanal Snacks" },
+      { label: "Model", value: "QSR Franchise" },
+    ],
+    contactEmail: "franchise@elitebangagroup.com",
+    brand: {
+      name: "Mamar Kettle (মামার কেটলি)",
+      nameBn: "মামার কেটলি",
+      logoSrc: "/logos/ebg_foodcart_brand_logo.jpeg",
+      surface: "white",
+      tagline:
+        "Heritage Bengali tea culture and hygienic grab-and-go snacks for the city.",
+      story: [
+        "A signature heritage tea and artisanal snack cart franchise bringing nostalgic Bengali tea culture, freshly brewed blends, and hygienic grab-and-go snacks to high-footfall city locations.",
+      ],
+      offerings: [
+        "Freshly Brewed Signature Tea Blends",
+        "Artisanal Bengali Snacks",
+        "Hygienic Grab-and-Go Service",
+        "City Cart & Franchise Opportunities",
+      ],
+      inquiryLabel: "B2B & Franchise Inquiry",
+      inquiryLabelBn: "বিটুবি ও ফ্র্যাঞ্চাইজি যোগাযোগ",
+    },
+  },
 ];
 
 export function getSubsidiaryBySlug(slug: string): SubsidiaryDetail | undefined {
   return SUBSIDIARIES.find((item) => item.slug === slug);
 }
 
-/** 4 Brands & Initiatives for Infinite Marquee Slideshow Above Footer */
+/** 6 Brands & Initiatives for Infinite Marquee Slideshow Above Footer */
 export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
   {
     id: "jomidar",
     name: "Jomidar",
     subtitle: "Food & Beverage",
-    logoSrc: "/logos/ebf_band_jomider_logo.png?v=2",
+    logoSrc: "/logos/ebf_band_jomider_logo.png",
     logoScaleClass: "scale-[1.28]",
     href: "/businesses/food-and-beverage",
     surface: "royal-black",
@@ -306,7 +413,7 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     id: "looklify",
     name: "Looklify",
     subtitle: "Global Trade",
-    logoSrc: "/logos/ebg_brand_looklify_logo.png?v=2",
+    logoSrc: "/logos/ebg_brand_looklify_logo.png",
     href: "/businesses/global-trade",
     surface: "white",
   },
@@ -314,9 +421,25 @@ export const BRAND_MARQUEE_ITEMS: BrandMarqueeItem[] = [
     id: "one-world-hands",
     name: "One World Hands",
     subtitle: "Community & CSR",
-    logoSrc: "/logos/ebg_community_owh_logo.png?v=2",
+    logoSrc: "/logos/ebg_community_owh_logo.png",
     href: "/contribute#community",
     surface: "ocean-blue",
+  },
+  {
+    id: "the-bengal-meridian",
+    name: "The Bengal Meridian",
+    subtitle: "Media & Communications",
+    logoSrc: "/logos/ebg_media_brand_logo.jpg",
+    href: "/businesses/media-communications",
+    surface: "deep-navy",
+  },
+  {
+    id: "mamar-kettle",
+    name: "Mamar Kettle",
+    subtitle: "Hospitality & QSR Franchise",
+    logoSrc: "/logos/ebg_foodcart_brand_logo.jpeg",
+    href: "/businesses/restaurant-franchise",
+    surface: "white",
   },
 ];
 
@@ -327,7 +450,7 @@ export const BUSINESS_CONCERNS: BusinessConcern[] = [
     companyName: "Elitebanga Food & Beverage Ltd.",
     flagshipBrand: "Jomidar",
     categoryBadge: "Food & Beverage",
-    logoSrc: "/logos/ebg_food_logo.jpg",
+    logoSrc: "/logos/ebg_food_logo.png",
     brandLogoSrc: "/logos/ebf_band_jomider_logo.png",
     monogram: "JM",
     tagline: "Authentic heritage flavors crafted to modern national food-safety standards.",
@@ -368,6 +491,37 @@ export const BUSINESS_CONCERNS: BusinessConcern[] = [
     isExternal: true,
     contactEmail: "trade@elitebangagroup.com",
   },
+  {
+    id: "the-bengal-meridian",
+    slug: "media-communications",
+    companyName: "Meridian Media & Communications Ltd.",
+    flagshipBrand: "The Bengal Meridian",
+    categoryBadge: "MEDIA & COMMUNICATIONS",
+    logoSrc: "/logos/ebg_media_logo.jpeg",
+    brandLogoSrc: "/logos/ebg_media_brand_logo.jpg",
+    monogram: "MC",
+    tagline:
+      "Independent digital journalism and public-interest communications.",
+    shortDescription:
+      "The Bengal Meridian delivers credible bilingual news and current affairs coverage for Bangladesh and global audiences.",
+    isExternal: false,
+    contactEmail: "media@elitebangagroup.com",
+  },
+  {
+    id: "mamar-kettle",
+    slug: "restaurant-franchise",
+    companyName: "Elitebanga Restaurant Franchise",
+    flagshipBrand: "Mamar Kettle",
+    categoryBadge: "HOSPITALITY & QSR FRANCHISE",
+    logoSrc: "/logos/ebg_restaurant_logo.jpeg",
+    brandLogoSrc: "/logos/ebg_foodcart_brand_logo.jpeg",
+    monogram: "RF",
+    tagline: "Heritage tea and artisanal snack cart franchise.",
+    shortDescription:
+      "Mamar Kettle modernizes Bengali tea culture with hygienic quick-service carts and scalable franchise operations.",
+    isExternal: false,
+    contactEmail: "franchise@elitebangagroup.com",
+  },
 ];
 
 export const LEADERSHIP_PROFILES = [
@@ -379,7 +533,7 @@ export const LEADERSHIP_PROFILES = [
   {
     name: "Subsidiary Executive Management",
     role: "Operational Excellence & Value Creation",
-    bio: "Each operating concern across Food & Beverage, Artisanal Fashion, and Global Trade is led by experienced executive management teams focused on quality assurance, supply-chain precision, continuous innovation, and dependable service delivery nationwide.",
+    bio: "Each operating concern across Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, and Restaurant Franchising is led by experienced executive management teams focused on quality assurance, supply-chain precision, continuous innovation, and dependable service delivery nationwide.",
   },
 ];
 
@@ -526,16 +680,16 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: "Elitebanga Group Strengthens Multi-Subsidiary Quality & Supply Chain Governance",
     titleBn: "সকল অঙ্গপ্রতিষ্ঠানে সমন্বিত মান নিয়ন্ত্রণ ও সাপ্লাই চেইন সুশাসন জোরদার করেছে এলিটবঙ্গ গ্রুপ",
     summary:
-      "Unified operational benchmarks across Food & Beverage, Fashions, and Global Trade accelerate partner turnaround and retail reliability.",
+      "Unified operational benchmarks across the Group's five operating subsidiaries accelerate partner turnaround and reliability.",
     summaryBn:
-      "খাদ্য ও পানীয়, ফ্যাশন এবং গ্লোবাল ট্রেড জুড়ে সমন্বিত মানদণ্ড পরিবেশক ও গ্রাহকদের আস্থা আরও সুদৃঢ় করেছে।",
+      "গ্রুপের পাঁচটি অঙ্গপ্রতিষ্ঠানে সমন্বিত মানদণ্ড পরিবেশক ও গ্রাহকদের আস্থা আরও সুদৃঢ় করেছে।",
     body: [
-      "Elitebanga Group has completed a group-wide governance review establishing unified quality assurance, vendor compliance, and distribution turnaround benchmarks across all three operating subsidiaries.",
-      "By harmonizing procurement documentation and batch audit protocols across Food & Beverage, Fashions, and Global Trade, the Group ensures partners experience consistent institutional reliability regardless of vertical.",
+      "Elitebanga Group has completed a group-wide governance review establishing unified quality assurance, vendor compliance, and operating benchmarks across all five subsidiaries.",
+      "By harmonizing operating and compliance standards across Food & Beverage, Fashions, Global Trade, Media & Communications, and Restaurant Franchising, the Group ensures partners experience consistent institutional reliability.",
     ],
     bodyBn: [
-      "এলিটবঙ্গ গ্রুপ তার তিনটি প্রধান অঙ্গপ্রতিষ্ঠানে সমন্বিত মান নিয়ন্ত্রণ, ভেন্ডর কমপ্লায়েন্স এবং দ্রুত সরবরাহ নিশ্চিত করতে গ্রুপ-ব্যাপী সুশাসন মানদণ্ড বাস্তবায়ন করেছে।",
-      "খাদ্য ও পানীয়, ফ্যাশন ও গ্লোবাল ট্রেডে অভিন্ন অডিট ও মান যাচাই প্রক্রিয়া চালু হওয়ায় ব্যবসায়িক অংশীদারদের সেবা আরও নির্ভরযোগ্য হয়েছে।",
+      "এলিটবঙ্গ গ্রুপ তার পাঁচটি অঙ্গপ্রতিষ্ঠানে সমন্বিত মান নিয়ন্ত্রণ, ভেন্ডর কমপ্লায়েন্স এবং কার্যক্রমের মানদণ্ড নিশ্চিত করতে গ্রুপ-ব্যাপী সুশাসন পর্যালোচনা সম্পন্ন করেছে।",
+      "খাদ্য ও পানীয়, ফ্যাশন, গ্লোবাল ট্রেড, গণমাধ্যম ও রেস্টুরেন্ট ফ্র্যাঞ্চাইজিতে অভিন্ন পরিচালন ও কমপ্লায়েন্স মানদণ্ড চালুর মাধ্যমে অংশীদারদের জন্য ধারাবাহিক প্রাতিষ্ঠানিক নির্ভরযোগ্যতা নিশ্চিত করা হয়।",
     ],
   },
   {

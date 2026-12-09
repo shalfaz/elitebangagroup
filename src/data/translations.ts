@@ -8,9 +8,9 @@ export const TRANSLATIONS = {
     },
     nav: {
       home: "Home",
-      about: "About Us",
-      businesses: "Our Businesses",
-      contribute: "What We Contribute",
+      about: "About",
+      businesses: "Businesses",
+      contribute: "Responsibility",
       media: "News & Media",
       careers: "Careers",
       contact: "Contact",
@@ -34,7 +34,7 @@ export const TRANSLATIONS = {
         headline:
           "Building Tomorrow's Enterprises, Rooted in Bangladeshi Heritage",
         subtitle:
-          "Since 2024, Elitebanga Group unites high-trust operating enterprises across Food & Beverage, Artisanal Fashion, Global Trade, and Social Welfare.",
+          "Since 2024, Elitebanga Group unites high-trust operating enterprises across Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, and Restaurant Franchising.",
         primaryLabel: "Explore Our Businesses",
         secondaryLabel: "About Elitebanga Group",
       },
@@ -68,7 +68,7 @@ export const TRANSLATIONS = {
     ],
     home: {
       stats: [
-        { value: "3", label: "Core Subsidiaries", sub: "Food, Fashion & Global Trade" },
+        { value: "5", label: "Core Subsidiaries", sub: "Food, Fashion, Trade, Media & Restaurants" },
         { value: "64", label: "Districts Reach", sub: "Nationwide Network" },
         { value: "100%", label: "Quality Governed", sub: "ISO-Aligned Operations" },
         { value: "Global", label: "Trade Network", sub: "Cross-Border Commerce" },
@@ -76,7 +76,7 @@ export const TRANSLATIONS = {
       whoWeAreBadge: "Who We Are",
       whoWeAreTitle: "Rooted in Heritage, Built for Generations",
       whoWeAreP1:
-        "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, our operating enterprises are built to enrich lives and deliver enduring quality across the nation.",
+        "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, modern global commerce, independent media, and restaurant franchising under one trusted umbrella. Our five operating subsidiaries are built to enrich lives and deliver enduring quality across the nation.",
       whoWeAreP2:
         "Guided by integrity, thoughtful innovation, and a deep commitment to our communities, we pair disciplined business practices with meaningful social responsibility—creating lasting value for every household, partner, and generation we serve.",
       discoverHeritage: "Discover Our Heritage",
@@ -87,11 +87,8 @@ export const TRANSLATIONS = {
       missionTitle: "Our Mission",
       missionText:
         "Our mission is to uphold the heritage of our nation by achieving operational excellence in developing and delivering high-quality, innovative, and affordable products and services for the greater welfare of society.",
-      concernsBadge: "Our Brands & Concerns",
-      concernsTitle: "Diversified Enterprises Serving Millions",
-      concernsSubtitle:
-        "Explore the operating subsidiaries and flagship brands powering Elitebanga Group across Food & Beverage, Artisanal Fashion, and Global Trade.",
-      viewAllConcerns: "View All Concerns",
+      concernsBadge: "Our Concerns",
+      concernsTitle: "Our Core Business Concerns",
       contributeBadge: "What We Contribute",
       contributeTitle: "Committed to People, Community & Planet",
       contributeSubtitle:
@@ -106,7 +103,7 @@ export const TRANSLATIONS = {
     },
     footer: {
       summary:
-        "A diversified Bangladeshi business conglomerate uniting local heritage with quality food & beverage, artisanal fashion, cross-border commerce, and community stewardship.",
+        "A diversified Bangladeshi business conglomerate spanning quality food & beverage, artisanal fashion, cross-border commerce, independent media, restaurant franchising, and community stewardship.",
       corporateTitle: "Corporate",
       concernsTitle: "Our Concerns",
       impactTitle: "Impact & Inquiries",
@@ -132,8 +129,8 @@ export const TRANSLATIONS = {
     nav: {
       home: "হোম",
       about: "আমাদের সম্পর্কে",
-      businesses: "আমাদের প্রতিষ্ঠান",
-      contribute: "আমাদের অবদান",
+      businesses: "ব্যবসাসমূহ",
+      contribute: "দায়বদ্ধতা",
       media: "সংবাদ ও মিডিয়া",
       careers: "ক্যারিয়ার",
       contact: "যোগাযোগ",
@@ -156,7 +153,7 @@ export const TRANSLATIONS = {
         badge: "গ্রুপ ঐতিহ্য ও পরিধি",
         headline: "ঐতিহ্যের শিকড়ে আগামী দিনের শিল্প-প্রতিষ্ঠান নির্মাণ",
         subtitle:
-          "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য এবং সমাজকল্যাণমূলক উদ্যোগকে এক আস্থার বন্ধনে যুক্ত করেছে।",
+          "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য, গণমাধ্যম ও রেস্টুরেন্ট ফ্র্যাঞ্চাইজিকে এক আস্থার বন্ধনে যুক্ত করেছে।",
         primaryLabel: "আমাদের প্রতিষ্ঠানসমূহ",
         secondaryLabel: "এলিটবঙ্গ গ্রুপ সম্পর্কে",
       },
@@ -190,7 +187,7 @@ export const TRANSLATIONS = {
     ],
     home: {
       stats: [
-        { value: "৩টি", label: "প্রধান অঙ্গপ্রতিষ্ঠান", sub: "খাদ্য, ফ্যাশন ও গ্লোবাল ট্রেড" },
+        { value: "৫টি", label: "প্রধান অঙ্গপ্রতিষ্ঠান", sub: "খাদ্য, ফ্যাশন, বাণিজ্য, গণমাধ্যম ও রেস্টুরেন্ট" },
         { value: "৬৪", label: "জেলায় বিস্তৃতি", sub: "দেশব্যাপী নেটওয়ার্ক" },
         { value: "১০০%", label: "মান নিয়ন্ত্রিত", sub: "আন্তর্জাতিক মানদণ্ড" },
         { value: "গ্লোবাল", label: "ট্রেড নেটওয়ার্ক", sub: "আন্তর্জাতিক বাণিজ্য" },
@@ -198,7 +195,7 @@ export const TRANSLATIONS = {
       whoWeAreBadge: "আমরা কারা",
       whoWeAreTitle: "ঐতিহ্যের শিকড়ে গাঁথা, আগামীর পথে অবিচল",
       whoWeAreP1:
-        "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—আমাদের প্রতিটি প্রতিষ্ঠান দেশের মানুষের জীবনযাত্রায় আস্থা ও উৎকর্ষ যোগ করতে প্রতিশ্রুতিবদ্ধ।",
+        "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য, আধুনিক বৈশ্বিক বাণিজ্য, স্বাধীন গণমাধ্যম এবং রেস্টুরেন্ট ফ্র্যাঞ্চাইজিকে এক সুতোয় গেঁথেছে। আমাদের পাঁচটি অঙ্গপ্রতিষ্ঠান দেশের মানুষের জীবনযাত্রায় আস্থা ও উৎকর্ষ যোগ করতে প্রতিশ্রুতিবদ্ধ।",
       whoWeAreP2:
         "সততা, সুশৃঙ্খল ব্যবস্থাপনা এবং সামাজিক দায়বদ্ধতার আদর্শে অনুপ্রাণিত হয়ে আমরা ব্যবসার পাশাপাশি আর্তমানবতার সেবা ও সমাজকল্যাণে কাজ করে যাচ্ছি—যাতে প্রতিটি পরিবার ও অংশীদারের জন্য তৈরি হয় দীর্ঘস্থায়ী ও ইতিবাচক পরিবর্তন।",
       discoverHeritage: "আমাদের যাত্রা জানুন",
@@ -209,11 +206,8 @@ export const TRANSLATIONS = {
       missionTitle: "আমাদের মিশন",
       missionText:
         "সমাজের বৃহত্তর কল্যাণে উচ্চমানের, উদ্ভাবনী ও সাশ্রয়ী পণ্য ও সেবা উদ্ভাবন ও সরবরাহে পরিচালনাগত উৎকর্ষ অর্জনের মাধ্যমে আমাদের জাতির ঐতিহ্য সমুন্নত রাখা।",
-      concernsBadge: "আমাদের ব্র্যান্ড ও প্রতিষ্ঠানসমূহ",
-      concernsTitle: "বহুমুখী উদ্যোগে মানুষের সেবায়",
-      concernsSubtitle:
-        "খাদ্য ও পানীয়, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্যে এলিটবঙ্গ গ্রুপের অঙ্গপ্রতিষ্ঠান ও ব্র্যান্ডসমূহ সম্পর্কে জানুন।",
-      viewAllConcerns: "সকল প্রতিষ্ঠান দেখুন",
+      concernsBadge: "আমাদের অঙ্গপ্রতিষ্ঠানসমূহ",
+      concernsTitle: "আমাদের প্রধান ব্যবসায়িক প্রতিষ্ঠানসমূহ",
       contributeBadge: "আমাদের অবদান",
       contributeTitle: "মানুষ, কমিউনিটি ও পরিবেশের প্রতি প্রতিশ্রুতিবদ্ধ",
       contributeSubtitle:
@@ -228,7 +222,7 @@ export const TRANSLATIONS = {
     },
     footer: {
       summary:
-        "এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী শিল্পগোষ্ঠী, যা দেশীয় ঐতিহ্যের সাথে মানসম্মত খাদ্য ও পানীয়, ঐতিহ্যবাহী ফ্যাশন, আন্তর্জাতিক বাণিজ্য এবং কমিউনিটি কল্যাণকে সংযুক্ত করে।",
+        "এলিটবঙ্গ গ্রুপ বাংলাদেশের একটি বহুমুখী শিল্পগোষ্ঠী, যা মানসম্মত খাদ্য ও পানীয়, ঐতিহ্যবাহী ফ্যাশন, আন্তর্জাতিক বাণিজ্য, স্বাধীন গণমাধ্যম, রেস্টুরেন্ট ফ্র্যাঞ্চাইজি এবং কমিউনিটি কল্যাণকে সংযুক্ত করে।",
       corporateTitle: "কর্পোরেট",
       concernsTitle: "অঙ্গপ্রতিষ্ঠানসমূহ",
       impactTitle: "অবদান ও যোগাযোগ",
