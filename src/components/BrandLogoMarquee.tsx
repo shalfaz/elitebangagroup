@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
@@ -16,18 +17,13 @@ function getTileClasses(surface: BrandSurface) {
   if (surface === "deep-navy") {
     return "border-[#0B1F3A] bg-[#0B1F3A] hover:border-[#C59B27] shadow-sm";
   }
-  return "border-slate-200 bg-white hover:border-[#C59B27] shadow-xs";
+  return "border-slate-200 bg-white hover:border-[#C59B27] shadow-sm";
 }
 
 export function BrandLogoMarquee() {
   const { lang } = useLanguage();
   const t = getTranslations(lang);
-  const trackItems = [
-    ...BRAND_MARQUEE_ITEMS,
-    ...BRAND_MARQUEE_ITEMS,
-    ...BRAND_MARQUEE_ITEMS,
-    ...BRAND_MARQUEE_ITEMS,
-  ];
+  const [touchPaused, setTouchPaused] = useState(false);
 
   return (
     <section
@@ -44,40 +40,50 @@ export function BrandLogoMarquee() {
       </div>
 
       {/* Seamless Infinite Auto-Scrolling Marquee */}
-      <div className="marquee-wrapper relative mt-8 overflow-hidden sm:mt-10">
-        {/* Soft edge fade masks */}
+      <div
+        className="marquee-wrapper relative mt-8 overflow-hidden sm:mt-10"
+        onTouchStart={() => setTouchPaused(true)}
+        onTouchEnd={() => setTouchPaused(false)}
+        onTouchCancel={() => setTouchPaused(false)}
+      >
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F4F7FA] to-transparent sm:w-28"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F4F7FA] to-transparent sm:w-28"
-          aria-hidden="true"
-        />
-
-        <div className="animate-marquee flex items-center gap-4 px-3 py-1 sm:gap-6">
-          {trackItems.map((item, idx) => {
-            const cardClasses = getTileClasses(item.surface);
-            return (
-              <Link
-                key={`${item.id}-${idx}`}
-                href={item.href}
-                aria-label={item.name}
-                className={`group flex h-32 w-52 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:h-36 sm:w-64 sm:px-6 sm:py-4 ${cardClasses}`}
-              >
-                <Image
-                  src={item.logoSrc}
-                  alt={item.name}
-                  width={260}
-                  height={120}
-                  unoptimized
-                  className={`h-auto w-auto max-h-24 max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-28 ${
-                    item.logoScaleClass ?? ""
-                  }`}
-                />
-              </Link>
-            );
-          })}
+          className="animate-marquee flex w-max items-center"
+          style={{
+            animationPlayState: touchPaused ? "paused" : undefined,
+          }}
+        >
+          {[false, true].map((duplicate) => (
+            <div
+              key={duplicate ? "duplicate" : "original"}
+              aria-hidden={duplicate || undefined}
+              className="flex shrink-0 items-center gap-4 py-1 pl-3 pr-1 sm:gap-6 sm:pl-6 sm:pr-0"
+            >
+              {BRAND_MARQUEE_ITEMS.map((item) => {
+                const cardClasses = getTileClasses(item.surface);
+                return (
+                  <Link
+                    key={`${item.id}-${duplicate ? "duplicate" : "original"}`}
+                    href={item.href}
+                    aria-label={item.name}
+                    tabIndex={duplicate ? -1 : undefined}
+                    className={`group flex h-32 w-52 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-4 py-3 transition-colors duration-200 sm:h-36 sm:w-64 sm:px-6 sm:py-4 ${cardClasses}`}
+                  >
+                    <Image
+                      src={item.logoSrc}
+                      alt={item.name}
+                      width={260}
+                      height={120}
+                      loading="eager"
+                      unoptimized
+                      className={`h-auto w-auto max-h-24 max-w-full object-contain sm:max-h-28 ${
+                        item.logoScaleClass ?? ""
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
