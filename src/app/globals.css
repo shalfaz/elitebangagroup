@@ -12,7 +12,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 6rem;
     color-scheme: light;
     overflow-x: clip;
@@ -89,10 +89,10 @@
 /* Seamless infinite brand marquee */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -100,10 +100,16 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 28s linear infinite;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
-.marquee-wrapper:hover .animate-marquee {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrapper:hover .animate-marquee {
+    animation-play-state: paused;
+  }
 }
 
 /* Clean print styles for Corporate Profile PDF export */

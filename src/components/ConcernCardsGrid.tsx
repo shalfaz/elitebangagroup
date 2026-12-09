@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -37,7 +37,7 @@ function ConcernCard({
     ? "w-[280px] sm:w-[340px] h-[210px] sm:h-[230px]"
     : "w-full h-60";
   const logoSize = carousel
-    ? "max-h-[110px] sm:max-h-[125px] max-w-[78%]"
+    ? "h-full w-full max-h-[115px] max-w-[78%] px-6"
     : "max-h-40 max-w-full";
   const logoPadding = carousel ? "" : "px-8 py-6";
 
@@ -52,20 +52,23 @@ function ConcernCard({
       }
       aria-hidden={duplicate || undefined}
       tabIndex={duplicate ? -1 : undefined}
-      className={`group relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_4px_20px_rgba(11,34,64,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 ${cardSize}`}
+      className={`group relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 ${cardSize}`}
     >
       <Image
         src={subsidiary.companyLogoSrc}
         alt={subsidiary.companyName}
         width={320}
         height={180}
+        loading="eager"
         unoptimized
-        className={`h-auto w-auto object-contain ${logoSize} ${logoPadding} ${
-          subsidiary.logoScaleClass ?? ""
+        className={`${
+          carousel ? "object-contain" : "h-auto w-auto object-contain"
+        } ${logoSize} ${logoPadding} ${
+          carousel ? "" : (subsidiary.logoScaleClass ?? "")
         }`}
       />
 
-      <div className="absolute inset-0 flex translate-y-full flex-col justify-between bg-[#0B2240] p-6 text-white transition-all duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0">
+      <div className="absolute inset-0 flex translate-y-full flex-col justify-between bg-[#0B2240] p-6 text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0">
         <div>
           <span className="inline-flex max-w-full truncate rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#E5C158] uppercase">
             {categoryLabel}
@@ -97,43 +100,7 @@ export function ConcernCardsGrid({
   const { lang } = useLanguage();
   const isBn = lang === "bn";
   const isCarousel = variant === "carousel";
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const resumeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [interactionPaused, setInteractionPaused] = useState(false);
-
-  useEffect(
-    () => () => {
-      if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
-    },
-    [],
-  );
-
-  const pauseAutoSlide = () => {
-    setInteractionPaused(true);
-    if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
-  };
-
-  const resumeAutoSlideSoon = () => {
-    if (resumeTimeout.current) clearTimeout(resumeTimeout.current);
-    resumeTimeout.current = setTimeout(
-      () => setInteractionPaused(false),
-      4000,
-    );
-  };
-
-  const handleViewportScroll = () => {
-    const viewport = viewportRef.current;
-    const track = viewport?.firstElementChild;
-    const firstSet = track?.firstElementChild;
-    if (!(viewport && firstSet instanceof HTMLElement)) return;
-
-    const cycleWidth = firstSet.getBoundingClientRect().width;
-    if (cycleWidth === 0) return;
-
-    while (viewport.scrollLeft >= cycleWidth) {
-      viewport.scrollLeft -= cycleWidth;
-    }
-  };
+  const [touchPaused, setTouchPaused] = useState(false);
 
   if (!isCarousel) {
     return (
@@ -151,26 +118,20 @@ export function ConcernCardsGrid({
 
   return (
     <div
-      ref={viewportRef}
-      onScroll={handleViewportScroll}
-      onPointerDown={pauseAutoSlide}
-      onPointerUp={resumeAutoSlideSoon}
-      onPointerCancel={resumeAutoSlideSoon}
-      onPointerLeave={resumeAutoSlideSoon}
-      onWheel={() => {
-        pauseAutoSlide();
-        resumeAutoSlideSoon();
-      }}
+      onTouchStart={() => setTouchPaused(true)}
+      onTouchEnd={() => setTouchPaused(false)}
+      onTouchCancel={() => setTouchPaused(false)}
       role="region"
       aria-label={isBn ? "ব্যবসাসমূহ ক্যারোসেল" : "Businesses carousel"}
       aria-roledescription="carousel"
-      className="no-scrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x"
+      className="marquee-wrapper relative overflow-hidden"
     >
       <div
-        className={`animate-marquee flex w-max hover:[animation-play-state:paused] motion-reduce:animate-none ${
-          interactionPaused ? "[animation-play-state:paused]" : ""
-        }`}
-        style={{ animationDuration: "24s" }}
+        className="animate-marquee flex w-max motion-reduce:animate-none"
+        style={{
+          animationDuration: "28s",
+          animationPlayState: touchPaused ? "paused" : undefined,
+        }}
       >
         {[false, true].map((duplicate) => (
           <div
