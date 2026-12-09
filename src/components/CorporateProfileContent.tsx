@@ -71,8 +71,8 @@ export function CorporateProfileContent() {
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#334155] text-justify">
               {isBn
-                ? "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য এবং আধুনিক বৈশ্বিক বাণিজ্যকে এক সুতোয় গেঁথেছে। গ্রুপটি ফুড অ্যান্ড বেভারেজ, দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি প্রধান খাতে কার্যক্রম পরিচালনার পাশাপাশি সমাজকল্যাণ ও কমিউনিটি উন্নয়নে নিরলস কাজ করছে।"
-                : "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, and modern global commerce under one trusted umbrella. Across Food & Beverage, Artisanal Fashion, and Global Trade, the Group pairs disciplined operations with dedicated community stewardship."}
+                ? "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বাংলাদেশের সমৃদ্ধ ঐতিহ্য, দৈনন্দিন মানসম্মত পণ্য, আধুনিক বৈশ্বিক বাণিজ্য, স্বাধীন গণমাধ্যম এবং রেস্টুরেন্ট ফ্র্যাঞ্চাইজিকে এক সুতোয় গেঁথেছে। খাদ্য ও পানীয়, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য, গণমাধ্যম ও রেস্টুরেন্ট ফ্র্যাঞ্চাইজি—এই পাঁচটি খাতে কার্যক্রমের পাশাপাশি গ্রুপটি সমাজকল্যাণ ও কমিউনিটি উন্নয়নে কাজ করছে।"
+                : "Since 2024, Elitebanga Group brings together authentic Bangladeshi craftsmanship, everyday consumer essentials, modern global commerce, independent media, and restaurant franchising under one trusted umbrella. Across five operating subsidiaries spanning Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, and Restaurant Franchising, the Group pairs disciplined operations with dedicated community stewardship."}
             </p>
           </div>
 
@@ -90,11 +90,11 @@ export function CorporateProfileContent() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-heading text-base font-bold text-[#0B2240]">
-                      {sub.companyName}
+                      {isBn ? sub.companyNameBn : sub.companyName}
                     </h3>
                     <span className="corporate-badge-gold">
                       {isBn ? "ব্র্যান্ড: " : "Brand: "}
-                      {sub.brand.name}
+                      {isBn ? sub.brand.nameBn : sub.brand.name}
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#334155] text-justify">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FileDown, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getTranslations } from "@/data/translations";
+import { SUBSIDIARIES } from "@/data/corporate";
 import { GroupLogo } from "./BrandLogo";
 
 export function Footer() {
@@ -100,30 +101,18 @@ export function Footer() {
                 {t.footer.concernsTitle}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    href="/businesses/food-and-beverage"
-                    className="transition-colors hover:text-white"
-                  >
-                    Elitebanga Food &amp; Beverage Ltd.
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/businesses/fashions"
-                    className="transition-colors hover:text-white"
-                  >
-                    Elitebanga Fashions Limited
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/businesses/global-trade"
-                    className="transition-colors hover:text-white"
-                  >
-                    Elitebanga Global Trade Limited
-                  </Link>
-                </li>
+                {SUBSIDIARIES.map((subsidiary) => (
+                  <li key={subsidiary.slug}>
+                    <Link
+                      href={`/businesses/${subsidiary.slug}`}
+                      className="transition-colors hover:text-white"
+                    >
+                      {isBn
+                        ? subsidiary.companyNameBn
+                        : subsidiary.companyName}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

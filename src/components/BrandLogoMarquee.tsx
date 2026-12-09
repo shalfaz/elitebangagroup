@@ -8,10 +8,13 @@ import { BRAND_MARQUEE_ITEMS, type BrandSurface } from "@/data/corporate";
 
 function getTileClasses(surface: BrandSurface) {
   if (surface === "royal-black") {
-    return "border-neutral-800 bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] hover:border-[#C59B27] shadow-sm";
+    return "border-neutral-800 bg-[#0A0A0A] hover:border-[#C59B27] shadow-sm";
   }
   if (surface === "ocean-blue") {
-    return "border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] hover:border-[#0369A1] shadow-sm";
+    return "border-[#0077B6] bg-[#0077B6] hover:border-[#0369A1] shadow-sm";
+  }
+  if (surface === "deep-navy") {
+    return "border-[#0B1F3A] bg-[#0B1F3A] hover:border-[#C59B27] shadow-sm";
   }
   return "border-slate-200 bg-white hover:border-[#C59B27] shadow-xs";
 }
