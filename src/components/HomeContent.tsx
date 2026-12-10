@@ -14,12 +14,12 @@ import {
   HeartHandshake,
   Leaf,
   MapPin,
+  Quote,
   Target,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getTranslations } from "@/data/translations";
 import { HeroSlider } from "@/components/HeroSlider";
-import { ConcernCardsGrid } from "@/components/ConcernCardsGrid";
 import { NEWS_ITEMS } from "@/data/corporate";
 
 const STAT_ICONS = [Building2, MapPin, Cpu, Globe2];
@@ -202,18 +202,67 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* 4. Our Brands & Concerns */}
-      <section className="border-b border-slate-200/80 bg-slate-50/90 py-16 md:py-24">
+      {/* 4. Message from the Chairman */}
+      <section className="border-b border-slate-200 bg-slate-50/70 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <span className="corporate-badge-gold">{t.home.concernsBadge}</span>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
-              {t.home.concernsTitle}
-            </h2>
-          </div>
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:gap-12 sm:p-8 lg:grid-cols-[minmax(260px,0.8fr)_1.2fr] lg:p-10">
+            <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-[#C59B27]/50 bg-[#0B2240] p-1 shadow-lg">
+              <div className="relative h-[25rem] overflow-hidden rounded-xl sm:h-[30rem]">
+                <Image
+                  src="/images/ebg_chairman_photo.JPG"
+                  alt={t.home.chairmanMessage.photoAlt}
+                  fill
+                  unoptimized
+                  className="object-cover object-top"
+                  sizes="(min-width: 1024px) 360px, 90vw"
+                />
+              </div>
+              <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#0B2240]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">
+                {t.home.chairmanMessage.photoCaption}
+              </span>
+            </div>
 
-          <div>
-            <ConcernCardsGrid variant="carousel" />
+            <div>
+              <span className="corporate-badge-gold">
+                {t.home.chairmanMessage.badge}
+              </span>
+              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
+                {t.home.chairmanMessage.title}
+              </h2>
+
+              <div className="mt-6 flex gap-3 rounded-2xl border border-[#C59B27]/20 bg-[#F4F7FA]/75 p-5 sm:p-6">
+                <Quote
+                  className="mt-0.5 h-7 w-7 shrink-0 fill-[#C59B27]/15 text-[#B28B2C]"
+                  aria-hidden="true"
+                />
+                <blockquote className="font-heading text-lg font-semibold leading-relaxed text-[#0B2240] sm:text-xl">
+                  {t.home.chairmanMessage.quote}
+                </blockquote>
+              </div>
+
+              <div className="mt-5 space-y-3 text-sm leading-7 text-[#334155] sm:text-base">
+                <p>{t.home.chairmanMessage.paragraph1}</p>
+                <p>{t.home.chairmanMessage.paragraph2}</p>
+              </div>
+
+              <div className="mt-7 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="font-heading text-base font-bold text-[#0B2240]">
+                    {t.home.chairmanMessage.name}
+                  </p>
+                  <p className="mt-0.5 text-sm text-slate-600">
+                    {t.home.chairmanMessage.role}
+                  </p>
+                </div>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#0B2240] transition-colors hover:text-[#9A7611]"
+                >
+                  <span>{t.home.chairmanMessage.readStory}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -221,7 +270,7 @@ export function HomeContent() {
       {/* 5. What We Contribute */}
       <section className="border-b border-slate-200 bg-[#F4F7FA] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="corporate-badge-gold">
                 {t.home.contributeBadge}
@@ -229,20 +278,20 @@ export function HomeContent() {
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
                 {t.home.contributeTitle}
               </h2>
-              <p className="mt-3 text-base text-[#334155]">
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
                 {t.home.contributeSubtitle}
               </p>
             </div>
             <Link
               href="/contribute"
-              className="inline-flex items-center gap-2 self-start rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611] lg:self-auto"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611]"
             >
               <span>{t.home.viewCsrReport}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 items-stretch gap-7 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-3">
             {csrCards.map((card) => {
               const Icon = card.icon;
               return (
@@ -306,58 +355,88 @@ export function HomeContent() {
       {/* 6. News & Updates Preview */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <span className="corporate-badge-gold">{t.home.newsBadge}</span>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
                 {t.home.newsTitle}
               </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
+                {t.home.newsSubtitle}
+              </p>
             </div>
             <Link
               href="/media"
-              className="inline-flex items-center gap-2 self-start rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611] lg:self-auto"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611]"
             >
               <span>{t.home.allNews}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-            {latestNews.map((news) => (
-              <Link
-                key={news.id}
-                href={`/media/${news.slug}`}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-[#C59B27] hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="corporate-badge">
-                      {isBn ? news.categoryBn : news.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                      {isBn ? news.dateBn : news.date}
-                    </span>
-                  </div>
-                  <p className="mt-4 text-[11px] font-semibold tracking-wider text-[#9A7611] uppercase">
-                    {news.subsidiary}
-                  </p>
-                  <h3 className="mt-1 font-heading text-base font-bold leading-snug text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
-                    {isBn ? news.titleBn : news.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
-                    {isBn ? news.summaryBn : news.summary}
-                  </p>
-                </div>
+          <div
+            className="marquee-wrapper relative overflow-hidden"
+            role="region"
+            aria-label={
+              isBn ? "সর্বশেষ কর্পোরেট ঘোষণা" : "Latest Corporate Announcements"
+            }
+            aria-roledescription={isBn ? "স্লাইডশো" : "carousel"}
+          >
+            <div
+              className="animate-marquee flex w-max items-stretch motion-reduce:animate-none hover:[animation-play-state:paused]"
+              style={{ animationDuration: "34s" }}
+            >
+              {[false, true].map((duplicate) => (
+                <div
+                  key={duplicate ? "duplicate" : "original"}
+                  aria-hidden={duplicate || undefined}
+                  className="flex shrink-0 items-stretch gap-6 py-1 pl-4 pr-2 sm:pl-6"
+                >
+                  {latestNews.map((news) => (
+                    <Link
+                      key={`${news.id}-${duplicate ? "duplicate" : "original"}`}
+                      href={`/media/${news.slug}`}
+                      tabIndex={duplicate ? -1 : undefined}
+                      className="group flex h-[390px] w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-[#C59B27] sm:h-[360px] sm:w-[360px]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="corporate-badge">
+                            {isBn ? news.categoryBn : news.category}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                            <Calendar
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            {isBn ? news.dateBn : news.date}
+                          </span>
+                        </div>
+                        <p className="mt-4 text-[11px] font-semibold tracking-wider text-[#9A7611] uppercase">
+                          {news.subsidiary}
+                        </p>
+                        <h3 className="mt-1 font-heading text-base font-bold leading-snug text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
+                          {isBn ? news.titleBn : news.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
+                          {isBn ? news.summaryBn : news.summary}
+                        </p>
+                      </div>
 
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
-                    <span>{t.home.readMore}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
+                      <div className="mt-5 border-t border-slate-100 pt-4">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
+                          <span>{t.home.readMore}</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>

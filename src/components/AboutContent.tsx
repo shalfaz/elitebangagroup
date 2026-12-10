@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Award,
   Ban,
@@ -40,28 +41,28 @@ const MILESTONES_BN = [
     badge: "প্রতিষ্ঠা",
     title: "এলিটবঙ্গ গ্রুপ ও খাদ্য উদ্যোগের সূচনা",
     description:
-      "২০২৪ সাল থেকে এলিটবঙ্গ গ্রুপ বিশুদ্ধ মসলা, মানসম্মত নিত্যপ্রয়োজনীয় খাদ্যপণ্য এবং সরাসরি সোর্সিং ব্যবস্থার মাধ্যমে ফুড অ্যান্ড বেভারেজ খাতে কার্যক্রম শুরু করে।",
+      "২০২৪ সালে পাবনায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপ বিশুদ্ধ মসলা, মানসম্মত নিত্যপ্রয়োজনীয় পণ্য এবং উৎপত্তিস্থল থেকে সরাসরি সংগ্রহের ভিত্তিতে খাদ্য ও পানীয় খাতে কার্যক্রম শুরু করে।",
   },
   {
     year: "২০২৫",
-    badge: "ব্র্যান্ড সম্প্রসারণ",
-    title: "ফ্ল্যাগশিপ ফুড ব্র্যান্ড উন্মোচন ও বৈশ্বিক বাণিজ্যে প্রবেশ",
+    badge: "ব্র্যান্ড ও বাণিজ্য সম্প্রসারণ",
+    title: "Jomidar ও Looklify-এর যাত্রা শুরু",
     description:
-      "২০২৫ সালে আমাদের ফ্ল্যাগশিপ কনজিউমার ফুড ব্র্যান্ড আনুষ্ঠানিকভাবে বাজারে আনার পাশাপাশি এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেডের মাধ্যমে ক্রস-বর্ডার বাণিজ্য ও আন্তর্জাতিক সোর্সিংয়ে পদার্পণ।",
+      "এলিটবঙ্গ ফুড অ্যান্ড বেভারেজ লিমিটেডের অধীনে ফ্ল্যাগশিপ ভোক্তা খাদ্যপণ্য ব্র্যান্ড Jomidar আনুষ্ঠানিকভাবে বাজারে আনার পাশাপাশি Looklify-এর মাধ্যমে এলিটবঙ্গ গ্লোবাল ট্রেড লিমিটেডের আন্তঃসীমান্ত বাণিজ্য ও আন্তর্জাতিক সোর্সিং কার্যক্রমের সূচনা।",
   },
   {
     year: "২০২৬",
     badge: "ঐতিহ্যবাহী ফ্যাশন",
     title: "দেশীয় কারুশিল্প ও ফ্যাশন খাতে সম্প্রসারণ",
     description:
-      "এলিটবঙ্গ ফ্যাশনস লিমিটেডের অধীনে দেশীয় কারুশিল্পীদের নিপুণ হাতের ছোঁয়ায় ঐতিহ্যবাহী বাংলাদেশি পোশাক ও সমসাময়িক এথনিক ফ্যাশন প্রবর্তন।",
+      "স্থানীয় কারুশিল্পীদের নৈপুণ্য উদ্‌যাপনে এলিটবঙ্গ ফ্যাশনস লিমিটেডের অধীনে Shilpalay-এর মাধ্যমে হাতে তৈরি বাংলাদেশি ঐতিহ্যবাহী পোশাক ও সমসাময়িক এথনিক ফ্যাশনে সম্প্রসারণ।",
   },
   {
     year: "২০২৭",
-    badge: "সামাজিক প্রভাব",
-    title: "দেশব্যাপী বিস্তার ও কমিউনিটি কল্যাণ",
+    badge: "ইকোসিস্টেম ও ভবিষ্যৎ সম্প্রসারণ",
+    title: "গণমাধ্যম, রেস্টুরেন্ট ফ্র্যাঞ্চাইজি ও সামাজিক প্রভাব",
     description:
-      "দেশব্যাপী বিটুবি ডিস্ট্রিবিউশন সম্প্রসারণের পাশাপাশি কাঠামোগত কমিউনিটি শিক্ষা, মৌসুমী ত্রাণ ও তরুণ ক্ষমতায়ন কর্মসূচির পরিসর বৃদ্ধি।",
+      "দেশব্যাপী কার্যক্রম সম্প্রসারণের পাশাপাশি Meridian Media & Communications Ltd. (The Bengal Meridian)-এর মাধ্যমে স্বাধীন ডিজিটাল সংবাদ ও গণমাধ্যম, Mamar Kettle-এর মাধ্যমে কুইক-সার্ভিস রেস্টুরেন্ট ফ্র্যাঞ্চাইজি এবং One World Hands-এর মাধ্যমে কাঠামোবদ্ধ কমিউনিটি কল্যাণে কৌশলগত উদ্যোগ এগিয়ে নেওয়া।",
   },
 ];
 
@@ -165,7 +166,11 @@ export function AboutContent() {
   ];
 
   const activeLeadership = isBn ? LEADERSHIP_BN : LEADERSHIP_PROFILES;
-  const activeMilestones = isBn ? MILESTONES_BN : MILESTONES;
+  const activeMilestones = (isBn ? MILESTONES_BN : MILESTONES).filter(
+    (item, index, milestones) =>
+      milestones.findIndex((milestone) => milestone.year === item.year) ===
+      index
+  );
 
   return (
     <>
@@ -198,67 +203,65 @@ export function AboutContent() {
                 </span>
                 <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240] sm:text-3xl">
                   {isBn
-                    ? "এলিটবঙ্গ গ্রুপের যাত্রা — ছোট শুরু, বড় স্বপ্ন"
-                    : "The Journey of Elitebanga Group — Small Start, Big Dreams"}
+                    ? "আস্থা, মান ও উদ্ভাবনের ভিত্তিতে স্থায়ী উত্তরাধিকার নির্মাণ"
+                    : "Building an Enduring Legacy of Trust, Quality & Innovation"}
                 </h2>
 
                 <div className="mt-6 space-y-4 text-sm leading-7 text-[#334155] sm:text-[15px] text-justify">
                   {isBn ? (
                     <>
                       <p>
-                        ২০২৪ সালে এলিটবঙ্গ গ্রুপ তার যাত্রা শুরু করে একটি
-                        সুস্পষ্ট লক্ষ্য নিয়ে—দেশীয় শিল্পকে সম্মান জানানো,
-                        মানুষের আস্থা ও দৈনন্দিন চাহিদাকে সর্বোচ্চ গুরুত্ব দেওয়া
-                        এবং সময়ের পরীক্ষায় উত্তীর্ণ টেকসই প্রতিষ্ঠান গড়ে তোলা।
-                        স্বল্প পরিসরে বিশুদ্ধ মসলা ও নিত্যপ্রয়োজনীয় খাদ্যপণ্য
-                        দিয়ে যে উদ্যোগের সূচনা হয়েছিল, সুশৃঙ্খল পরিকল্পনা ও
-                        নিরলস পরিশ্রমে তা আজ বহুমুখী প্রতিষ্ঠানে রূপ নিয়েছে।
+                        ২০২৪ সালে পাবনায় প্রতিষ্ঠিত এলিটবঙ্গ গ্রুপের যাত্রা
+                        শুরু হয় একটি সুস্পষ্ট ও উদ্দেশ্যনিষ্ঠ লক্ষ্য নিয়ে—
+                        বাংলাদেশি উদ্যোগকে সম্মান জানানো, দৈনন্দিন পণ্যের
+                        মানোন্নয়ন করা এবং সময়ের পরীক্ষায় উত্তীর্ণ বিশ্বস্ত
+                        ব্র্যান্ড গড়ে তোলা। বিশুদ্ধ ও খাঁটি খাদ্যপণ্যে
+                        নিবেদিত একটি উদ্যোগ থেকে প্রতিষ্ঠানটি ধারাবাহিকভাবে
+                        বহুখাতভিত্তিক শিল্পগোষ্ঠীতে বিকশিত হয়েছে।
                       </p>
                       <p>
-                        যাত্রার প্রথম দিন থেকেই আমরা বিশ্বাস করি ব্যবসা কেবল
-                        মুনাফার মাধ্যম নয়, বরং ইতিবাচক সামাজিক পরিবর্তনেরও
-                        শক্তিশালী চালিকাশক্তি। বর্তমানে ফুড অ্যান্ড বেভারেজ,
-                        দেশীয় কারুশিল্প ও ফ্যাশন এবং বৈশ্বিক বাণিজ্য—এই তিনটি
-                        মূল খাতে আস্থা, মান, উদ্ভাবন ও সমাজকল্যাণ—এই চারটি দৃঢ়
-                        স্তম্ভের ওপর দাঁড়িয়ে এলিটবঙ্গ গ্রুপ এগিয়ে চলেছে।
+                        বর্তমানে এলিটবঙ্গ গ্রুপ খাদ্য ও পানীয়, দেশীয়
+                        কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য, মিডিয়া ও যোগাযোগ
+                        এবং রেস্টুরেন্ট ফ্র্যাঞ্চাইজিং খাতে কার্যক্রম
+                        পরিচালনা করছে। প্রথম দিন থেকেই আমরা বিশ্বাস করি,
+                        ব্যবসা কেবল বাণিজ্যিক প্রবৃদ্ধির মাধ্যম নয়—এটি
+                        কমিউনিটির ক্ষমতায়ন, টেকসই কর্মসংস্থান এবং ইতিবাচক
+                        সামাজিক রূপান্তরের চালিকাশক্তি।
                       </p>
                       <p>
-                        আমাদের পথচলার প্রাথমিক পর্যায়ে থাকলেও আধুনিক উৎপাদন
-                        ব্যবস্থা, প্রযুক্তিনির্ভর পরিচালনা, দক্ষ জনবল এবং
-                        পরিবেশবান্ধব উদ্যোগে আমরা নিয়মিত বিনিয়োগ করছি। সামাজিক
-                        কল্যাণমূলক কার্যক্রমের পাশাপাশি আমাদের চূড়ান্ত লক্ষ্য
-                        হলো বাংলাদেশের নিজস্ব প্রতিষ্ঠানকে বিশ্বমঞ্চে গর্বের সাথে
-                        প্রতিষ্ঠিত করা।
+                        আস্থা, মান, উদ্ভাবন ও সমাজকল্যাণ—এই চারটি মূল
+                        স্তম্ভের ওপর দাঁড়িয়ে আমরা প্রযুক্তিনির্ভর কার্যক্রম,
+                        আধুনিক উৎপাদন সক্ষমতা এবং পরিবেশসচেতন চর্চায় বিনিয়োগ
+                        করছি, যাতে বাংলাদেশি উৎকর্ষকে বিশ্বমঞ্চে তুলে ধরা
+                        যায়।
                       </p>
                     </>
                   ) : (
                     <>
                       <p>
-                        In 2024, Elitebanga Group began its journey with a
-                        clear, determined vision: to honor local Bangladeshi
-                        industries, put people&apos;s trust and everyday needs
-                        first, and build enduring enterprises that stand the
-                        test of time. What started as a humble initiative
-                        focused on pure, high-quality spices and household food
-                        essentials soon grew through disciplined execution,
-                        thoughtful decisions, and relentless dedication.
+                        Founded in 2024 in Pabna, Elitebanga Group began with a
+                        clear, purposeful ambition—to honor Bangladeshi
+                        enterprise, elevate everyday quality standards, and
+                        build trusted brands that stand the test of time. What
+                        started as a focused initiative in pure, authentic food
+                        essentials has steadily evolved into a diversified
+                        multi-sector conglomerate.
                       </p>
                       <p>
-                        From day one, we have believed that enterprise is not
-                        merely about commercial success—it is a catalyst for
-                        positive social change. Today, Elitebanga Group operates
-                        across Food &amp; Beverage, Artisanal Fashion, and
-                        Global Trade, standing firmly on four foundational
-                        pillars: Trust, Quality, Innovation, and Social Welfare.
+                        Today, Elitebanga Group operates across Food &amp;
+                        Beverage, Artisanal Fashion, Global Trade, Media &amp;
+                        Communications, and Restaurant Franchising. From day
+                        one, we have believed that enterprise is not merely
+                        about commercial growth—it is a catalyst for community
+                        empowerment, sustainable employment, and positive
+                        social transformation.
                       </p>
                       <p>
-                        While still in the early chapters of our growth, we are
-                        actively investing in modern production standards,
-                        technology-driven operations, a skilled team, and
-                        eco-conscious initiatives. Paired with our dedicated
-                        community welfare efforts, our ultimate goal is to
-                        establish proud Bangladeshi enterprises on the global
-                        stage.
+                        Standing on four core pillars—Trust, Quality,
+                        Innovation, and Social Welfare—we are investing in
+                        technology-driven operations, modern production
+                        capabilities, and eco-conscious practices to carry
+                        Bangladeshi excellence onto the global stage.
                       </p>
                     </>
                   )}
@@ -433,6 +436,36 @@ export function AboutContent() {
                     ? "প্রাতিষ্ঠানিক সুশাসন ও নির্বাহী ব্যবস্থাপনা"
                     : "Institutional Governance & Executive Stewardship"}
                 </h2>
+
+                <div className="mt-7 grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7FA] md:grid-cols-[minmax(220px,0.7fr)_1.3fr]">
+                  <div className="relative min-h-72 border-b-4 border-[#C59B27] bg-[#0B2240] md:min-h-[22rem] md:border-b-0 md:border-r-4">
+                    <Image
+                      src="/images/ebg_chairman_photo.JPG"
+                      alt={
+                        isBn
+                          ? "শোহান হোসেন আলফাজ, প্রতিষ্ঠাতা ও চেয়ারম্যান"
+                          : "Shohan Hossain Alfaz, Founder & Chairman"
+                      }
+                      fill
+                      unoptimized
+                      sizes="(min-width: 768px) 320px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center p-6 sm:p-8">
+                    <span className="corporate-badge-gold self-start">
+                      {isBn ? "প্রতিষ্ঠাতা ও চেয়ারম্যান" : "Founder & Chairman"}
+                    </span>
+                    <h3 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240]">
+                      {isBn ? "শোহান হোসেন আলফাজ" : "Shohan Hossain Alfaz"}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-[#334155] text-justify sm:text-[15px]">
+                      {isBn
+                        ? "শোহান হোসেন আলফাজ এলিটবঙ্গ গ্রুপের প্রতিষ্ঠাতা ও চেয়ারম্যান। তিনি গ্রুপের দীর্ঘমেয়াদি কৌশলগত দৃষ্টিভঙ্গি, প্রাতিষ্ঠানিক সম্প্রসারণ এবং বহুখাতভিত্তিক সুশাসনে নেতৃত্ব দিচ্ছেন। ২০২৪ সালে দৃঢ় প্রত্যয়, দূরদৃষ্টি ও সুশৃঙ্খল বাস্তবায়নের মাধ্যমে গ্রুপটি প্রতিষ্ঠার পর থেকে তিনি খাদ্য ও পানীয়, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য, মিডিয়া ও যোগাযোগ এবং রেস্টুরেন্ট ফ্র্যাঞ্চাইজিং খাতে এর প্রবৃদ্ধির দিকনির্দেশনা দিয়েছেন। তাঁর নেতৃত্বে এলিটবঙ্গ গ্রুপ সততা, পরিচালনাগত উৎকর্ষ ও ভোক্তার আস্থার ভিত্তিতে এগিয়ে চলেছে—কমিউনিটির জন্য স্থায়ী সুযোগ সৃষ্টি এবং প্রজন্মের পর প্রজন্মের জন্য একটি মর্যাদাপূর্ণ বাংলাদেশি প্রতিষ্ঠান গড়ে তোলার লক্ষ্যে।"
+                        : "Shohan Hossain Alfaz is the Founder & Chairman of Elitebanga Group, leading the conglomerate's long-term strategic vision, institutional expansion, and multi-sector governance. Establishing the Group in 2024 with conviction, foresight, and disciplined execution, he has guided its growth across Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, and Restaurant Franchising. Under his stewardship, Elitebanga Group remains anchored in integrity, operational excellence, and consumer trust—striving to create lasting opportunities for communities and build a respected Bangladeshi enterprise for generations to come."}
+                    </p>
+                  </div>
+                </div>
 
                 <div className="mt-7 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2">
                   {activeLeadership.map((leader) => (
