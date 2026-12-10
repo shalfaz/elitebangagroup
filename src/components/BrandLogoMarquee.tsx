@@ -47,7 +47,7 @@ export function BrandLogoMarquee() {
         onTouchCancel={() => setTouchPaused(false)}
       >
         <div
-          className="animate-marquee flex w-max items-center"
+          className="animate-marquee flex w-max items-center motion-reduce:animate-none hover:[animation-play-state:paused]"
           style={{
             animationPlayState: touchPaused ? "paused" : undefined,
           }}
@@ -74,6 +74,7 @@ export function BrandLogoMarquee() {
                       width={260}
                       height={120}
                       loading="eager"
+                      decoding="async"
                       unoptimized
                       className={`h-auto w-auto max-h-24 max-w-full object-contain sm:max-h-28 ${
                         item.logoScaleClass ?? ""

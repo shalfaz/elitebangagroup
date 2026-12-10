@@ -543,28 +543,28 @@ export const MILESTONES: MilestoneItem[] = [
     badge: "FOUNDATION",
     title: "Inception of Elitebanga Group & Food Venture",
     description:
-      "Since 2024, Elitebanga Group initiated operations in the Food & Beverage sector with pure spices, quality essentials, and direct sourcing foundations.",
+      "Founded in 2024 in Pabna, Elitebanga Group initiated operations in the Food & Beverage sector with pure spices, quality essentials, and direct-from-origin sourcing foundations.",
   },
   {
     year: "2025",
-    badge: "BRAND EXPANSION",
-    title: "Flagship Food Brand Launch & Global Trade Entry",
+    badge: "BRAND & TRADE EXPANSION",
+    title: "Launch of Jomidar & Looklify",
     description:
-      "Officially launched our flagship consumer food brand in 2025 while expanding into cross-border commerce and international sourcing through Elitebanga Global Trade Limited.",
+      "Formally launched flagship consumer food brand Jomidar under Elitebanga Food & Beverage Ltd., alongside cross-border commerce and international sourcing through Elitebanga Global Trade Limited (Looklify).",
   },
   {
     year: "2026",
     badge: "HERITAGE FASHION",
     title: "Expansion into Artisanal Fashions",
     description:
-      "Introduced handcrafted Bangladeshi heritage apparel and contemporary ethnic fashion under Elitebanga Fashions Limited, celebrating local artisan craftsmanship.",
+      "Expanded into handcrafted Bangladeshi heritage apparel and contemporary ethnic fashion through Shilpalay under Elitebanga Fashions Limited, celebrating local artisan craftsmanship.",
   },
   {
     year: "2027",
-    badge: "SOCIAL IMPACT",
-    title: "Nationwide Scale & Community Stewardship",
+    badge: "ECOSYSTEM & HORIZON",
+    title: "Media, Restaurant Franchising & Social Impact",
     description:
-      "Scaling nationwide B2B distribution alongside structured community education, seasonal relief, and youth empowerment programs.",
+      "Scaling nationwide operations while advancing strategic initiatives across independent digital news & media via Meridian Media & Communications Ltd. (The Bengal Meridian), quick-service restaurant franchising (Mamar Kettle), and structured community welfare through One World Hands.",
   },
 ];
 

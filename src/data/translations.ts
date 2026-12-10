@@ -81,6 +81,21 @@ export const TRANSLATIONS = {
         "Guided by integrity, thoughtful innovation, and a deep commitment to our communities, we pair disciplined business practices with meaningful social responsibility—creating lasting value for every household, partner, and generation we serve.",
       discoverHeritage: "Discover Our Heritage",
       corporateInquiries: "Corporate Inquiries",
+      chairmanMessage: {
+        badge: "LEADERSHIP PERSPECTIVE",
+        title: "Message from the Chairman",
+        quote:
+          "To start something new, you don’t need to have a lot—you only need courage, belief, and the right execution.",
+        paragraph1:
+          "The journey of Elitebanga Group began with a small dream—to deliver quality, trusted, and innovative products to the people of Bangladesh. For us, business is not just about profit; it’s a powerful way to bring positive change to people’s lives.",
+        paragraph2:
+          "Your trust is our greatest strength. With that trust, we work every day with integrity, quality, and innovation—towards building a prosperous Bangladesh.",
+        name: "Shohan Hossain Alfaz",
+        role: "Founder & Chairman, Elitebanga Group",
+        readStory: "Read Full Story",
+        photoAlt: "Shohan Hossain Alfaz, Founder & Chairman of Elitebanga Group",
+        photoCaption: "Founder & Chairman",
+      },
       visionTitle: "Our Vision",
       visionText:
         "Our vision is to create lasting value and a positive impact in society by improving quality of life and ensuring people’s well-being — and to be Bangladesh’s most admired and progressive global conglomerate.",
@@ -93,9 +108,11 @@ export const TRANSLATIONS = {
       contributeTitle: "Committed to People, Community & Planet",
       contributeSubtitle:
         "Sustainable enterprise growth begins with empowering local communities, safeguarding our environment, and maintaining dignified workplaces.",
-      viewCsrReport: "View CSR & ESG Report",
+      viewCsrReport: "View Impact Report",
       newsBadge: "News & Media",
       newsTitle: "Latest Corporate Announcements",
+      newsSubtitle:
+        "Key milestones, strategic expansions, and community initiatives across Elitebanga Group.",
       allNews: "All News & Media",
       readMore: "Read More",
       marqueeBadge: "Portfolio & Impact",
@@ -200,6 +217,21 @@ export const TRANSLATIONS = {
         "সততা, সুশৃঙ্খল ব্যবস্থাপনা এবং সামাজিক দায়বদ্ধতার আদর্শে অনুপ্রাণিত হয়ে আমরা ব্যবসার পাশাপাশি আর্তমানবতার সেবা ও সমাজকল্যাণে কাজ করে যাচ্ছি—যাতে প্রতিটি পরিবার ও অংশীদারের জন্য তৈরি হয় দীর্ঘস্থায়ী ও ইতিবাচক পরিবর্তন।",
       discoverHeritage: "আমাদের যাত্রা জানুন",
       corporateInquiries: "কর্পোরেট যোগাযোগ",
+      chairmanMessage: {
+        badge: "নেতৃত্বের দৃষ্টিভঙ্গি",
+        title: "চেয়ারম্যানের বার্তা",
+        quote:
+          "নতুন কিছু শুরু করতে অনেক কিছুর প্রয়োজন নেই—প্রয়োজন শুধু সাহস, বিশ্বাস এবং সঠিক বাস্তবায়ন।",
+        paragraph1:
+          "এলিটবঙ্গ গ্রুপের যাত্রা শুরু হয়েছিল একটি ছোট স্বপ্ন নিয়ে—বাংলাদেশের মানুষের কাছে মানসম্মত, বিশ্বস্ত ও উদ্ভাবনী পণ্য পৌঁছে দেওয়া। আমাদের কাছে ব্যবসা শুধু মুনাফার বিষয় নয়; মানুষের জীবনে ইতিবাচক পরিবর্তন আনারও এক শক্তিশালী মাধ্যম।",
+        paragraph2:
+          "আপনাদের আস্থাই আমাদের সবচেয়ে বড় শক্তি। সেই আস্থাকে সঙ্গে নিয়ে সততা, মান ও উদ্ভাবনের ভিত্তিতে একটি সমৃদ্ধ বাংলাদেশ গড়ার লক্ষ্যে আমরা প্রতিদিন কাজ করে যাচ্ছি।",
+        name: "শোহান হোসেন আলফাজ",
+        role: "প্রতিষ্ঠাতা ও চেয়ারম্যান, Elitebanga Group",
+        readStory: "সম্পূর্ণ গল্প পড়ুন",
+        photoAlt: "শোহান হোসেন আলফাজ, Elitebanga Group-এর প্রতিষ্ঠাতা ও চেয়ারম্যান",
+        photoCaption: "প্রতিষ্ঠাতা ও চেয়ারম্যান",
+      },
       visionTitle: "আমাদের ভিশন",
       visionText:
         "মানুষের জীবনমান উন্নয়ন ও কল্যাণ নিশ্চিত করার মাধ্যমে সমাজে দীর্ঘস্থায়ী মূল্য ও ইতিবাচক প্রভাব সৃষ্টি করা—এবং বাংলাদেশের সর্বাধিক প্রশংসিত ও অগ্রসরমান বৈশ্বিক শিল্পগোষ্ঠীতে পরিণত হওয়া।",
@@ -212,9 +244,11 @@ export const TRANSLATIONS = {
       contributeTitle: "মানুষ, কমিউনিটি ও পরিবেশের প্রতি প্রতিশ্রুতিবদ্ধ",
       contributeSubtitle:
         "টেকসই ব্যবসায়িক প্রবৃদ্ধির মূল ভিত্তি হলো স্থানীয় কমিউনিটির উন্নয়ন, পরিবেশ রক্ষা এবং নিরাপদ কর্মপরিবেশ নিশ্চিত করা।",
-      viewCsrReport: "সিএসআর ও পরিবেশ প্রতিবেদন",
+      viewCsrReport: "প্রভাব প্রতিবেদন দেখুন",
       newsBadge: "সংবাদ ও মিডিয়া",
       newsTitle: "সর্বশেষ কর্পোরেট সংবাদ ও ঘোষণা",
+      newsSubtitle:
+        "এলিটবঙ্গ গ্রুপের গুরুত্বপূর্ণ মাইলফলক, কৌশলগত সম্প্রসারণ ও কমিউনিটি উদ্যোগের সংবাদ।",
       allNews: "সকল সংবাদ দেখুন",
       readMore: "বিস্তারিত পড়ুন",
       marqueeBadge: "ব্র্যান্ড ও সামাজিক উদ্যোগ",
