@@ -205,9 +205,9 @@ export function HomeContent() {
       {/* 4. Message from the Chairman */}
       <section className="border-b border-slate-200 bg-slate-50/70 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:gap-12 sm:p-8 lg:grid-cols-[minmax(260px,0.8fr)_1.2fr] lg:p-10">
-            <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-[#C59B27]/50 bg-[#0B2240] p-1 shadow-lg">
-              <div className="relative h-[25rem] overflow-hidden rounded-xl sm:h-[30rem]">
+          <div className="grid grid-cols-1 items-stretch gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:gap-12 sm:p-8 lg:grid-cols-12 lg:p-10">
+            <div className="relative mx-auto w-full max-w-[320px] aspect-[3/4] overflow-hidden rounded-2xl border border-[#C59B27]/50 bg-[#0B2240] p-1 shadow-lg lg:col-span-4">
+              <div className="relative h-full w-full overflow-hidden rounded-xl">
                 <Image
                   src="/images/ebg_chairman_photo.JPG"
                   alt={t.home.chairmanMessage.photoAlt}
@@ -222,8 +222,8 @@ export function HomeContent() {
               </span>
             </div>
 
-            <div>
-              <span className="corporate-badge-gold">
+            <div className="flex w-full flex-col lg:col-span-8">
+              <span className="corporate-badge-gold w-fit">
                 {t.home.chairmanMessage.badge}
               </span>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
@@ -240,12 +240,12 @@ export function HomeContent() {
                 </blockquote>
               </div>
 
-              <div className="mt-5 space-y-3 text-sm leading-7 text-[#334155] sm:text-base">
-                <p>{t.home.chairmanMessage.paragraph1}</p>
-                <p>{t.home.chairmanMessage.paragraph2}</p>
+              <div className="mt-5 w-full space-y-3 text-left text-sm leading-7 text-[#334155] sm:text-base">
+                <p className="text-justify">{t.home.chairmanMessage.paragraph1}</p>
+                <p className="text-justify">{t.home.chairmanMessage.paragraph2}</p>
               </div>
 
-              <div className="mt-7 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="mt-auto flex w-full flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="font-heading text-base font-bold text-[#0B2240]">
                     {t.home.chairmanMessage.name}
@@ -270,18 +270,15 @@ export function HomeContent() {
       {/* 5. What We Contribute */}
       <section className="border-b border-slate-200 bg-[#F4F7FA] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <span className="corporate-badge-gold">
-                {t.home.contributeBadge}
-              </span>
-              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
-                {t.home.contributeTitle}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">
-                {t.home.contributeSubtitle}
-              </p>
-            </div>
+          <div className="mb-3">
+            <span className="corporate-badge-gold">
+              {t.home.contributeBadge}
+            </span>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
+              {t.home.contributeTitle}
+            </h2>
             <Link
               href="/contribute"
               className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611]"
@@ -291,7 +288,7 @@ export function HomeContent() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-3 lg:gap-8">
             {csrCards.map((card) => {
               const Icon = card.icon;
               return (
@@ -355,16 +352,13 @@ export function HomeContent() {
       {/* 6. News & Updates Preview */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <span className="corporate-badge-gold">{t.home.newsBadge}</span>
-              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
-                {t.home.newsTitle}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">
-                {t.home.newsSubtitle}
-              </p>
-            </div>
+          <div className="mb-3">
+            <span className="corporate-badge-gold">{t.home.newsBadge}</span>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+            <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
+              {t.home.newsTitle}
+            </h2>
             <Link
               href="/media"
               className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-[#0B2240] transition-colors hover:border-[#C59B27] hover:text-[#9A7611]"
@@ -383,21 +377,20 @@ export function HomeContent() {
             aria-roledescription={isBn ? "স্লাইডশো" : "carousel"}
           >
             <div
-              className="animate-marquee flex w-max items-stretch motion-reduce:animate-none hover:[animation-play-state:paused]"
-              style={{ animationDuration: "34s" }}
+              className="animate-marquee flex w-max items-stretch motion-reduce:animate-none"
             >
               {[false, true].map((duplicate) => (
                 <div
                   key={duplicate ? "duplicate" : "original"}
                   aria-hidden={duplicate || undefined}
-                  className="flex shrink-0 items-stretch gap-6 py-1 pl-4 pr-2 sm:pl-6"
+                  className="flex shrink-0 items-stretch gap-7 py-1 pl-4 pr-2 sm:pl-6 lg:gap-8"
                 >
                   {latestNews.map((news) => (
                     <Link
                       key={`${news.id}-${duplicate ? "duplicate" : "original"}`}
                       href={`/media/${news.slug}`}
                       tabIndex={duplicate ? -1 : undefined}
-                      className="group flex h-[390px] w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-[#C59B27] sm:h-[360px] sm:w-[360px]"
+                      className="flex h-[390px] w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:h-[360px] sm:w-[360px]"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
@@ -415,7 +408,7 @@ export function HomeContent() {
                         <p className="mt-4 text-[11px] font-semibold tracking-wider text-[#9A7611] uppercase">
                           {news.subsidiary}
                         </p>
-                        <h3 className="mt-1 font-heading text-base font-bold leading-snug text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
+                        <h3 className="mt-1 font-heading text-base font-bold leading-snug text-[#0B2240]">
                           {isBn ? news.titleBn : news.title}
                         </h3>
                         <p className="mt-2.5 text-sm leading-relaxed text-[#334155] text-justify">
@@ -424,7 +417,7 @@ export function HomeContent() {
                       </div>
 
                       <div className="mt-5 border-t border-slate-100 pt-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2240] transition-colors group-hover:text-[#C59B27]">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2240]">
                           <span>{t.home.readMore}</span>
                           <ArrowRight
                             className="h-3.5 w-3.5"

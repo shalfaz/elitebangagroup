@@ -86,8 +86,8 @@
   background-size: 52px 52px;
 }
 
-/* Seamless infinite brand marquee */
-@keyframes marquee-scroll {
+/* Seamless CSS-only marquee shared by the homepage tracks */
+@keyframes marquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -96,14 +96,15 @@
   }
 }
 
+.marquee-wrapper {
+  contain: layout paint;
+  overflow: hidden;
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
-  backface-visibility: hidden;
-  perspective: 1000px;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
+  animation: marquee 28s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
