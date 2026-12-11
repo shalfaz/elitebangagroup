@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
@@ -23,7 +22,6 @@ function getTileClasses(surface: BrandSurface) {
 export function BrandLogoMarquee() {
   const { lang } = useLanguage();
   const t = getTranslations(lang);
-  const [touchPaused, setTouchPaused] = useState(false);
 
   return (
     <section
@@ -40,18 +38,8 @@ export function BrandLogoMarquee() {
       </div>
 
       {/* Seamless Infinite Auto-Scrolling Marquee */}
-      <div
-        className="marquee-wrapper relative mt-8 overflow-hidden sm:mt-10"
-        onTouchStart={() => setTouchPaused(true)}
-        onTouchEnd={() => setTouchPaused(false)}
-        onTouchCancel={() => setTouchPaused(false)}
-      >
-        <div
-          className="animate-marquee flex w-max items-center motion-reduce:animate-none hover:[animation-play-state:paused]"
-          style={{
-            animationPlayState: touchPaused ? "paused" : undefined,
-          }}
-        >
+      <div className="marquee-wrapper relative mt-8 sm:mt-10">
+        <div className="animate-marquee flex w-max items-center motion-reduce:animate-none">
           {[false, true].map((duplicate) => (
             <div
               key={duplicate ? "duplicate" : "original"}
