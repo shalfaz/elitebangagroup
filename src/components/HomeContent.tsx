@@ -202,32 +202,40 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* 4. Message from the Chairman */}
+      {/* 4. Group Vision & Operating Philosophy */}
       <section className="border-b border-slate-200 bg-slate-50/70 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-stretch gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:gap-12 sm:p-8 lg:grid-cols-12 lg:p-10">
-            <div className="relative mx-auto w-full max-w-[320px] aspect-[3/4] overflow-hidden rounded-2xl border border-[#C59B27]/50 bg-[#0B2240] p-1 shadow-lg lg:col-span-4">
-              <div className="relative h-full w-full overflow-hidden rounded-xl">
-                <Image
-                  src="/images/ebg_chairman_photo.JPG"
-                  alt={t.home.chairmanMessage.photoAlt}
-                  fill
-                  unoptimized
-                  className="object-cover object-top"
-                  sizes="(min-width: 1024px) 360px, 90vw"
-                />
+            <div className="relative min-h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#0B2240] shadow-lg lg:col-span-4">
+              <Image
+                src="/images/hero-heritage.jpg"
+                alt={
+                  isBn
+                    ? "এলিটবঙ্গ গ্রুপের কর্পোরেট প্রতিষ্ঠাপন ও ব্যবস্থাপনা"
+                    : "Elitebanga Group corporate architecture and enterprise operations"
+                }
+                fill
+                unoptimized
+                className="object-cover"
+                sizes="(min-width: 1024px) 360px, 90vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2240]/80 via-[#0B2240]/15 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5">
+                <p className="text-[11px] font-bold tracking-widest text-[#E5C158] uppercase">
+                  {isBn ? "সামগ্রিক প্রতিষ্ঠান" : "Unified Enterprise"}
+                </p>
+                <p className="mt-1 font-heading text-lg font-bold text-white">
+                  {isBn ? "দৃষ্টি, শৃঙ্খলা ও অগ্রযাত্রা" : "Vision, Discipline & Progress"}
+                </p>
               </div>
-              <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#0B2240]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">
-                {t.home.chairmanMessage.photoCaption}
-              </span>
             </div>
 
             <div className="flex w-full flex-col lg:col-span-8">
               <span className="corporate-badge-gold w-fit">
-                {t.home.chairmanMessage.badge}
+                {t.home.philosophy.badge}
               </span>
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B2240] sm:text-4xl">
-                {t.home.chairmanMessage.title}
+                {t.home.philosophy.title}
               </h2>
 
               <div className="mt-6 flex gap-3 rounded-2xl border border-[#C59B27]/20 bg-[#F4F7FA]/75 p-5 sm:p-6">
@@ -236,29 +244,21 @@ export function HomeContent() {
                   aria-hidden="true"
                 />
                 <blockquote className="font-heading text-lg font-semibold leading-relaxed text-[#0B2240] sm:text-xl">
-                  {t.home.chairmanMessage.quote}
+                  {t.home.philosophy.quote}
                 </blockquote>
               </div>
 
               <div className="mt-5 w-full space-y-3 text-left text-sm leading-7 text-[#334155] sm:text-base">
-                <p className="text-justify">{t.home.chairmanMessage.paragraph1}</p>
-                <p className="text-justify">{t.home.chairmanMessage.paragraph2}</p>
+                <p className="text-justify">{t.home.philosophy.paragraph1}</p>
+                <p className="text-justify">{t.home.philosophy.paragraph2}</p>
               </div>
 
-              <div className="mt-auto flex w-full flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p className="font-heading text-base font-bold text-[#0B2240]">
-                    {t.home.chairmanMessage.name}
-                  </p>
-                  <p className="mt-0.5 text-sm text-slate-600">
-                    {t.home.chairmanMessage.role}
-                  </p>
-                </div>
+              <div className="mt-auto flex w-full justify-end border-t border-slate-200 pt-5">
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#0B2240] transition-colors hover:text-[#9A7611]"
                 >
-                  <span>{t.home.chairmanMessage.readStory}</span>
+                  <span>{t.home.philosophy.readStory}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
