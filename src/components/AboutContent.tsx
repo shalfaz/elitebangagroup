@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   Award,
   Ban,
@@ -436,36 +435,6 @@ export function AboutContent() {
                     ? "প্রাতিষ্ঠানিক সুশাসন ও নির্বাহী ব্যবস্থাপনা"
                     : "Institutional Governance & Executive Stewardship"}
                 </h2>
-
-                <div className="mt-7 grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7FA] md:grid-cols-[minmax(220px,0.7fr)_1.3fr]">
-                  <div className="relative min-h-72 border-b-4 border-[#C59B27] bg-[#0B2240] md:min-h-[22rem] md:border-b-0 md:border-r-4">
-                    <Image
-                      src="/images/ebg_chairman_photo.JPG"
-                      alt={
-                        isBn
-                          ? "শোহান হোসেন আলফাজ, প্রতিষ্ঠাতা ও চেয়ারম্যান"
-                          : "Shohan Hossain Alfaz, Founder & Chairman"
-                      }
-                      fill
-                      unoptimized
-                      sizes="(min-width: 768px) 320px, 100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center p-6 sm:p-8">
-                    <span className="corporate-badge-gold self-start">
-                      {isBn ? "প্রতিষ্ঠাতা ও চেয়ারম্যান" : "Founder & Chairman"}
-                    </span>
-                    <h3 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B2240]">
-                      {isBn ? "শোহান হোসেন আলফাজ" : "Shohan Hossain Alfaz"}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-[#334155] text-justify sm:text-[15px]">
-                      {isBn
-                        ? "শোহান হোসেন আলফাজ এলিটবঙ্গ গ্রুপের প্রতিষ্ঠাতা ও চেয়ারম্যান। তিনি গ্রুপের দীর্ঘমেয়াদি কৌশলগত দৃষ্টিভঙ্গি, প্রাতিষ্ঠানিক সম্প্রসারণ এবং বহুখাতভিত্তিক সুশাসনে নেতৃত্ব দিচ্ছেন। ২০২৪ সালে দৃঢ় প্রত্যয়, দূরদৃষ্টি ও সুশৃঙ্খল বাস্তবায়নের মাধ্যমে গ্রুপটি প্রতিষ্ঠার পর থেকে তিনি খাদ্য ও পানীয়, দেশীয় কারুশিল্প ও ফ্যাশন, বৈশ্বিক বাণিজ্য, মিডিয়া ও যোগাযোগ এবং রেস্টুরেন্ট ফ্র্যাঞ্চাইজিং খাতে এর প্রবৃদ্ধির দিকনির্দেশনা দিয়েছেন। তাঁর নেতৃত্বে এলিটবঙ্গ গ্রুপ সততা, পরিচালনাগত উৎকর্ষ ও ভোক্তার আস্থার ভিত্তিতে এগিয়ে চলেছে—কমিউনিটির জন্য স্থায়ী সুযোগ সৃষ্টি এবং প্রজন্মের পর প্রজন্মের জন্য একটি মর্যাদাপূর্ণ বাংলাদেশি প্রতিষ্ঠান গড়ে তোলার লক্ষ্যে।"
-                        : "Shohan Hossain Alfaz is the Founder & Chairman of Elitebanga Group, leading the conglomerate's long-term strategic vision, institutional expansion, and multi-sector governance. Establishing the Group in 2024 with conviction, foresight, and disciplined execution, he has guided its growth across Food & Beverage, Artisanal Fashion, Global Trade, Media & Communications, and Restaurant Franchising. Under his stewardship, Elitebanga Group remains anchored in integrity, operational excellence, and consumer trust—striving to create lasting opportunities for communities and build a respected Bangladeshi enterprise for generations to come."}
-                    </p>
-                  </div>
-                </div>
 
                 <div className="mt-7 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2">
                   {activeLeadership.map((leader) => (
