@@ -52,11 +52,7 @@ export function BrandLogoMarquee() {
                   item.id === "the-bengal-meridian" ||
                   item.id === "one-world-hands";
                 const fullBleedClasses =
-                  item.id === "the-bengal-meridian"
-                    ? "border-0 bg-[#07172d]"
-                    : item.id === "one-world-hands"
-                    ? "border-0 bg-[#0095da]"
-                    : "";
+                  "border-0";
                 return (
                   <Link
                     key={`${item.id}-${duplicate ? "duplicate" : "original"}`}
@@ -79,12 +75,12 @@ export function BrandLogoMarquee() {
                       unoptimized
                       className={`h-full w-full ${
                         isFullBleed
-                          ? item.id === "one-world-hands"
-                            ? "scale-[0.94] object-cover object-center"
-                            : "object-cover object-center"
+                          ? "object-cover object-center"
                           : "max-h-28 object-contain px-1 sm:max-h-32"
                       } ${
-                        item.logoScaleClass ?? ""
+                        item.id === "the-bengal-meridian"
+                          ? "scale-[1.08]"
+                          : item.logoScaleClass ?? ""
                       }`}
                     />
                   </Link>

@@ -413,6 +413,7 @@ export const SUBSIDIARIES: SubsidiaryDetail[] = [
       name: "Mamar Kettle",
       nameBn: "মামার কেটলি",
       logoSrc: "/brands/brand_kettle.jpeg",
+      logoScaleClass: "scale-[1.2]",
       surface: "white",
       tagline:
         "Heritage Bengali tea culture and hygienic grab-and-go snacks for the city.",

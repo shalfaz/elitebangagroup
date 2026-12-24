@@ -194,14 +194,14 @@ export function ContributeContent() {
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
                 <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-center">
                   <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-                    <div className="flex h-24 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] px-3 py-2.5 shadow-sm sm:h-28 sm:w-36">
+                    <div className="h-24 w-32 shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-36">
                       <Image
                         src="/brands/brand_owh.jpg"
                         alt="One World Hands Emblem"
                         width={140}
                         height={112}
                         unoptimized
-                        className="h-auto w-auto max-h-20 max-w-full object-contain sm:max-h-22"
+                        className="h-full w-full object-cover object-center"
                       />
                     </div>
 
