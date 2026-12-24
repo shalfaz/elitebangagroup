@@ -276,6 +276,10 @@ export function SubsidiaryDetailContent({
   const brandStory = isBn && bn ? bn.brand.story : subsidiary.brand.story;
   const brandOfferings =
     isBn && bn ? bn.brand.offerings : subsidiary.brand.offerings;
+  const isJomidarBrand =
+    subsidiary.brand.logoSrc === "/brands/brand_jomidar.jpeg";
+  const isFullBleedBrand =
+    isJomidarBrand || subsidiary.brand.logoSrc === "/brands/brand_tbm.jpg";
 
   return (
     <>
@@ -417,14 +421,20 @@ export function SubsidiaryDetailContent({
             {/* Left Column: Flagship Brand Logo Box */}
             <div className="lg:col-span-5">
               <div
-                className={`flex aspect-[16/10] min-h-[180px] w-full items-center justify-center overflow-hidden rounded-2xl border px-4 py-5 shadow-sm sm:min-h-[220px] sm:px-6 sm:py-6 ${
-                  subsidiary.brand.surface === "royal-black"
-                    ? "border-neutral-800 bg-[#0A0A0A]"
-                    : subsidiary.brand.surface === "ocean-blue"
-                    ? "border-[#0077B6] bg-[#0077B6]"
-                    : subsidiary.brand.surface === "deep-navy"
-                    ? "border-[#0B1F3A] bg-[#0B1F3A]"
-                    : "border-slate-200 bg-white"
+                className={`flex aspect-[16/10] min-h-[180px] w-full overflow-hidden rounded-2xl sm:min-h-[220px] ${
+                  isFullBleedBrand
+                    ? isJomidarBrand
+                      ? "border border-slate-200 shadow-sm"
+                      : ""
+                    : `items-center justify-center border px-4 py-5 shadow-sm sm:px-6 sm:py-6 ${
+                        subsidiary.brand.surface === "royal-black"
+                          ? "border-neutral-800 bg-[#0A0A0A]"
+                          : subsidiary.brand.surface === "ocean-blue"
+                          ? "border-[#0077B6] bg-[#0077B6]"
+                          : subsidiary.brand.surface === "deep-navy"
+                          ? "border-[#0B1F3A] bg-[#0B1F3A]"
+                          : "border-slate-200 bg-white"
+                      }`
                 }`}
               >
                 <Image
@@ -433,9 +443,13 @@ export function SubsidiaryDetailContent({
                   width={360}
                   height={220}
                   unoptimized
-                  className={`h-auto w-auto max-h-36 max-w-full object-contain sm:max-h-44 ${
-                    subsidiary.brand.logoScaleClass ?? ""
-                  }`}
+                  className={
+                    isFullBleedBrand
+                      ? "h-full w-full object-cover object-center"
+                      : `h-auto w-auto max-h-36 max-w-full object-contain sm:max-h-44 ${
+                          subsidiary.brand.logoScaleClass ?? ""
+                        }`
+                  }
                 />
               </div>
             </div>
