@@ -38,8 +38,8 @@ function ConcernCard({
     : "w-full h-60";
   const logoSize = carousel
     ? "h-full w-full max-h-[115px] max-w-[78%] px-6"
-    : "max-h-40 max-w-full";
-  const logoPadding = carousel ? "" : "px-8 py-6";
+    : "h-[190px] w-[92%]";
+  const logoPadding = carousel ? "" : "";
 
   return (
     <Link
@@ -61,9 +61,7 @@ function ConcernCard({
         height={180}
         loading="eager"
         unoptimized
-        className={`${
-          carousel ? "object-contain" : "h-auto w-auto object-contain"
-        } ${logoSize} ${logoPadding} ${
+        className={`object-contain ${logoSize} ${logoPadding} ${
           carousel ? "" : (subsidiary.logoScaleClass ?? "")
         }`}
       />

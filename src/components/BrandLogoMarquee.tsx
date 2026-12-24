@@ -48,13 +48,26 @@ export function BrandLogoMarquee() {
             >
               {BRAND_MARQUEE_ITEMS.map((item) => {
                 const cardClasses = getTileClasses(item.surface);
+                const isFullBleed =
+                  item.id === "the-bengal-meridian" ||
+                  item.id === "one-world-hands";
+                const fullBleedClasses =
+                  item.id === "the-bengal-meridian"
+                    ? "border-0 bg-[#07172d]"
+                    : item.id === "one-world-hands"
+                    ? "border-0 bg-[#0095da]"
+                    : "";
                 return (
                   <Link
                     key={`${item.id}-${duplicate ? "duplicate" : "original"}`}
                     href={item.href}
                     aria-label={item.name}
                     tabIndex={duplicate ? -1 : undefined}
-                    className={`group flex h-32 w-52 shrink-0 items-center justify-center overflow-hidden rounded-xl border px-4 py-3 transition-colors duration-200 sm:h-36 sm:w-64 sm:px-6 sm:py-4 ${cardClasses}`}
+                    className={`group flex h-32 w-52 shrink-0 items-center justify-center overflow-hidden rounded-xl transition-colors duration-200 sm:h-36 sm:w-64 ${
+                      isFullBleed
+                        ? fullBleedClasses
+                        : `border px-2 py-2 sm:px-3 sm:py-2 ${cardClasses}`
+                    }`}
                   >
                     <Image
                       src={item.logoSrc}
@@ -64,7 +77,13 @@ export function BrandLogoMarquee() {
                       loading="eager"
                       decoding="async"
                       unoptimized
-                      className={`h-auto w-auto max-h-24 max-w-full object-contain sm:max-h-28 ${
+                      className={`h-full w-full ${
+                        isFullBleed
+                          ? item.id === "one-world-hands"
+                            ? "scale-[0.94] object-cover object-center"
+                            : "object-cover object-center"
+                          : "max-h-28 object-contain px-1 sm:max-h-32"
+                      } ${
                         item.logoScaleClass ?? ""
                       }`}
                     />

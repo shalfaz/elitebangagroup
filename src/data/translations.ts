@@ -68,7 +68,7 @@ export const TRANSLATIONS = {
     ],
     home: {
       stats: [
-        { value: "5", label: "Core Subsidiaries", sub: "Food, Fashion, Trade, Media & Restaurants" },
+        { value: "6", label: "Core Subsidiaries", sub: "Food, Fashion, Trade, IT, Media & Restaurants" },
         { value: "64", label: "Districts Reach", sub: "Nationwide Network" },
         { value: "100%", label: "Quality Governed", sub: "ISO-Aligned Operations" },
         { value: "Global", label: "Trade Network", sub: "Cross-Border Commerce" },
