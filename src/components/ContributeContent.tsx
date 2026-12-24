@@ -196,7 +196,7 @@ export function ContributeContent() {
                   <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                     <div className="flex h-24 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#0284C7] bg-gradient-to-br from-[#0077B6] to-[#0284C7] px-3 py-2.5 shadow-sm sm:h-28 sm:w-36">
                       <Image
-                        src="/logos/ebg_community_owh_logo.png?v=2"
+                        src="/brands/brand_owh.jpg"
                         alt="One World Hands Emblem"
                         width={140}
                         height={112}
